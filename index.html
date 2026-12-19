@@ -9,11 +9,11 @@
 <script>
 const data=[
 ['中文听说读写','Integrated Chinese · 生词练习 1–20','你想喝什么？','我想喝茶。','我住在北京。','What would you like to drink?'],
-['HSK','','Which word means “today”?','今天','明天','今天 jīntiān · today'],
 ['马立平中文','Ma Liping Chinese','哪个字表示山？ Which character means mountain?','山','水','山 shān · mountain'],
 ['衣食住行','Everyday Chinese','你想买两个包子。 What do you say?','我要两个包子。','我要两碗面。','两个包子 · two steamed buns'],
 ['游学','Study abroad','How do you ask where the station is?','请问，车站在哪儿？','请问，现在几点？','车站 chēzhàn · station']]
 const el=id=>document.getElementById(id)
 data.forEach(([cn,en,q,right,wrong,hint])=>{let b=document.createElement('button');b.innerHTML=cn+'<small>'+en+' →</small>';el('list').append(b);b.onclick=()=>{if(cn==='中文听说读写'){el('courses').showModal();return}el('topic').textContent=cn;el('question').textContent=q;el('answers').replaceChildren();el('feedback').textContent='';let sound=q.replace(/[A-Za-z ?.,“”]/g,'')||right;el('listen').onclick=()=>{if(!window.speechSynthesis){el('feedback').textContent=hint;return}speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(sound);u.lang='zh-CN';u.rate=.8;speechSynthesis.speak(u)};for(let x of Math.random()<.5?[right,wrong]:[wrong,right]){let a=document.createElement('button');a.textContent=x;a.onclick=()=>{sound=x;el('feedback').textContent=x===right?'答对了！ '+hint:'再试一次 · Try again'};el('answers').append(a)}el('quiz').showModal()}})
+el('list').firstElementChild.insertAdjacentHTML('afterend','<a href="./hsk/3/">HSK<small>三级 · 生词练习 1–18 →</small></a>');
 el('list').insertAdjacentHTML('beforeend','<a href="./games/xiaohe/">游戏乐园<small>Game Zone →</small></a>')
 </script></html>
