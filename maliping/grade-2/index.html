@@ -105,6 +105,22 @@ function mark(yes){let x=Q[at],was=!!S.stars[x.id];if(yes){S.stars[x.id]=1;delet
 function move(d){at=(at+d+Q.length)%Q.length;render();autoRead()}
 function shuffle(){Q=mix(Q);at=0;render();autoRead()}
 function hint(){if(!solved){let x=Q[at];$('fb').textContent=x.w+' · '+x.ch+' '+x.py;soundChar();errors++}}
+let bellCtx
+function starChime(){
+ if(S.fx===false)return
+ try{
+ const C=window.AudioContext||window.webkitAudioContext
+ if(!C)return
+ const c=bellCtx||(bellCtx=new C())
+ if(c.state==='suspended')c.resume().catch(()=>{})
+ const t=c.currentTime,osc=c.createOscillator(),gain=c.createGain()
+ osc.frequency.value=1318.51
+ gain.gain.setValueAtTime(0,t)
+ gain.gain.linearRampToValueAtTime(.055,t+.007)
+ gain.gain.exponentialRampToValueAtTime(.0001,t+.16)
+ osc.connect(gain);gain.connect(c.destination);osc.start(t);osc.stop(t+.17)
+ }catch{}
+}
 function selectedSound(v){
  const x=Q[at]
  if(mode===4)return v
@@ -118,7 +134,7 @@ function answer(v,b){
  if(v!==(mode===4?x.py:x.ch)){errors++;streak=0;delete S.stars[x.id];S.miss[x.id]=1;save();if(b){b.dataset.tried='1';b.classList.add('bad')}
  if(reading&&voiceClips[reading]){playList(reading);$('fb').textContent=(mode===4?'你选了 '+v:'你选了「'+v+'」 '+reading)+'，再试一次！'}
  else{$('fb').textContent='再试一次，听听目标字。';soundChar()}return}
-let was=!!S.stars[x.id];solved=true;if(!errors){score++;streak++;S.stars[x.id]=1;delete S.miss[x.id]}save();if(b)b.classList.add('good');$('fb').textContent='答对啦！'+x.ch+' · '+x.py+' · '+x.w;$('track').textContent=stars();let phrase=errors?'再试就会啦！':streak===3?'连续答对三题！':mix(['太棒了！','答得漂亮！','小禾为你鼓掌！'])[0];award(x,was,streak===3?1:0,'⭐ '+phrase);playList(x.py,...(S.fx===false?[]:[errors?'答对啦！':streak===3?'你真厉害！':'真棒！']));$('actions').innerHTML='<button class="next on" onclick="advanceQuiz()">'+(at+1===Q.length?'看成绩':'下一题 →')+'</button>'}
+let was=!!S.stars[x.id];solved=true;if(!errors){score++;streak++;S.stars[x.id]=1;delete S.miss[x.id]}save();if(b)b.classList.add('good');$('fb').textContent='答对啦！'+x.ch+' · '+x.py+' · '+x.w;$('track').textContent=stars();let phrase=errors?'再试就会啦！':streak===3?'连续答对三题！':mix(['太棒了！','答得漂亮！','小禾为你鼓掌！'])[0];award(x,was,streak===3?1:0,'⭐ '+phrase);soundChar();starChime();$('actions').innerHTML='<button class="next on" onclick="advanceQuiz()">'+(at+1===Q.length?'看成绩':'下一题 →')+'</button>'}
 function clearInk(){let c=document.querySelector('canvas');c.getContext('2d').clearRect(0,0,c.width,c.height)}
 function demo(){clearInk();let x=Q[at],r=round;if(!window.HanziWriter){$('fb').textContent='笔顺暂未加载，仍可沿浅色字描红。';return}if(!writer)writer=HanziWriter.create('writer',x.ch,{width:236,height:236,padding:10,showCharacter:false,showOutline:true,strokeAnimationSpeed:1.3,onLoadCharDataSuccess:()=>{if(round===r)$('ghost').hidden=true},onLoadCharDataError:()=>{if(round===r)$('fb').textContent='暂无笔顺，试试描红吧！'}});writer.animateCharacter()}
 function ink(){let c=document.querySelector('canvas'),ctx=c.getContext('2d'),drawing=false;ctx.strokeStyle='#166556';ctx.lineWidth=11;ctx.lineCap='round';ctx.lineJoin='round';function pt(e){let b=c.getBoundingClientRect();return [(e.clientX-b.left)*c.width/b.width,(e.clientY-b.top)*c.height/b.height]}c.onpointerdown=e=>{drawing=true;c.setPointerCapture(e.pointerId);ctx.beginPath();ctx.moveTo(...pt(e))};c.onpointermove=e=>{if(drawing){ctx.lineTo(...pt(e));ctx.stroke()}};c.onpointercancel=c.onpointerup=()=>drawing=false}
