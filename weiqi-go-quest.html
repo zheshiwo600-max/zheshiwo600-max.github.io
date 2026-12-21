@@ -227,10 +227,11 @@ label.lbl{font-weight:800;color:var(--dai);display:block;margin:14px 0 6px}
  .badge-toast{transition:none}}
 
 /* year map + certificate */
+.level-head{margin:26px 0 12px;color:var(--dai);font-size:21px}.level-head .lvcount{color:#d97706;font-size:15px;font-weight:900}
 .year-map{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-top:14px}
 .year-card{border-radius:var(--r);padding:20px;box-shadow:var(--shadow);background:#fff;border-top:10px solid var(--tianqing)}
 .year-card h3{margin:0 0 4px;color:var(--dai);font-size:19px}
-.year-card .weeks{font-weight:900;color:#d97706}
+.year-card .lvcount{font-weight:900;color:#d97706}
 .year-card p{margin:8px 0 0;line-height:1.65;color:#46636f;font-size:14.5px}
 .year-card.soon{opacity:.82;border-top-color:#c3d6dd}
 .year-card.holiday{border-top-color:var(--ehuang)}
@@ -503,7 +504,7 @@ var LESSONS=[
  phil:0},
 {id:2,title:"气：呼吸的法则",en:"Liberties: The Law of Breathing",term:"气 qì · liberty",
  story:[["xue","每颗棋子都要<b>呼吸</b>。它上下左右相邻的空交叉点，就是它的<b>气</b>。"],
-        ["mo","中间的棋子有 4 口气，边上 3 口，角上只有 2 口。气被堵完，棋子就活不成了——下一关你就知道会发生什么。"]],
+        ["mo","中间的棋子有 4 口气，边上 3 口，角上只有 2 口。气被堵完，棋子就活不成了——下一课你就知道会发生什么。"]],
  demo:[
   [[".....",".....","..B..",".....","....."],"黑子在中间。亮起的 4 个点是它的<b>气</b>：上、下、左、右。",[],[2,2]],
   [["..B..",".....",".....",".....","....."],"黑子在边上：有一边是棋盘外，只剩 <b>3 口气</b>。",[],[2,0]],
@@ -630,7 +631,7 @@ var LESSONS=[
   PZ({rows:E5,play:1,goal:"choice",prompt:"对手刚下完一手，你应该怎么做？",
     choices:["马上抢着下","看清棋盘再下，落子无悔","把对手的棋子拿走"],answer:1,
     hint:"围棋也叫「手谈」，是无声的对话。",why:"先看清、想好再落子。落子无悔，是对自己和对手的尊重。"})],
- challenge:PZ({rows:[".....",".....",".....",".BBB.","..B.."],play:1,goal:"point",ans:[[1,4]],prompt:"小挑战：补上墙角，围住左下角",hint:"最下面一排，墙还差左边一颗。",why:"围住了！你已经会下完整的棋了。下一关我们看棋形之美。"}) ,
+ challenge:PZ({rows:[".....",".....",".....",".BBB.","..B.."],play:1,goal:"point",ans:[[1,4]],prompt:"小挑战：补上墙角，围住左下角",hint:"最下面一排，墙还差左边一颗。",why:"围住了！你已经会下完整的棋了。下一课我们看棋形之美。"}) ,
  phil:9},
 {id:11,title:"棋形之美",en:"The Beauty of Shape",term:"虎口 hǔkǒu · tiger's mouth",
  story:[["mo","棋子摆得好不好看，可不只是好看——好<b>棋形</b>更结实、更省力！<b>虎口</b>和<b>竹节</b>都是好形状。"],
@@ -694,7 +695,7 @@ var LESSONS=[
  phil:13},
 {id:15,title:"毕业小比赛",en:"Graduation Tournament",term:"毕业 bìyè · graduation",
  story:[["mo","毕业小比赛来啦！先做几道混合题热身：吃子、劫、眼、地，全部复习一遍。"],
-        ["xue","然后和机器人下完一盘完整的 9 路棋。赢了庆祝，输了也庆祝——你已经闯完第一级啦！"]],
+        ["xue","然后和机器人下完一盘完整的 9 路棋。赢了庆祝，输了也庆祝——你已经走完第一级 15 课啦！"]],
  demo:[
   [[".....",".BB..","BWWB.","..BB.","....."],"热身一：两颗白子只剩一口气，一次提走。",[[1,3]]],
   [[".BW..","B.BW.",".BW..",".....","....."],"热身二：这是劫，不能马上提回来，要先下别处。",[[1,1]]],
@@ -766,6 +767,511 @@ function rotPuzzle(pz){var s=pz.rows.length,q=JSON.parse(JSON.stringify(pz));
  if(q.mark)q.mark=q.mark.map(function(p){return rotPt(p,s)});
  return q}
 var BANK=BANK_BASE.concat(BANK_BASE.map(rotPuzzle));
+/* Level 2 (lessons 16-30) content data for Go Quest.
+   Same schema as Level 1 in weiqi-go-quest.html; PZ() is defined there.
+   Boards are row strings: B=black W=white .=empty, coords [x,y] 0-based. */
+var L2_LESSONS=[
+{id:16,title:"倒扑",en:"Snapback",term:"倒扑 dǎopū · snapback",
+ story:[["mo","嘿嘿，今天学一个超级陷阱：<b>倒扑</b>！故意送一颗子给对方吃，对方一贪吃，整串子反而被你反吃。"],
+        ["xue","关键是看气：白棋只剩两个空点。黑棋扑进一个，白棋吃掉它以后，自己只剩一口气啦。"]],
+ demo:[
+  [["BWWWB","BW.WB","BW.WB","BWWWB",".BBB."],"白棋围着两个空点，只剩 <b>2 口气</b>。黑棋要扑进上面一个空点。",[[2,1],[2,2]]],
+  [["BWWWB","BWBWB","BW.WB","BWWWB",".BBB."],"黑棋扑进去！这颗黑子只剩下面一口气，看起来要被吃掉啦。",[[2,1]]],
+  [["BWWWB","BW.WB","BWWWB","BWWWB",".BBB."],"白棋贪吃，填上下面一口，提走黑子。可是现在白棋只剩上面 <b>1 口气</b>！",[[2,1]]],
+  [["B...B","B.B.B","B...B","B...B",".BBB."],"黑棋下回上面，一口气堵完，<b>11 颗白子</b>一起被提走。这就是倒扑！",[[2,1]]]],
+ puzzles:[
+  PZ({rows:["BWWWB","BW.WB","BW.WB","BWWWB",".BBB."],play:1,goal:"point",ans:[[2,1]],prompt:"倒扑：黑棋扑进哪个空点？",hint:"扑进上面一个空点，送给白棋吃。",why:"扑进去了！白棋如果贪吃，整串都会被反吃。"}),
+  PZ({rows:["BWWWB","BW.WB","BWWWB","BWWWB",".BBB."],play:1,goal:"capture",need:11,ans:[[2,1]],prompt:"白棋刚贪吃完，黑棋反吃整串白子！",hint:"下回上面那个空点，堵完白棋最后一口气。",why:"倒扑成功，11 颗白子一起被提走！"}),
+  PZ({rows:["BWWWB","BWBWB","BW.WB","BWWWB",".BBB."],play:2,goal:"choice",prompt:"白棋吃掉扑进来的黑子以后，会发生什么？",choices:["白棋安全啦","白棋只剩一口气，会被反吃","变成劫，不能再下"],answer:1,hint:"数一数吃完以后白棋还剩几口气。",why:"吃完白棋只剩一口气，黑棋能反吃整串。贪吃要小心！"})],
+ challenge:PZ({rows:[".......",".BWWWB.",".BW.WB.",".BW.WB.",".BWWWB.","..BBB..","......."],play:1,goal:"point",ans:[[3,2]],prompt:"小挑战：在大一点的棋盘上找到倒扑的扑入点",hint:"还是扑进白棋围着的上面一个空点。",why:"找到啦！倒扑的眼睛要盯住只剩两口气的棋。"}),
+ phil:15},
+{id:17,title:"接不归",en:"Under the Stones",term:"接不归 jiēbùguī · under the stones",
+ story:[["xue","<b>接不归</b>比倒扑更神奇：几颗子被提走以后，在它们原来的位置下面，还藏着反吃的棋。"],
+        ["mo","白棋吃掉两颗黑子，以为连上了。其实黑棋下回原来的地方打吃，白棋接上也回不了家！"]],
+ demo:[
+  [[".BBBBB.","BWWWWWB","BWBB.WB","BWWWWWB",".BBBBB.",".......","......."],"两颗黑子只剩右边 <b>1 口气</b>，白棋要吃掉它们。白棋自己也只剩这一口气。",[[4,2]]],
+  [[".BBBBB.","BWWWWWB","BW..WWB","BWWWWWB",".BBBBB.",".......","......."],"白棋吃掉两颗黑子，连成一片。可是白棋只剩原来位置上的 <b>2 口气</b>。",[[2,2],[3,2]]],
+  [[".BBBBB.","BWWWWWB","BWB.WWB","BWWWWWB",".BBBBB.",".......","......."],"黑棋下回被提走子的下面，打吃白棋！白棋只剩一口气。",[[3,2]]],
+  [[".BBBBB.","BWWWWWB","BW.WWWB","BWWWWWB",".BBBBB.",".......","......."],"白棋再吃掉这颗黑子，还是只剩一口气。下一步黑棋下回去，整串白棋被提走——接不归！",[[2,2]]]],
+ puzzles:[
+  PZ({rows:[".BBBBB.","BWWWWWB","BWBB.WB","BWWWWWB",".BBBBB.",".......","......."],play:2,goal:"capture",need:2,ans:[[4,2]],prompt:"白棋吃掉中间两颗黑子",hint:"填上它们右边最后一口气。",why:"吃掉啦。可是小心，黑棋在下面藏着反吃！"}),
+  PZ({rows:[".BBBBB.","BWWWWWB","BW..WWB","BWWWWWB",".BBBBB.",".......","......."],play:1,goal:"atari",target:[1,1],ans:[[2,2]],prompt:"接不归：黑棋下回原来的地方，打吃白棋",hint:"下在左边原来黑子的位置。",why:"打吃！白棋接上也回不了家。"}),
+  PZ({rows:[".BBBBB.","BWWWWWB","BW.WWWB","BWWWWWB",".BBBBB.",".......","......."],play:1,goal:"capture",need:14,ans:[[2,2]],prompt:"最后一下：黑棋反吃整串白棋！",hint:"下回左边那个空点，堵完最后一口气。",why:"接不归成功，14 颗白子一起被提走！"})],
+ challenge:PZ({rows:[".BBBBB.","BWWWWWB","BWW..WB","BWWWWWB",".BBBBB.",".......","......."],play:1,goal:"atari",target:[1,1],ans:[[4,2]],prompt:"小挑战：换一边接不归，打吃白棋",hint:"下在右边原来黑子的位置。",why:"打吃成功！接不归的方向换了，道理一样。"}),
+ phil:16},
+{id:18,title:"双打吃",en:"Double Atari",term:"双打吃 shuāngdǎchī · double atari",
+ story:[["mo","一手棋同时打吃两组棋，叫<b>双打吃</b>！对方只能救一组，另一组就归你啦。"],
+        ["xue","找一找：两颗白子中间的空点，是它们共同的气。黑棋下在那里，两边一起被打吃。"]],
+ demo:[
+  [[".....",".B.B.",".W.W.",".B.B.","....."],"左右两颗白子各有 <b>2 口气</b>，中间的空点是共同的一口。",[[2,2]]],
+  [[".....",".B.B.",".WBW.",".B.B.","....."],"黑棋下在中间！两颗白子同时只剩一口气——<b>双打吃</b>！",[[0,2],[4,2]]],
+  [[".....",".B.B.","WWBW.",".B.B.","....."],"白棋只能救左边一颗，向左逃跑。右边那颗还被打吃着。",[[4,2]]],
+  [[".....",".B.B.","WWB.B",".B.B.","....."],"黑棋堵上右边最后一口气，吃掉它。双打吃，一手得一子！",[[4,2]]]],
+ puzzles:[
+  PZ({rows:[".....",".B.B.",".W.W.",".B.B.","....."],play:1,goal:"point",ans:[[2,2]],prompt:"双打吃：黑棋下在哪里，同时打吃两颗白子？",hint:"下在两颗白子中间共同的气上。",why:"双打吃！白棋只能救一颗。"}),
+  PZ({rows:[".....",".B.B.","WWBW.",".B.B.","....."],play:1,goal:"capture",need:1,ans:[[4,2]],prompt:"白棋救了左边，黑棋吃掉右边那颗",hint:"堵上右边白子最后一口气。",why:"吃掉啦！这就是双打吃的收获。"}),
+  PZ({rows:[".....",".B.B.",".WBW.",".B.B.","....."],play:2,goal:"choice",prompt:"被双打吃时，白棋为什么只能救一颗？",choices:["因为白棋累了","因为一手只能救一组棋","因为黑棋子更多"],answer:1,hint:"一手棋只能下一个地方。",why:"对！一手只能救一组，另一组会被吃掉。所以双打吃很厉害。"})],
+ challenge:PZ({rows:[".....",".BWB.",".....",".BWB.","....."],play:1,goal:"point",ans:[[2,2]],prompt:"小挑战：上下双打吃，黑棋下在哪里？",hint:"下在上下两颗白子中间。",why:"双打吃成功！方向变了，眼睛还是那么亮。"}),
+ phil:17},
+{id:19,title:"征子与引征",en:"Ladder & Ladder Breaker",term:"引征 yǐnzhēng · ladder breaker",
+ story:[["xue","第一级学过<b>征子</b>：一路打吃，把对方赶到边线。今天学它的天敌——<b>引征</b>。"],
+        ["mo","如果征子的路上有一颗对方的子接应，征子就失效啦！下征子前，先看清整条路。"]],
+ demo:[
+  [[".......","..B....",".BWW...",".BBBBBB",".......",".......","......."],"白子有 <b>2 口气</b>。黑棋从上面打吃，把白子往右边线赶。",[[3,1],[4,2]]],
+  [[".......","..BB...",".BWWW..",".BBBBBB",".......",".......","......."],"白子向右逃，黑棋再从上面打吃。像下楼梯一样，一步一步追。",[[4,1]]],
+  [[".......","..BBB..",".BWWWW.",".BBBBBB",".......",".......","......."],"追到边线附近，白子无路可逃。下一步黑棋就能提走整串。",[[6,2]]],
+  [[".......","..B..W.",".BWW...",".BBBBBB",".......",".......","......."],"可是看亮光处：路上有颗白子接应，叫<b>引征</b>。白子逃到它身边就连上啦，征子失效！",[[5,1]]]],
+ puzzles:[
+  PZ({rows:[".......","..B....",".BWW...",".BBBBBB",".......",".......","......."],play:1,goal:"point",ans:[[3,1]],prompt:"征子：从哪边打吃，把白子赶向右边线？",hint:"从上方打吃，白子只能向右逃。",why:"方向对了！一路打吃到边线。"}),
+  PZ({rows:[".......","..BBBB.",".BWWWWW",".BBBBBB",".......",".......","......."],play:1,goal:"capture",need:5,ans:[[6,1]],prompt:"征子追到边线啦，吃掉整串白子！",hint:"堵上右上角最后一口气。",why:"征子成功，5 颗白子一起被提走！"}),
+  PZ({rows:[".......","..B..W.",".BWW...",".BBBBBB",".......",".......","......."],play:1,goal:"choice",prompt:"征子的路上有引征，黑棋应该怎么办？",choices:["照样一路征子追到底","不要征子，改用枷或下别处","把引征那颗子拿走"],answer:1,hint:"引征会接应白子，征子追不上啦。",why:"对！有引征就不要征子，改用枷或者下别处。"})],
+ challenge:PZ({rows:[".......","....B..","...WWB.","BBBBBB.",".......",".......","......."],play:1,goal:"point",ans:[[3,1]],prompt:"小挑战：向左征子，从哪边打吃？",hint:"还是从上方打吃，把白子往左边线赶。",why:"方向对了！征子前先看清整条路。"}),
+ phil:18},
+{id:20,title:"枷吃",en:"The Net",term:"枷 jiā · net (geta)",
+ story:[["mo","征子怕引征，<b>枷吃</b>不怕！斜着下一子，像撒网一样罩住对方，往哪逃都被打吃。"],
+        ["xue","白子有两口气。黑棋下在它的斜对面，网就织好啦。"]],
+ demo:[
+  [[".......","..BB...",".BW.B..",".B.....","..B....",".......","......."],"白子还剩 <b>2 口气</b>：右边和下面。黑棋要斜着罩住它。",[[3,2],[2,3]]],
+  [[".......","..BB...",".BW.B..",".B.B...","..B....",".......","......."],"黑棋下在斜对面，这就是<b>枷</b>。白子往哪边逃，都只剩一口气。",[[3,3]]],
+  [[".......","..BB...",".BWWB..",".B.B...","..B....",".......","......."],"白子向右逃，果然被打吃：只剩下面一口气。",[[2,3]]],
+  [[".......","..BB...",".B..B..",".BBB...","..B....",".......","......."],"黑棋堵上最后一口气，两颗白子一起被提走。网收好啦！",[[2,3]]]],
+ puzzles:[
+  PZ({rows:[".......","..BB...",".BW.B..",".B.....","..B....",".......","......."],play:1,goal:"point",ans:[[3,3]],prompt:"枷吃：黑棋斜着下在哪里，罩住白子？",hint:"下在白子的斜对面空点。",why:"枷住了！白子往哪逃都会被打吃。"}),
+  PZ({rows:[".......","..BB...",".BWWB..",".B.B...","..B....",".......","......."],play:1,goal:"capture",need:2,ans:[[2,3]],prompt:"白子逃进网里啦，吃掉它！",hint:"堵上下面最后一口气。",why:"枷吃成功，两颗白子一起被提走！"}),
+  PZ({rows:[".......","..B..W.",".BWW...",".BBBBBB",".......",".......","......."],play:1,goal:"choice",prompt:"征子路上有引征时，为什么枷更好？",choices:["枷不用数气","枷斜着罩住，不怕远处接应","枷可以下两手"],answer:1,hint:"枷不追远路，斜着罩住就不怕接应。",why:"对！枷在原地罩住对方，引征也救不了。"})],
+ challenge:PZ({rows:[".BB..","BW.B.","B....",".B...","....."],play:1,goal:"point",ans:[[2,2]],prompt:"小挑战：在角边枷住白子，斜着下在哪里？",hint:"下在白子的斜对面。",why:"枷住了！角边的网也织得好。"}),
+ phil:19},
+{id:21,title:"扑与门吃",en:"Throw-in & Connect-and-Die",term:"扑 pū · throw-in",
+ story:[["xue","<b>扑</b>是把一颗子送进对方的眼里。对方吃掉它，眼反而变成假的，整块棋都危险啦。"],
+        ["mo","扑进去、对方吃、你再反吃一串——这一招也叫<b>门吃</b>。舍一颗，得一串！"]],
+ demo:[
+  [["WWWB.","W..WB","WWWB.","BBBB.","....."],"白棋围着两个空点，只剩 <b>2 口气</b>。黑棋要扑进左边空点。",[[1,1],[2,1]]],
+  [["WWWB.","WB.WB","WWWB.","BBBB.","....."],"黑棋扑进去！这颗子只剩一口气，好像白送给白棋。",[[1,1]]],
+  [["WWWB.","W.WWB","WWWB.","BBBB.","....."],"白棋吃掉它，连成一片。可是白棋只剩左边 <b>1 口气</b>，眼变成假的啦。",[[1,1]]],
+  [["...B.",".B.B.","...B.",".BBB.","....."],"黑棋下回去，<b>9 颗白子</b>一起被提走。扑一颗，得一串，这就是门吃！",[[1,1]]]],
+ puzzles:[
+  PZ({rows:["WWWB.","W..WB","WWWB.","BBBB.","....."],play:1,goal:"point",ans:[[1,1],[2,1]],prompt:"扑：黑棋把子送进白棋的哪个空点？",hint:"扑进左边或右边空点都可以。",why:"扑进去了！白棋一吃，眼就变成假的。"}),
+  PZ({rows:["WWWB.","W.WWB","WWWB.","BBBB.","....."],play:1,goal:"capture",need:9,ans:[[1,1]],prompt:"门吃：黑棋反吃整串白棋！",hint:"下回左边空点，堵完最后一口气。",why:"门吃成功，9 颗白子一起被提走！"}),
+  PZ({rows:["WWWB.","W..WB","WWWB.","BBBB.","....."],play:1,goal:"choice",prompt:"扑进去送一颗子，是为了什么？",choices:["浪费一颗子玩玩","让对方吃完只剩一口气，再反吃整串","让棋盘看起来更满"],answer:1,hint:"想一想白棋吃完以后还剩几口气。",why:"对！让对方吃完只剩一口气，再反吃整串。"})],
+ challenge:PZ({rows:[".BWWW","BW..W",".BWWW",".BBBB","....."],play:1,goal:"point",ans:[[2,1],[3,1]],prompt:"小挑战：在右边角上扑一颗子",hint:"扑进白棋围着的两个空点之一。",why:"扑进去了！门吃的方向换了，道理一样。"}),
+ phil:20},
+{id:22,title:"死活入门：直三曲三",en:"Life & Death: Straight and Bent Three",term:"直三 zhísān · straight three",
+ story:[["xue","死活题来了！一块棋围着三个空点排成直排，叫<b>直三</b>；排成弯弯的，叫<b>曲三</b>。"],
+        ["mo","秘密只有一个：<b>要点在正中间</b>！先下中间的人，决定这块棋的生死。"]],
+ demo:[
+  [["BBBBB","B...B","BBBBB",".....","....."],"黑棋围着三个空点排成直排——<b>直三</b>。中间的空点是要点。",[[2,1]]],
+  [["BBBBB","B.B.B","BBBBB",".....","....."],"黑棋先下中间，左右变成两个眼，活啦！白棋先下中间，黑棋就做不出两个眼。",[[1,1],[3,1]]],
+  [["BBBB.","B..B.","B.BB.","BBBB.","....."],"三个空点弯成小拐弯——<b>曲三</b>。要点是拐弯处的空点。",[[1,1]]],
+  [["BBBB.","BWBB.","B.BB.","BBBB.","....."],"白棋抢到拐弯要点，黑棋做不出两个眼，这块棋死啦。谁先下要点，谁赢！",[[1,1]]]],
+ puzzles:[
+  PZ({rows:["BBBBB","B...B","BBBBB",".....","....."],play:2,goal:"point",ans:[[2,1]],prompt:"白棋杀棋：直三的要点在哪里？",hint:"下在三个空点正中间。",why:"要点抢到啦！黑棋做不出两个眼。"}),
+  PZ({rows:["BBBB.","B..B.","B.BB.","BBBB.","....."],play:1,goal:"point",ans:[[1,1]],prompt:"黑棋活棋：曲三的要点在哪里？",hint:"下在拐弯处的空点，做出两个眼。",why:"活啦！两个眼，曲三的要点在拐弯处。"}),
+  PZ({rows:["BBBB.","B..B.","B.BB.","BBBB.","....."],play:2,goal:"point",ans:[[1,1]],prompt:"换白棋先下：杀掉这块曲三的黑棋",hint:"还是拐弯处的要点，先下者赢。",why:"杀掉啦！直三曲三，要点都在中间。"})],
+ challenge:PZ({rows:["BBB..","B.B..","B.B..","B.B..","BBB.."],play:1,goal:"point",ans:[[1,2]],prompt:"小挑战：竖着的直三，黑棋下中间活棋",hint:"下在三个空点正中间。",why:"活啦！直三竖过来，要点还是正中间。"}),
+ phil:21},
+{id:23,title:"做眼与破眼",en:"Making and Destroying Eyes",term:"假眼 jiǎyǎn · false eye",
+ story:[["mo","想活棋要<b>做眼</b>，想杀棋要<b>破眼</b>。还有一种眼是假的，看起来像眼，其实守不住！"],
+        ["xue","真眼四周的子都结实。假眼旁边有颗子只剩一口气，对方下进来就能提走它。"]],
+ demo:[
+  [["BBBBB","B.B.B","BBBBB",".....","....."],"黑棋下在直三中间，左右两个空点变成<b>真眼</b>，活得稳稳的。",[[1,1],[3,1]]],
+  [[".WWW.",".WBW.",".B.B.","..B..","....."],"中间空点看起来像眼，可是上面那颗黑子只剩这一口气——这是<b>假眼</b>！",[[2,2],[2,1]]],
+  [[".BBBB",".B..B",".BB.B",".BBBB","....."],"黑棋围着弯弯的三个空点。下在拐弯要点，就能做出两个眼。",[[3,1]]],
+  [[".......",".BBBBB.",".B...B.",".BBBBB.",".......",".......","......."],"白棋下在直三正中间，就能<b>破眼</b>杀棋。做眼和破眼，抢的都是要点。",[[3,2]]]],
+ puzzles:[
+  PZ({rows:[".BBBB",".B..B",".BB.B",".BBBB","....."],play:1,goal:"point",ans:[[3,1]],prompt:"做眼：黑棋下在哪里，做出两个眼？",hint:"下在拐弯处的要点。",why:"两个眼做成啦，黑棋活了！"}),
+  PZ({rows:[".WWW.",".WBW.",".B.B.","..B..","....."],play:2,goal:"capture",need:1,ans:[[2,2]],prompt:"破假眼：白棋下进来，提走上面那颗黑子",hint:"下在假眼的空点上，它是黑子最后一口气。",why:"假眼破啦！那颗黑子被提走，眼守不住。"}),
+  PZ({rows:[".WWW.",".WBW.",".B.B.","..B..","....."],play:1,goal:"choice",prompt:"中间的空点为什么是假眼？",choices:["因为它不够圆","因为上面那颗黑子只剩一口气","因为白棋子太多"],answer:1,hint:"看看它上面那颗黑子还剩几口气。",why:"对！守眼的子只剩一口气，眼就是假的。"})],
+ challenge:PZ({rows:[".......",".BBBBB.",".B...B.",".BBBBB.",".......",".......","......."],play:2,goal:"point",ans:[[3,2]],prompt:"小挑战：破眼杀棋，白棋下在直三的要点",hint:"下在三个空点正中间。",why:"破眼成功！黑棋做不出两个眼啦。"}),
+ phil:22},
+{id:24,title:"对杀",en:"Capturing Races",term:"对杀 duìshā · capturing race",
+ story:[["xue","两组棋互相堵气，谁先堵完对方最后一口气谁赢——这叫<b>对杀</b>。先数清双方的气！"],
+        ["mo","气多的赢，气一样多先下的赢。有眼的一方还多一口气，常常占便宜。"]],
+ demo:[
+  [["BBWWW","B..WW","BBWWW","BBBWW","BBBBB"],"对杀开始：黑棋和白棋各剩 <b>1 口气</b>。气一样多，黑棋先下占便宜。",[[1,1],[2,1]]],
+  [["BB...","BBB..","BB...","BBB..","BBBBB"],"黑棋堵上白棋最后一口气，<b>10 颗白子</b>一起被提走。对杀获胜！",[[2,1]]],
+  [["BB...","BBB..","BB...","BBB..","BBBBB"],"白子提走后，右边空出一大片。数清气，对杀就不怕啦。",[[3,1],[4,1]]],
+  [["BBWWW","B.WWW","BB.WW","BBBWW","BBBBB"],"换一个对杀：双方各剩 <b>2 口气</b>。气一样多时，先下的一方占便宜。",[[1,1],[2,2]]]],
+ puzzles:[
+  PZ({rows:["BBWWW","B..WW","BBWWW","BBBWW","BBBBB"],play:1,goal:"capture",need:10,ans:[[2,1]],prompt:"对杀：黑棋堵上白棋最后一口气",hint:"白棋只剩中间一口气。",why:"对杀获胜，10 颗白子一起被提走！"}),
+  PZ({rows:["BBWWW","B.WWW","BB.WW","BBBWW","BBBBB"],play:1,goal:"atari",target:[2,0],ans:[[1,1],[2,2]],prompt:"对杀：双方各两口气，黑棋先打吃白棋",hint:"堵上白棋的一口气，让它只剩一口。",why:"打吃！气一样多，先下的占便宜。"}),
+  PZ({rows:["BBWWW","B..WW","BBWWW","BBBWW","BBBBB"],play:1,goal:"choice",prompt:"对杀时双方各剩 1 口气，黑棋先下，谁赢？",choices:["黑棋赢","白棋赢","谁也吃不掉谁"],answer:0,hint:"谁先堵完对方最后一口气谁赢。",why:"黑棋赢！气一样多，先下的先堵完对方最后一口气。"})],
+ challenge:PZ({rows:["WWWBB","WW..B","WWWBB","WWBBB","BBBBB"],play:1,goal:"capture",need:10,ans:[[2,1]],prompt:"小挑战：换一边对杀，吃掉整串白棋",hint:"堵上白棋中间最后一口气。",why:"对杀获胜！数清气，就不怕对杀。"}),
+ phil:23},
+{id:25,title:"守角与挂角",en:"Corner Enclosure & Approach",term:"挂角 guàjiǎo · approach move",
+ story:[["mo","角上有一颗子，还不算完全是你的地。再下一颗守住它，叫<b>守角</b>。"],
+        ["xue","对方角上只有一颗子时，靠近它下一手叫<b>挂角</b>，不让对方安安稳稳围角。"]],
+ demo:[
+  [[".........",".........","..B......",".........",".........",".........",".........",".........","........."],"黑棋占了左上角星位。一颗子守角，还留着空隙。",[[2,2]]],
+  [[".........",".........","..B......",".........",".........","..B......",".........",".........","........."],"黑棋再下一颗守角，左边一片慢慢变成黑棋的地。",[[2,5]]],
+  [[".........",".........","..B..W...",".........",".........",".........",".........",".........","........."],"换白棋来挂角：靠近黑棋的角下一手，威胁角上的地。",[[5,2]]],
+  [[".........",".........","..B..W...",".........",".........","..B......",".........",".........","........."],"挂角不是马上吃子，而是抢地盘。黑棋守角，白棋挂角，角上热闹起来啦。",[[5,2],[2,5]]]],
+ puzzles:[
+  PZ({rows:[".........",".........","..B......",".........",".........",".........",".........",".........","........."],play:1,goal:"point",ans:[[2,5]],mark:[[2,5]],prompt:"守角：黑棋在左边下第二颗，守住左上角",hint:"下在亮光的守角点上。",why:"守角成功！两颗子一起守，角更稳啦。"}),
+  PZ({rows:[".........",".........","......W..",".........",".........",".........",".........",".........","........."],play:1,goal:"point",ans:[[3,2]],mark:[[3,2]],prompt:"挂角：白棋占了右上角，黑棋靠近它挂一手",hint:"下在亮光的挂角点上。",why:"挂角成功！不让白棋安稳围角。"}),
+  PZ({rows:[".........",".........",".........",".........",".........",".........","......W..",".........","........."],play:1,goal:"choice",prompt:"对方角上只有一颗子，你应该先做什么？",choices:["靠近它挂角","下在正中间","停一手"],answer:0,hint:"靠近它挂角，抢角上的地。",why:"对！挂角抢地，比下中间更值钱。"})],
+ challenge:PZ({rows:[".........",".........",".........",".........",".........",".........","..W......",".........","........."],play:1,goal:"point",ans:[[5,6]],mark:[[5,6]],prompt:"小挑战：白棋占左下角，黑棋从下面挂角",hint:"下在亮光的挂角点上。",why:"挂角成功！四个角的挂法都学会啦。"}),
+ phil:24},
+{id:26,title:"拆边",en:"Extensions Along the Side",term:"拆边 chāibiān · extension",
+ story:[["xue","守好角以后，沿着边伸展出去围地，叫<b>拆边</b>。拆得太近太慢，拆得太远会被切断。"],
+        ["mo","记住：中间空两个点叫拆二，空三个点叫拆三。不远不近，刚刚好！"]],
+ demo:[
+  [[".........",".........","..B......",".........",".........",".........",".........",".........","........."],"黑棋守着左上角。下一步沿上边拆边，围更大的地。",[[2,2]]],
+  [[".........",".........","..B..B...",".........",".........",".........",".........",".........","........."],"中间空两个点，这叫<b>拆二</b>。两颗子互相照应，边上地慢慢变大。",[[3,2],[4,2]]],
+  [[".........",".........","..B...B..",".........",".........",".........",".........",".........","........."],"中间空三个点，叫<b>拆三</b>。拆得更远，地更大，但中间更空。",[[4,2]]],
+  [[".........",".........","..B.W..B.",".........",".........",".........",".........",".........","........."],"拆得太远，白棋就能钻进中间切断你。拆边要不远不近。",[[4,2]]]],
+ puzzles:[
+  PZ({rows:[".........",".........","..B......",".........",".........",".........",".........",".........","........."],play:1,goal:"point",ans:[[5,2]],mark:[[5,2]],prompt:"拆二：黑棋沿上边拆边，下在亮光处",hint:"中间空两个点，不远不近。",why:"拆二成功！边上的地变大啦。"}),
+  PZ({rows:[".........",".........",".........",".........",".........",".........","..B......",".........","........."],play:1,goal:"point",ans:[[6,6]],mark:[[6,6]],prompt:"拆三：黑棋沿下边拆得更远一点",hint:"下在亮光处，中间空三个点。",why:"拆三成功！地更大，也要小心中间。"}),
+  PZ({rows:[".....",".....",".B.B.",".....","....."],play:1,goal:"connect",a:[1,2],b:[3,2],ans:[[2,2]],prompt:"白棋想切断拆边的黑子，黑棋先连起来",hint:"下在两颗黑子中间。",why:"连上啦！拆边被威胁时，先连接保安全。"})],
+ challenge:PZ({rows:[".........",".........","......B..",".........",".........",".........",".........",".........","........."],play:1,goal:"point",ans:[[6,5]],mark:[[6,5]],prompt:"小挑战：从右上角沿右边拆二",hint:"下在亮光处，中间空两个点。",why:"拆二成功！四条边都会拆啦。"}),
+ phil:25},
+{id:27,title:"简单定式概念",en:"The Idea of Joseki",term:"定式 dìngshì · joseki",
+ story:[["mo","角上有一套双方都满意的下法，叫<b>定式</b>。不是死背，而是学会：你得角，我得外边，大家公平。"],
+        ["xue","定式下完，角上安静下来，双方就去别处下大棋啦。"]],
+ demo:[
+  [[".........",".........",".........","..B......",".........",".........",".........",".........","........."],"黑棋占左上角附近。白棋要来挂角啦。",[[2,3]]],
+  [[".........",".........","....W....","..B......",".........",".........",".........",".........","........."],"白棋挂角，靠近黑棋的角抢地。",[[4,2]]],
+  [[".........",".........","....W....","..B......",".........","..B......",".........",".........","........."],"黑棋沿左边拆边守角，角上的地稳稳的。",[[2,5]]],
+  [[".........",".........","....W.W..","..B......",".........","..B......",".........",".........","........."],"白棋沿上边拆边，在外边发展。黑得角、白得外边——这就是定式的想法：双方公平。",[[6,2]]]],
+ puzzles:[
+  PZ({rows:[".........",".........","....W....","..B......",".........",".........",".........",".........","........."],play:1,goal:"point",ans:[[2,5]],mark:[[2,5]],prompt:"定式练习：黑棋沿左边拆边守角",hint:"下在亮光处，守住角上的地。",why:"守角成功！定式里黑棋得角。"}),
+  PZ({rows:[".........",".........","....W....","..B......",".........","..B......",".........",".........","........."],play:2,goal:"point",ans:[[6,2]],mark:[[6,2]],prompt:"定式练习：白棋沿上边拆边，在外边发展",hint:"下在亮光处，中间空一个点。",why:"发展成功！定式里白棋得外边。"}),
+  PZ({rows:[".........",".........","....W.W..","..B......",".........","..B......",".........",".........","........."],play:1,goal:"choice",prompt:"定式下完，双方都安稳了，下一步应该做什么？",choices:["继续在角上打架","去别处下大棋，占新角","停一手休息"],answer:1,hint:"角上已经公平，去别处下大棋。",why:"对！定式结束就去别处占大点，不在角上纠缠。"})],
+ challenge:PZ({rows:[".........",".........","....B....","......W..",".........",".........",".........",".........","........."],play:2,goal:"point",ans:[[6,5]],mark:[[6,5]],prompt:"小挑战：换一边定式，白棋沿右边拆边守角",hint:"下在亮光处，守住右上角。",why:"守角成功！定式换边，想法不变：双方公平。"}),
+ phil:26},
+{id:28,title:"13路棋盘",en:"The 13×13 Board",term:"十三路 shísān lù · 13×13 board",
+ story:[["mo","棋盘变大啦！<b>13 路棋盘</b>比 9 路大一圈，角、边、中间都有更多故事。"],
+        ["xue","规则完全一样，只是地盘更大。还是金角银边草肚皮，先占角！"]],
+ demo:[
+  [[".............",".............",".............",".............",".............",".............",".............",".............",".............",".............",".............",".............","............."],"13 路棋盘，星位在四个角附近和正中间。数一数：横竖各 13 条线。",[[3,3],[9,3],[3,9],[9,9],[6,6]]],
+  [[".............",".............",".............","...B.....W...",".............",".............",".............",".............",".............","...W.....B...",".............",".............","............."],"开局先占四个角。棋盘大了，角还是最值钱。",[[3,3],[9,3],[3,9],[9,9]]],
+  [[".............",".............",".............","...B..B..W...",".............",".............",".............",".............",".............","...W..W..B...",".............",".............","............."],"然后沿边拆边，中间慢慢发展。地盘大，要看全局。",[[6,3],[6,9]]],
+  [[".............",".............",".............","...B.....W...",".............",".............","......B......",".............",".............","...W.....B...",".............",".............","............."],"正中间叫天元。13 路下熟了，以后还能挑战 19 路大棋盘！",[[6,6]]]],
+ puzzles:[
+  PZ({rows:[".............",".............",".............",".............",".............",".............",".............",".............",".............",".............",".............",".............","............."],play:1,goal:"point",ans:[[3,3],[9,3],[3,9],[9,9]],prompt:"开局第一手，占一个角上的星位",hint:"点任意一个角附近的星位。",why:"金角！13 路棋盘也先占角。"}),
+  PZ({rows:[".............",".............",".............","...B.........",".............",".............",".............",".............",".............",".............",".............",".............","............."],play:1,goal:"choice",prompt:"棋盘从 9 路变 13 路，什么没有变？",choices:["规则和先占角的口诀","棋子颜色","谁先下"],answer:0,hint:"想一想规则和口诀。",why:"对！规则一样，金角银边草肚皮也不变。"}),
+  PZ({rows:[".............",".............",".............",".............",".............",".............",".............",".............",".............",".............",".............",".............","............."],play:1,goal:"point",ans:[[6,6]],mark:[[6,6]],prompt:"点一点 13 路棋盘正中间的天元",hint:"找横竖两条中间线的交叉点。",why:"天元找到啦！13 路棋盘的中心在这里。"})],
+ challenge:PZ({rows:[".............",".............",".............",".........W...",".............",".............",".............",".............",".............",".............",".............",".............","............."],play:1,goal:"point",ans:[[6,3]],mark:[[6,3]],prompt:"小挑战：白棋占右上角，黑棋挂角",hint:"下在亮光的挂角点上。",why:"挂角成功！大棋盘上挂角也一样。"}),
+ phil:27},
+{id:29,title:"形势判断",en:"Who's Ahead?",term:"形势判断 xíngshì pànduàn · positional judgment",
+ story:[["xue","下到一半，要抬头看：谁的地多？这叫<b>形势判断</b>。数一数双方围住的空点。"],
+        ["mo","领先时稳稳守住，落后时去抢大点。别忘了白棋还有贴目哦！"]],
+ demo:[
+  [["..B...W..","..B...W..","..B...W..","..B...W..","..B...W..","..B...W..","..B...W..","..B...W..","..B...W.."],"黑墙左边围住 18 目，白墙右边也围住 18 目。地一样多，白棋有贴目，暂时领先。",[[0,4],[8,4]]],
+  [["...B..W..","...B..W..","...B..W..","...B..W..","...B..W..","...B..W..","...B..W..","...B..W..","...B..W.."],"黑墙向右推了一列，左边围住 27 目，右边白地 18 目。黑棋领先啦！",[[0,4],[8,4]]],
+  [[".........",".........","..B...W..",".........",".........",".........","..W...B..",".........","........."],"开局形势判断：四个角各占两个，差不多平局。下一步抢边上的大点。",[[4,2],[4,6]]],
+  [["..B...W..","..B...W..","..B...W..","..B...W..","..B...W..","..B...W..","..B...W..","..B...W..","..B...W.."],"形势判断三步：数黑地、数白地、加上贴目。心里有数，落子不慌。",[[2,4],[6,4]]]],
+ puzzles:[
+  PZ({rows:["..B..","..B..","..B..","..B..","..B.."],play:1,goal:"choice",prompt:"黑墙左边围住了多少目地？",choices:["5 目","10 目","15 目"],answer:1,hint:"左边有两列空点，每列 5 个。",why:"2 列 × 5 = 10 目。数地就是数围住的空点。"}),
+  PZ({rows:["...B..W..","...B..W..","...B..W..","...B..W..","...B..W..","...B..W..","...B..W..","...B..W..","...B..W.."],play:1,goal:"choice",prompt:"黑地 27 目、白地 18 目，白棋贴目 6.5 目，谁领先？",choices:["黑棋领先","白棋领先","正好平局"],answer:0,hint:"27 比 18 加 6.5，谁大？",why:"黑棋领先！27 大于 24.5，形势对黑棋好。"}),
+  PZ({rows:["..B..","..B..",".....","..B..","..B.."],play:1,goal:"point",ans:[[2,2]],prompt:"形势判断：补上黑墙的缺口，守住左边的地",hint:"墙中间缺了一颗。",why:"补上啦！守住大地，形势更稳。"})],
+ challenge:PZ({rows:["..B...W..","..B...W..","..B...W..","..B...W..","..B...W..","..B...W..","..B...W..","..B...W..","..B...W.."],play:1,goal:"choice",prompt:"小挑战：黑地白地各 18 目，白棋贴目 6.5 目，谁领先？",choices:["黑棋领先","白棋领先","正好平局"],answer:1,hint:"地一样多时，贴目决定领先。",why:"白棋领先！地一样多，贴目让白棋占便宜。"}),
+ phil:28},
+{id:30,title:"第二级毕业赛",en:"Level 2 Final",term:"毕业 bìyè · graduation",
+ story:[["mo","第二级毕业赛来啦！先做热身题：吃子、死活、形势判断，全部复习一遍。"],
+        ["xue","然后在 <b>13 路棋盘</b>上和机器人下完一盘完整的毕业对局。完成以后，还有毕业证书等你！"]],
+ demo:[
+  [[".............",".............",".............",".............",".............",".............",".............",".............",".............",".............",".............",".............","............."],"毕业对局在 13 路棋盘上进行：占角、挂角、拆边，一盘下完！",[[3,3],[9,3],[3,9],[9,9]]],
+  [[".....",".BB..","BWWB.","..BB.","....."],"热身一：两颗白子只剩一口气，一次提走。",[[1,3]]],
+  [["BBBB.","B..B.","B.BB.","BBBB.","....."],"热身二：曲三的要点在拐弯处，先下者决定生死。",[[1,1]]],
+  [[".............",".............",".............","...B..B..W...",".............",".............","......B......",".............",".............","...W..W..B...",".............",".............","............."],"下完毕业对局，数地、复盘，领取第二级毕业证书。你已经是真正的棋手啦！",[[6,6]]]],
+ puzzles:[
+  PZ({rows:[".....",".BB..","BWWB.","..BB.","....."],play:1,goal:"capture",need:2,ans:[[1,3]],prompt:"毕业题 1：一次吃掉两颗白子",hint:"它们共享最后一口气。",why:"提子成功！基本功扎实。"}),
+  PZ({rows:["BBBB.","B..B.","B.BB.","BBBB.","....."],play:1,goal:"point",ans:[[1,1]],prompt:"毕业题 2：曲三活棋，下在要点",hint:"下在拐弯处的空点，做出两个眼。",why:"活啦！死活要点你记住了。"}),
+  PZ({rows:["...B..W..","...B..W..","...B..W..","...B..W..","...B..W..","...B..W..","...B..W..","...B..W..","...B..W.."],play:1,goal:"choice",prompt:"毕业题 3：黑地 27 目、白地 18 目加贴目 6.5 目，谁领先？",choices:["黑棋领先","白棋领先","正好平局"],answer:0,hint:"27 比 24.5 谁大？",why:"黑棋领先！形势判断你学会啦。"})],
+ challenge:PZ({rows:[".....",".B.B.",".W.W.",".B.B.","....."],play:1,goal:"point",ans:[[2,2]],prompt:"小挑战：毕业双打吃，一手打吃两颗白子",hint:"下在两颗白子中间共同的气上。",why:"双打吃成功！准备好 13 路毕业对局了吗？"}),
+ phil:29}];
+var L2_LESSON_EN=[
+{story:["Hee hee, today a super trap: the <b>snapback 倒扑 dǎopū</b>! Give one stone away to be captured, and if the opponent greedily takes it, you capture the whole group back.",
+"The key is counting liberties: White has only two empty points left. Black throws into one, and after White captures, White itself has one liberty left."],
+demo:["White surrounds two empty points and has only <b>2 liberties</b>. Black will throw a stone into the top one.",
+"Black throws a stone in! It has only the liberty below — it looks doomed.",
+"White greedily captures below and lifts the black stone. But now White has only <b>1 liberty</b> left, at the top!",
+"Black plays back at the top, fills the last liberty, and <b>11 white stones</b> are captured together. That's a snapback!"],
+puzzles:[["Snapback: which empty point does Black throw a stone into?","Throw it into the top empty point and offer it to White.","Thrown in! If White greedily captures, the whole white group will be captured back."],
+["White just captured greedily. Black, capture the whole white group back!","Play back at the top empty point and fill White's last liberty.","Snapback! All 11 white stones are captured together!"],
+["What happens after White captures the thrown-in black stone?","Count White's liberties after the capture.","After capturing, White has only one liberty, so Black captures the whole group back. Careful with greed!",["White is safe now","White has one liberty left and will be captured back","It becomes a ko and nobody can play"]]],
+challenge:["Mini challenge: find the snapback throw-in on a bigger board","Throw into the top empty point inside White's ring again.","Found it! For a snapback, watch for a group with only two liberties."]},
+{story:["<b>Under the stones 接不归 jiēbùguī</b> is even more magical than a snapback: after stones are captured, a counter-capture hides underneath where they used to be.",
+"White captures two black stones and thinks it has connected. But Black plays back underneath and ataris — even connecting cannot get White home!"],
+demo:["The two black stones have only <b>1 liberty</b>, on the right, and White will capture them. White itself also has only that liberty.",
+"White captures the two black stones and connects. But White has only <b>2 liberties</b> left, where the black stones were.",
+"Black plays back under the captured stones and ataris White! White has one liberty left.",
+"White captures that stone too, yet still has only one liberty. Next Black plays back and the whole white group is captured — under the stones!"],
+puzzles:[["White, capture the two black stones in the middle","Fill their last liberty on the right.","Captured. But careful — Black is hiding a counter-capture underneath!"],
+["Under the stones: Black plays back where its stones were and ataris White","Play on the left point where a black stone used to be.","Atari! Even if White connects, it cannot get home."],
+["Final move: Black captures the whole white group back!","Play back on the left empty point and fill the last liberty.","Under the stones! All 14 white stones are captured together!"]],
+challenge:["Mini challenge: under the stones from the other side — atari White","Play on the right point where a black stone used to be.","Atari! The direction changed, but the idea is the same."]},
+{story:["One move that ataris two groups at once is a <b>double atari 双打吃 shuāngdǎchī</b>! The opponent can save only one group, and the other is yours.",
+"Look: the empty point between the two white stones is a liberty they share. Black plays there and both sides are in atari together."],
+demo:["The two white stones each have <b>2 liberties</b>, and the middle empty point is shared by both.",
+"Black plays in the middle! Both white stones have one liberty left — a <b>double atari</b>!",
+"White can save only the left stone by running left. The right stone is still in atari.",
+"Black fills the last liberty on the right and captures it. Double atari wins a stone!"],
+puzzles:[["Double atari: where does Black play to atari both white stones at once?","Play on the shared liberty between the two white stones.","Double atari! White can save only one stone."],
+["White saved the left stone. Black, capture the right one","Fill the right white stone's last liberty.","Captured! That's the prize of a double atari."],
+["Why can White save only one stone in a double atari?","One move can only play in one place.","Right! One move saves one group, and the other gets captured. That's why double atari is powerful.",["Because White is tired","Because one move can save only one group","Because Black has more stones"]]],
+challenge:["Mini challenge: double atari up and down — where does Black play?","Play between the top and bottom white stones.","Double atari! The direction changed, but your eyes are just as sharp."]},
+{story:["In Level 1 you learned the <b>ladder 征子 zhēngzǐ</b>: atari after atari, driving stones to the edge. Today, its natural enemy — the <b>ladder breaker 引征 yǐnzhēng</b>.",
+"If a friendly stone waits on the ladder path, the ladder fails! Before you ladder, check the whole path."],
+demo:["White has <b>2 liberties</b>. Black ataris from above, driving White toward the right edge.",
+"White runs right, and Black ataris from above again. Step by step, like going down stairs.",
+"Chased near the edge, White has nowhere to run. Next Black captures the whole group.",
+"But look at the glowing stone: a white stone waits on the path — a <b>ladder breaker</b>. White will connect to it and escape, so the ladder fails!"],
+puzzles:[["Ladder: from which side do you atari to drive White to the right edge?","Atari from above, so White can only run right.","Right direction! Atari after atari to the edge."],
+["The ladder reached the edge. Capture the whole white group!","Fill the last liberty at the top right.","Ladder complete — 5 white stones captured together!"],
+["There's a ladder breaker on the path. What should Black do?","The breaker will rescue White, so the ladder won't work.","Right! With a ladder breaker, don't play the ladder — use a net or play elsewhere.",["Chase with the ladder anyway","Don't ladder — use a net or play elsewhere","Take the ladder-breaker stone away"]]],
+challenge:["Mini challenge: ladder to the left — from which side do you atari?","Atari from above again, driving White to the left edge.","Right direction! Always check the whole ladder path first."]},
+{story:["Ladders fear ladder breakers, but the <b>net 枷吃 jiāchī</b> doesn't! Play diagonally, cover the stones like a net, and every escape ends in atari.",
+"White has two liberties. Black plays on the diagonal, and the net is woven."],
+demo:["White has <b>2 liberties</b> left: right and below. Black will cover it diagonally.",
+"Black plays on the diagonal — the <b>net</b>. Whichever way White runs, it will have one liberty left.",
+"White runs right and is in atari, just as planned: only the liberty below remains.",
+"Black fills the last liberty and both white stones are captured. The net is closed!"],
+puzzles:[["Net: where does Black play diagonally to cover White?","Play on the empty point diagonal to the white stone.","Netted! Wherever White runs, it ends in atari."],
+["White ran into the net. Capture it!","Fill the last liberty below.","Net complete — both white stones are captured!"],
+["Why is a net better when there's a ladder breaker?","A net covers stones on the spot instead of chasing far away.","Right! The net covers White right here, so the breaker can't rescue it.",["A net doesn't need counting liberties","A net covers diagonally, so a faraway rescue can't help","A net lets you play twice"]]],
+challenge:["Mini challenge: net the white stone near the corner — where diagonally?","Play diagonal to the white stone.","Netted! A fine net near the corner too."]},
+{story:["A <b>throw-in 扑 pū</b> sacrifices one stone inside the opponent's eye. When they capture it, the eye becomes false and the whole group is in danger.",
+"Throw in, they capture, you capture a whole group back — this is also called <b>connect-and-die 门吃 ménchī</b>. Give one, gain a group!"],
+demo:["White surrounds two empty points and has only <b>2 liberties</b>. Black will throw a stone into the left one.",
+"Black throws a stone in! It has one liberty left, as if given away for free.",
+"White captures it and connects. But White has only <b>1 liberty</b> left on the left — its eye has become false.",
+"Black plays back and <b>9 white stones</b> are captured together. Throw in one, gain a whole group — connect-and-die!"],
+puzzles:[["Throw-in: which empty point does Black sacrifice a stone into?","Either the left or the right empty point works.","Thrown in! When White captures, its eye becomes false."],
+["Connect-and-die: Black captures the whole white group back!","Play back on the left empty point and fill the last liberty.","Connect-and-die! All 9 white stones are captured!"],
+["Why throw in and give away one stone?","Think about White's liberties after capturing.","Right! After capturing, White has one liberty left, so Black captures the whole group back.",["To waste a stone for fun","So the opponent is left with one liberty and gets captured back","To make the board look fuller"]]],
+challenge:["Mini challenge: throw a stone into the right-hand corner","Throw into one of the two empty points White surrounds.","Thrown in! The direction changed, but the idea is the same."]},
+{story:["Life-and-death puzzles are here! Three empty points in a row inside a group is a <b>straight three 直三 zhísān</b>; bent around a corner, a <b>bent three 曲三 qūsān</b>.",
+"The secret is one thing: <b>the vital point is in the middle</b>! Whoever plays the middle first decides life and death."],
+demo:["Black surrounds three empty points in a row — a <b>straight three</b>. The middle point is the vital point.",
+"If Black plays the middle first, left and right become two eyes — alive! If White plays the middle first, Black can never make two eyes.",
+"Three empty points bend around a corner — a <b>bent three</b>. The vital point is at the bend.",
+"White takes the bend point, so Black cannot make two eyes — the group dies. Whoever plays the vital point first wins!"],
+puzzles:[["White to kill: where is the vital point of the straight three?","Play in the exact middle of the three empty points.","Vital point taken! Black cannot make two eyes."],
+["Black to live: where is the vital point of the bent three?","Play at the bend to make two eyes.","Alive! Two eyes — the bent three's vital point is at the bend."],
+["Now White moves first: kill this bent-three black group","The bend point again — first to play it wins.","Killed! In straight and bent three, the vital point is in the middle."]],
+challenge:["Mini challenge: a vertical straight three — Black plays the middle to live","Play in the exact middle of the three empty points.","Alive! Turned sideways, the vital point is still the middle."]},
+{story:["To live you <b>make eyes 做眼 zuòyǎn</b>; to kill you <b>destroy eyes 破眼 pòyǎn</b>. And some eyes are false — they look like eyes but cannot hold!",
+"Around a real eye, every stone is solid. Beside a false eye, one stone has a single liberty, so the opponent can play in and capture it."],
+demo:["Black played the middle of the straight three, and the left and right points became <b>real eyes</b> — safely alive.",
+"The middle point looks like an eye, but the black stone above has only this liberty — it's a <b>false eye</b>!",
+"Black surrounds a bent three. Playing at the bend makes two eyes.",
+"White plays the middle of the straight three to <b>destroy the eyes</b> and kill. Making and destroying eyes both fight for the vital point."],
+puzzles:[["Making eyes: where does Black play to make two eyes?","Play at the bend, the vital point.","Two eyes made — Black is alive!"],
+["Destroy the false eye: White plays in and captures the black stone above","Play on the false-eye point — it's that stone's last liberty.","False eye destroyed! The stone is captured and the eye cannot hold."],
+["Why is the middle point a false eye?","Look at how many liberties the black stone above it has.","Right! If a stone guarding the eye has one liberty left, the eye is false.",["Because it isn't round enough","Because the black stone above it has only one liberty","Because White has too many stones"]]],
+challenge:["Mini challenge: destroy the eyes — White plays the straight three's vital point","Play in the exact middle of the three empty points.","Eyes destroyed! Black cannot make two eyes now."]},
+{story:["Two groups fill each other's liberties, and whoever fills the last one first wins — a <b>capturing race 对杀 duìshā</b>. Count both sides' liberties first!",
+"More liberties wins; equal liberties favors the player to move. A group with an eye has an extra liberty and often has the advantage."],
+demo:["The race begins: Black and White each have <b>1 liberty</b>. Equal liberties, and Black moves first.",
+"Black fills White's last liberty and <b>10 white stones</b> are captured together. Race won!",
+"After the capture, a big empty area opens on the right. Count the liberties and races won't scare you.",
+"Another race: both sides have <b>2 liberties</b>. When liberties are equal, the player to move has the advantage."],
+puzzles:[["Capturing race: Black fills White's last liberty","White has only the middle liberty left.","Race won — 10 white stones captured together!"],
+["Capturing race: two liberties each — Black ataris White first","Fill one of White's liberties, leaving one.","Atari! With equal liberties, moving first is the advantage."],
+["In a race both sides have 1 liberty and Black moves first. Who wins?","Whoever fills the opponent's last liberty first wins.","Black wins! With equal liberties, the first move fills the opponent's last liberty first.",["Black wins","White wins","Nobody captures anybody"]]],
+challenge:["Mini challenge: a race on the other side — capture the whole white group","Fill White's last liberty in the middle.","Race won! Count the liberties and races won't scare you."]},
+{story:["One stone in a corner doesn't make the territory fully yours yet. Add a second stone to guard it — a <b>corner enclosure 守角 shǒujiǎo</b>.",
+"When the opponent's corner has one stone, playing near it is an <b>approach 挂角 guàjiǎo</b>, so they cannot enclose the corner in peace."],
+demo:["Black took the top-left corner star point. One stone guards the corner, but gaps remain.",
+"Black adds a second stone to enclose the corner, and the left side slowly becomes Black's territory.",
+"Now White approaches: a move near Black's corner threatens the corner territory.",
+"An approach doesn't capture at once — it fights for territory. Black encloses, White approaches, and the corner gets lively."],
+puzzles:[["Enclose the corner: Black adds a second stone on the left to guard the top-left corner","Play on the glowing enclosure point.","Corner enclosed! Two stones guard it together, much safer."],
+["Approach: White took the top-right corner — Black approaches it","Play on the glowing approach point.","Approach played! White won't enclose the corner in peace."],
+["The opponent has one stone in a corner. What should you do first?","Approach it and fight for the corner territory.","Right! Approaching to fight for the corner is worth more than playing in the center.",["Approach the corner","Play in the very center","Pass"]]],
+challenge:["Mini challenge: White took the bottom-left corner — Black approaches from below","Play on the glowing approach point.","Approach played! You can approach all four corners now."]},
+{story:["After guarding a corner, stretch along the side to make territory — an <b>extension 拆边 chāibiān</b>. Too close is slow; too far gets cut.",
+"Remember: two empty points between is a two-space extension, three is a three-space extension. Not too far, not too close — just right!"],
+demo:["Black guards the top-left corner. Next, extend along the top side to surround more territory.",
+"Two empty points between them — a <b>two-space extension</b>. The stones watch over each other as the side territory grows.",
+"Three empty points between them — a <b>three-space extension</b>. Farther means more territory, but a bigger gap.",
+"Extend too far and White slips into the middle to cut you. Extensions should be not too far, not too close."],
+puzzles:[["Two-space extension: Black extends along the top — play on the glowing point","Two empty points between — not too far, not too close.","Extension played! The side territory grows."],
+["Three-space extension: Black extends farther along the bottom","Play on the glowing point, with three empty points between.","Extension played! More territory — but watch the middle."],
+["White wants to cut the extension stones. Black, connect first","Play between the two black stones.","Connected! When an extension is threatened, connect to stay safe."]],
+challenge:["Mini challenge: two-space extension down the right side from the top-right corner","Play on the glowing point, two empty points between.","Extension played! You can extend along every side now."]},
+{story:["In the corner there is a pattern both sides are happy with, called <b>joseki 定式 dìngshì</b>. Don't just memorize it — understand it: you get the corner, I get the outside, fair for both.",
+"After a joseki, the corner settles down and both sides go play big moves elsewhere."],
+demo:["Black holds the top-left corner area. White is coming to approach.",
+"White approaches, playing near Black's corner to fight for territory.",
+"Black extends down the left side to guard the corner. The corner territory is secure.",
+"White extends along the top and develops outside. Black gets the corner, White gets the outside — that's the joseki idea: fair for both."],
+puzzles:[["Joseki practice: Black extends down the left to guard the corner","Play on the glowing point and secure the corner territory.","Corner guarded! In this joseki, Black gets the corner."],
+["Joseki practice: White extends along the top to develop outside","Play on the glowing point, one empty point between.","Developed! In this joseki, White gets the outside."],
+["The joseki is finished and both sides are settled. What next?","The corner is fair now — go play a big move elsewhere.","Right! After a joseki, take a big point elsewhere instead of fighting on in the corner.",["Keep fighting in the corner","Play a big move elsewhere and take a new corner","Pass and rest"]]],
+challenge:["Mini challenge: joseki on the other side — White extends down the right to guard its corner","Play on the glowing point and secure the top-right corner.","Corner guarded! The side changed, but the joseki idea stays: fair for both."]},
+{story:["The board grew up! The <b>13×13 board 十三路 shísān lù</b> is one size bigger than 9×9, with more stories in the corners, sides and center.",
+"The rules are exactly the same, just more space. Still golden corners, silver sides, grassy center — corners first!"],
+demo:["The 13×13 board, with star points near the four corners and in the center. Count: 13 lines each way.",
+"Take the four corners first. The board is bigger, but corners are still most valuable.",
+"Then extend along the sides and develop toward the center. On a big board, see the whole board.",
+"The center is tiānyuán. Master the 13×13 board, and one day you can challenge the big 19×19 board!"],
+puzzles:[["First move: take a corner star point","Tap a star point near any corner.","Golden corner! Corners first on 13×13 too."],
+["From 9×9 to 13×13, what stays the same?","Think about the rules and the proverb.","Right! The rules are the same, and golden corners, silver sides, grassy center still holds.",["The rules and the corners-first proverb","The colours of the stones","Who moves first"]],
+["Tap tiānyuán, the center of the 13×13 board","Find where the two middle lines cross.","Tiānyuán found! That's the center of the 13×13 board."]],
+challenge:["Mini challenge: White took the top-right corner — Black approaches","Play on the glowing approach point.","Approach played! Approaching works the same on a big board."]},
+{story:["Halfway through a game, lift your head and look: who has more territory? That's <b>positional judgment 形势判断 xíngshì pànduàn</b>. Count the empty points each side surrounds.",
+"When ahead, guard safely; when behind, chase big points. And don't forget White's komi!"],
+demo:["Black's wall surrounds 18 points on the left, White's wall 18 on the right. Territory is equal, so White's komi puts White ahead for now.",
+"Black's wall pushed one column right: 27 points on the left against White's 18. Black is ahead!",
+"Opening judgment: two corners each, about even. Next, take a big point on the side.",
+"Judging in three steps: count Black's territory, count White's, add komi. Know the score and play calmly."],
+puzzles:[["How many points has the black wall surrounded on the left?","Two columns of empty points on the left, 5 in each.","2 columns × 5 = 10 points. Counting territory means counting surrounded empty points.",["5 points","10 points","15 points"]],
+["Black has 27 points, White 18 plus 6.5 komi. Who is ahead?","Which is bigger, 27 or 18 + 6.5?","Black is ahead! 27 is more than 24.5, so the position favors Black.",["Black is ahead","White is ahead","Exactly tied"]],
+["Judgment: fill the gap in Black's wall and guard the territory on the left","The wall is missing one stone in the middle.","Filled! Guarding big territory keeps the position safe."]],
+challenge:["Mini challenge: 18 points each, White has 6.5 komi. Who is ahead?","When territory is equal, komi decides.","White is ahead! Equal territory, so komi gives White the edge.",["Black is ahead","White is ahead","Exactly tied"]]},
+{story:["The Level 2 final is here! First, warm-up puzzles: capture, life and death, and positional judgment — review everything.",
+"Then finish a full graduation game against the robot on the <b>13×13 board</b>. When you finish, a graduation certificate is waiting for you!"],
+demo:["The graduation game is on the 13×13 board: corners, approaches, extensions — finish the whole game!",
+"Warm-up one: two white stones have one liberty left — capture them together.",
+"Warm-up two: the bent three's vital point is at the bend — first to play decides life and death.",
+"Finish the graduation game, count the territory, review together, and receive your Level 2 certificate. You are a real Go player now!"],
+puzzles:[["Graduation puzzle 1: capture two white stones at once","They share one last liberty.","Captured! Your basics are solid."],
+["Graduation puzzle 2: live with the bent three — play the vital point","Play at the bend to make two eyes.","Alive! You remembered the life-and-death vital point."],
+["Graduation puzzle 3: Black 27 points, White 18 plus 6.5 komi. Who is ahead?","Which is bigger, 27 or 24.5?","Black is ahead! You have learned positional judgment.",["Black is ahead","White is ahead","Exactly tied"]]],
+challenge:["Mini challenge: graduation double atari — atari both white stones with one move","Play on the shared liberty between the two white stones.","Double atari! Are you ready for the 13×13 graduation game?"]}];
+var L2_PHIL=[
+{"t":"倒扑与贪心","tpy":"dǎopū yǔ tānxīn","en":"The Snapback and Greed","c":"#e8837a","body":"倒扑最怕贪心：一颗送上门的棋子，可能是陷阱。吃之前先数气，想一想吃完会怎样。","py":"Dǎopū zuì pà tānxīn: yì kē sòng shàng mén de qízǐ, kěnéng shì xiànjǐng. Chī zhīqián xiān shǔ qì, xiǎng yi xiǎng chīwán huì zěnyàng.","bodyEn":"A snapback punishes greed: a stone that looks like a free gift may be a trap. Before you capture, count liberties and think about what happens next.","q":"你有没有因为太着急，错过检查一件事？","qpy":"Nǐ yǒu méiyǒu yīnwèi tài zháojí, cuòguò jiǎnchá yí jiàn shì?","qEn":"Have you ever been in such a hurry that you forgot to check something?"},
+{"t":"接不归与转弯","tpy":"jiēbùguī yǔ zhuǎnwān","en":"A Turn Under the Stones","c":"#7fc8d8","body":"棋子被提走，不一定是结束。有时换个位置再下，反而能打开新路。遇到挫折，也可以转个弯想一想。","py":"Qízǐ bèi tízǒu, bù yídìng shì jiéshù. Yǒushí huàn gè wèizhi zài xià, fǎn'ér néng dǎkāi xīn lù. Yùdào cuòzhé, yě kěyǐ zhuǎn gè wān xiǎng yi xiǎng.","bodyEn":"Losing stones is not always the end. Sometimes playing again from a new angle opens a new road. When you meet a setback, try turning and thinking differently.","q":"一件事不顺利时，你会换什么方法试试？","qpy":"Yí jiàn shì bù shùnlì shí, nǐ huì huàn shénme fāngfǎ shìshi?","qEn":"When something doesn't go well, what different way could you try?"},
+{"t":"双打吃与选择","tpy":"shuāngdǎchī yǔ xuǎnzé","en":"Choosing What to Save","c":"#f2c94c","body":"双打吃时只能救一组棋，要先想哪组更重要。生活里时间有限，也要先做最重要的事。","py":"Shuāngdǎchī shí zhǐ néng jiù yì zǔ qí, yào xiān xiǎng nǎ zǔ gèng zhòngyào. Shēnghuó lǐ shíjiān yǒuxiàn, yě yào xiān zuò zuì zhòngyào de shì.","bodyEn":"In a double atari you can save only one group, so first decide which matters more. In life, time is limited too — do the most important thing first.","q":"事情很多时，你怎样决定先做哪件？","qpy":"Shìqing hěn duō shí, nǐ zěnyàng juédìng xiān zuò nǎ jiàn?","qEn":"When you have many things to do, how do you decide what to do first?"},
+{"t":"引征与提前准备","tpy":"yǐnzhēng yǔ tíqián zhǔnbèi","en":"Preparing Ahead","c":"#5aa469","body":"一颗引征就能救下整串棋，因为它提前站在路上。提前准备好，遇到困难时就有人接应。","py":"Yì kē yǐnzhēng jiù néng jiùxià zhěng chuàn qí, yīnwèi tā tíqián zhàn zài lùshang. Tíqián zhǔnbèi hǎo, yùdào kùnnán shí jiù yǒu rén jiēyìng.","bodyEn":"One ladder breaker can save a whole group because it was waiting on the path ahead of time. Prepare early, and help will be there when trouble comes.","q":"你会提前准备什么，让明天更顺利？","qpy":"Nǐ huì tíqián zhǔnbèi shénme, ràng míngtiān gèng shùnlì?","qEn":"What could you prepare ahead of time to make tomorrow go smoothly?"},
+{"t":"枷与温柔的力量","tpy":"jiā yǔ wēnróu de lìliàng","en":"The Gentle Net","c":"#4a90c4","body":"枷不紧追不舍，只是轻轻罩住。很多问题不用硬碰硬，换个角度，轻轻一罩就解决了。","py":"Jiā bù jǐn zhuī bù shě, zhǐshì qīngqīng zhàozhù. Hěn duō wèntí búyòng yìng pèng yìng, huàn gè jiǎodù, qīngqīng yí zhào jiù jiějué le.","bodyEn":"A net doesn't chase hard; it covers gently. Many problems don't need force — change your angle, cover gently, and they are solved.","q":"你有没有用温柔的方法解决过一个难题？","qpy":"Nǐ yǒu méiyǒu yòng wēnróu de fāngfǎ jiějué guo yí gè nántí?","qEn":"Have you ever solved a hard problem in a gentle way?"},
+{"t":"扑与舍得","tpy":"pū yǔ shědé","en":"Letting One Stone Go","c":"#7fc8d8","body":"扑要先舍得一颗子，才能得到一整串。有时放下小小的东西，才能得到更大的收获。","py":"Pū yào xiān shědé yì kē zǐ, cái néng dédào yì zhěng chuàn. Yǒushí fàngxià xiǎoxiǎo de dōngxi, cái néng dédào gèng dà de shōuhuò.","bodyEn":"A throw-in first lets one stone go, and only then gains a whole group. Sometimes letting go of something small brings a much bigger reward.","q":"你放下过什么小东西，后来得到了更大的收获？","qpy":"Nǐ fàngxià guo shénme xiǎo dōngxi, hòulái dédàole gèng dà de shōuhuò?","qEn":"What small thing have you let go of, and later gained something bigger?"},
+{"t":"要点与关键一步","tpy":"yàodiǎn yǔ guānjiàn yí bù","en":"The One Key Move","c":"#e8837a","body":"直三曲三只差一步：中间的要点。很多事情也有关键一步，找到它，问题就解开一半。","py":"Zhísān qūsān zhǐ chà yí bù: zhōngjiān de yàodiǎn. Hěn duō shìqing yě yǒu guānjiàn yí bù, zhǎodào tā, wèntí jiù jiěkāi yíbàn.","bodyEn":"Straight and bent three turn on one move: the vital point in the middle. Many problems have a key step too — find it, and half the problem is solved.","q":"你最近找到过一个问题的关键一步吗？","qpy":"Nǐ zuìjìn zhǎodào guo yí gè wèntí de guānjiàn yí bù ma?","qEn":"Have you found the key step of a problem lately?"},
+{"t":"真眼与诚实","tpy":"zhēnyǎn yǔ chéngshí","en":"Real Eyes, Honest Hearts","c":"#f2c94c","body":"假眼看起来安全，其实守不住。做人也一样：真本领才是真眼，装出来的安全靠不住。","py":"Jiǎyǎn kàn qǐlái ānquán, qíshí shǒu bù zhù. Zuòrén yě yíyàng: zhēn běnlǐng cái shì zhēnyǎn, zhuāng chūlái de ānquán kào bù zhù.","bodyEn":"A false eye looks safe but cannot hold. People are the same: real skill is a real eye, while pretend safety cannot be trusted.","q":"你的一个真本领是什么？","qpy":"Nǐ de yí gè zhēn běnlǐng shì shénme?","qEn":"What is one real skill you have?"},
+{"t":"对杀与数清","tpy":"duìshā yǔ shǔqīng","en":"Count Before You Race","c":"#5aa469","body":"对杀前先数清双方的气，再决定下不下。做事前数一数、想一想，就不会慌慌张张。","py":"Duìshā qián xiān shǔqīng shuāngfāng de qì, zài juédìng xià bù xià. Zuòshì qián shǔ yi shǔ, xiǎng yi xiǎng, jiù búhuì huānghuāngzhāngzhāng.","bodyEn":"Before a capturing race, count both sides' liberties, then decide. Counting and thinking before you act keeps you from panicking.","q":"做一件大事前，你会先数一数什么？","qpy":"Zuò yí jiàn dàshì qián, nǐ huì xiān shǔ yi shǔ shénme?","qEn":"Before doing something big, what do you count or check first?"},
+{"t":"守角与守承诺","tpy":"shǒujiǎo yǔ shǒu chéngnuò","en":"Guarding Your Corner","c":"#4a90c4","body":"守角要下第二颗子，角才稳。答应别人的事也一样：说到还要做到，才算守住。","py":"Shǒujiǎo yào xià dì-èr kē zǐ, jiǎo cái wěn. Dāying biérén de shì yě yíyàng: shuōdào hái yào zuòdào, cái suàn shǒuzhù.","bodyEn":"A corner needs a second stone to be safe. Promises are the same: saying it and then doing it is what truly guards it.","q":"你答应过别人什么事，后来做到了吗？","qpy":"Nǐ dāying guo biérén shénme shì, hòulái zuòdàole ma?","qEn":"What promise have you made to someone, and did you keep it?"},
+{"t":"拆边与距离","tpy":"chāibiān yǔ jùlí","en":"The Right Distance","c":"#7fc8d8","body":"拆边太近太慢，太远会被切断。和朋友相处也一样：不远不近，互相照应，刚刚好。","py":"Chāibiān tài jìn tài màn, tài yuǎn huì bèi qiēduàn. Hé péngyou xiāngchǔ yě yíyàng: bù yuǎn bù jìn, hùxiāng zhàoyìng, gānggāng hǎo.","bodyEn":"Extend too close and you're slow; too far and you get cut. Friendship is the same: not too far, not too close, watching over each other — just right.","q":"你和好朋友怎样互相照应？","qpy":"Nǐ hé hǎo péngyou zěnyàng hùxiāng zhàoyìng?","qEn":"How do you and your good friend look after each other?"},
+{"t":"定式与双赢","tpy":"dìngshì yǔ shuāngyíng","en":"Joseki and Win-Win","c":"#e8837a","body":"定式里双方都得到想要的：一个得角，一个得外边。合作时想一想双赢，大家都开心。","py":"Dìngshì lǐ shuāngfāng dōu dédào xiǎng yào de: yí gè dé jiǎo, yí gè dé wàibiān. Hézuò shí xiǎng yi xiǎng shuāngyíng, dàjiā dōu kāixīn.","bodyEn":"In a joseki both sides get what they want: one gets the corner, the other the outside. When you work with others, think win-win and everyone is happy.","q":"你和朋友合作时，怎样让两个人都开心？","qpy":"Nǐ hé péngyou hézuò shí, zěnyàng ràng liǎng gè rén dōu kāixīn?","qEn":"When you work with a friend, how can you make both of you happy?"},
+{"t":"大棋盘与大世界","tpy":"dà qípán yǔ dà shìjiè","en":"A Bigger Board, a Bigger World","c":"#f2c94c","body":"棋盘从 9 路长到 13 路，世界变大了，规则没有变。长大也一样：勇敢探索，记住基本的道理。","py":"Qípán cóng jiǔ lù zhǎng dào shísān lù, shìjiè biàn dà le, guīzé méiyǒu biàn. Zhǎngdà yě yíyàng: yǒnggǎn tànsuǒ, jìzhù jīběn de dàolǐ.","bodyEn":"The board grows from 9 to 13 lines and the world gets bigger, but the rules don't change. Growing up is the same: explore bravely and remember the basic truths.","q":"你长大以后，想探索什么新地方？","qpy":"Nǐ zhǎngdà yǐhòu, xiǎng tànsuǒ shénme xīn dìfang?","qEn":"When you grow up, what new place would you like to explore?"},
+{"t":"形势判断与看清自己","tpy":"xíngshì pànduàn yǔ kànqīng zìjǐ","en":"Seeing Where You Stand","c":"#5aa469","body":"形势判断是诚实地数一数：我领先还是落后？看清自己，才能决定下一步怎么走。","py":"Xíngshì pànduàn shì chéngshí de shǔ yi shǔ: wǒ lǐngxiān háishì luòhòu? Kànqīng zìjǐ, cái néng juédìng xià yí bù zěnme zǒu.","bodyEn":"Positional judgment means counting honestly: am I ahead or behind? Only when you see where you stand can you choose your next step.","q":"你怎样知道自己一件事做得好不好？","qpy":"Nǐ zěnyàng zhīdào zìjǐ yí jiàn shì zuò de hǎo bù hǎo?","qEn":"How do you know whether you are doing something well?"},
+{"t":"第二级毕业","tpy":"dì-èr jí bìyè","en":"Level 2 Graduation","c":"#4a90c4","body":"从倒扑到定式，从 9 路到 13 路，你的棋盘变大了。毕业不是结束，是去更大世界下棋的开始。","py":"Cóng dǎopū dào dìngshì, cóng jiǔ lù dào shísān lù, nǐ de qípán biàn dà le. Bìyè bú shì jiéshù, shì qù gèng dà shìjiè xiàqí de kāishǐ.","bodyEn":"From snapbacks to joseki, from 9 lines to 13, your board has grown. Graduation is not the end — it is the start of playing in a bigger world.","q":"学完第二级，你最想和谁下一盘 13 路棋？","qpy":"Xuéwán dì-èr jí, nǐ zuì xiǎng hé shéi xià yì pán shísān lù qí?","qEn":"Now that you have finished Level 2, who would you most like to play a 13×13 game with?"}];
+var L2_HOOKS=[
+ ["mo","送一颗子给对方吃，还能大获全胜？倒扑的陷阱来啦，嘿嘿！"],
+ ["xue","被提走的棋子下面，藏着一个秘密。今天我们学接不归。"],
+ ["mo","一手打吃两组棋！双打吃来啦，看对方救哪边，嘿嘿。"],
+ ["xue","征子的路上藏着接应的棋子。今天我们找一找引征在哪里。"],
+ ["mo","撒网啦！今天学枷吃，斜着一罩，对方往哪跑都没用。"],
+ ["mo","舍一颗子，得一整串！扑和门吃，今天教你这招魔法。"],
+ ["xue","三个空点决定一块棋的生死。直三曲三，要点在哪里？"],
+ ["mo","真眼假眼分得清吗？今天学做眼，也学破眼！"],
+ ["xue","两组棋赛跑堵气，谁的气先没？对杀之前，先数清。"],
+ ["mo","角是宝藏！守住自己的角，再去挂对方的角，出发！"],
+ ["xue","沿着边伸展，像小树长枝。拆边不远不近，刚刚好。"],
+ ["mo","角上有一套公平的下法，双方都开心。定式来啦！"],
+ ["mo","棋盘长大啦！13 路新世界，角边中间都等你探索。"],
+ ["xue","抬头看全局：谁的地多，谁领先？今天学形势判断。"],
+ ["mo","第二级毕业赛！热身题加 13 路毕业对局，证书在终点等你！"]];
+var L2_HOOKS_EN=[
+"Give away a stone and still win big? Here comes the snapback trap, hee hee!",
+"Under the captured stones hides a secret. Today we learn under the stones.",
+"One move, two ataris! Here comes the double atari — which side will they save? Hee hee.",
+"A rescue stone hides on the ladder path. Today we hunt for the ladder breaker.",
+"Casting the net! Today we learn the net — cover diagonally and there's no escape.",
+"Give one stone, gain a whole group! Today, the magic of the throw-in.",
+"Three empty points decide life and death. Straight three, bent three — where's the vital point?",
+"Can you tell a real eye from a false one? Today: making eyes and destroying them!",
+"Two groups race to fill liberties. Whose breath runs out first? Count before the race.",
+"Corners are treasure! Guard your own corner, then approach theirs. Let's go!",
+"Stretch along the side like a little tree growing branches. Not too far, not too close.",
+"There's a fair pattern in the corner that makes both sides happy. Joseki time!",
+"The board grew up! A new 13×13 world — corners, sides and center await.",
+"Lift your head and see the whole board: who has more territory? Today, positional judgment.",
+"The Level 2 final! Warm-up puzzles plus a 13×13 graduation game — a certificate waits at the finish!"];
+var L2_LEARNED=[
+"倒扑：扑进一子，对方贪吃后只剩一口气，就能反吃整串。",
+"接不归：子被提走后下回原处打吃，对方接上也救不回来。",
+"双打吃：一手同时打吃两组棋，对方只能救一组。",
+"征子前先看整条路：有引征接应，征子就失效，要改用枷。",
+"枷吃斜着罩住对方，往哪逃都被打吃，也不怕引征。",
+"扑是送子进对方眼里，对方吃后只剩一口气，再反吃整串，叫门吃。",
+"直三和曲三的要点都在正中间：先下中间，做眼活棋或破眼杀棋。",
+"做眼抢要点做出两个真眼；假眼旁边的子只剩一口气，下进去就能破。",
+"对杀先数气：气多的赢，气一样多先下的赢，有眼多一口气。",
+"守角用第二颗子守住角；挂角靠近对方一颗子的角抢地。",
+"拆边沿边伸展围地：空两点拆二、空三点拆三，太远会被切断。",
+"定式是角上双方公平的下法：一边得角、一边得外边，下完去别处。",
+"13 路棋盘规则一样、地盘更大，还是先占角、再拆边、看全局。",
+"形势判断：数黑地、数白地、加贴目，领先守住、落后抢大点。",
+"完成第二级 15 课！倒扑、死活、定式、13 路棋盘，你都学会啦。"];
+var L2_LEARNED_EN=[
+"Snapback: throw in one stone; if the opponent greedily captures and is left with one liberty, capture the whole group back.",
+"Under the stones: after your stones are captured, play back underneath to atari — connecting cannot save the opponent.",
+"Double atari: one move ataris two groups at once, and the opponent can save only one.",
+"Check the whole ladder path first: a ladder breaker rescues the stones, so use a net instead.",
+"A net covers stones diagonally; every escape ends in atari, and ladder breakers can't help.",
+"A throw-in sacrifices a stone inside the opponent's eye; after they capture with one liberty left, you capture the whole group — connect-and-die.",
+"The vital point of straight and bent three is the middle: play it first to live with two eyes or to kill.",
+"Make two real eyes by taking the vital point; a false eye falls when you play in and capture its weak guard stone.",
+"In a capturing race, count liberties first: more liberties wins, equal liberties favors the player to move, and an eye adds a liberty.",
+"Enclose your corner with a second stone; approach an opponent's one-stone corner to fight for its territory.",
+"Extend along the side to make territory: two spaces or three spaces — too far and you get cut.",
+"A joseki is a fair corner pattern: one side gets the corner, the other the outside — then play elsewhere.",
+"The 13×13 board has the same rules and more space: corners first, then extensions, and see the whole board.",
+"Positional judgment: count Black's territory, White's territory and komi — guard a lead, chase big points when behind.",
+"You finished Level 2: 15 lessons of snapbacks, life and death, joseki and the 13×13 board!"];
+var L2_GLOSS=[
+["倒扑","dǎopū","snapback","扑进一子，对方贪吃后只剩一口气，再反吃整串。"],
+["接不归","jiēbùguī","under the stones","子被提走后下回原处打吃，对方接上也救不回来。"],
+["双打吃","shuāngdǎchī","double atari","一手同时打吃两组棋，对方只能救一组。"],
+["引征","yǐnzhēng","ladder breaker","征子路上接应的棋子，让征子失效。"],
+["扑","pū","throw-in","把一颗子送进对方眼里，准备反吃。"],
+["门吃","ménchī","connect-and-die","扑进去、对方吃、再反吃一串的吃子法。"],
+["直三","zhísān","straight three","三个空点排成直排，要点在正中间。"],
+["曲三","qūsān","bent three","三个空点排成弯形，要点在拐弯处。"],
+["要点","yàodiǎn","vital point","决定一块棋生死或胜负的关键空点。"],
+["假眼","jiǎyǎn","false eye","看起来像眼，但守眼的子只剩一口气，守不住。"],
+["守角","shǒujiǎo","corner enclosure","在角上再下一颗子，守住角上的地。"],
+["挂角","guàjiǎo","approach move","靠近对方一颗子的角下一手，抢角上的地。"],
+["拆边","chāibiān","extension","沿着边伸展围地，空两点拆二、空三点拆三。"],
+["定式","dìngshì","joseki","角上双方公平的下法，一边得角、一边得外边。"]];
+var L2_GLOSS_EN=[
+"Throw in one stone; after the opponent greedily captures with one liberty left, capture the whole group back.",
+"After your stones are captured, play back underneath to atari; connecting cannot save the opponent.",
+"One move ataris two groups at once; the opponent can save only one.",
+"A friendly stone on the ladder path that rescues the group and breaks the ladder.",
+"Sacrificing one stone inside the opponent's eye to set up a counter-capture.",
+"Throw in, let the opponent capture and connect, then capture the whole group back.",
+"Three empty points in a row; the vital point is the middle.",
+"Three empty points in a bent shape; the vital point is at the bend.",
+"The key empty point that decides life and death.",
+"A point that looks like an eye but cannot hold because a guard stone has one liberty left.",
+"Adding a second stone to secure your corner territory.",
+"Playing near an opponent's one-stone corner to fight for its territory.",
+"Extending along the side to make territory, two or three spaces away.",
+"A fair corner pattern: one side gets the corner, the other the outside."];
+
+/* Level 3 (lessons 31-45) content data for Go Quest. Loaded alongside the main HTML; defines L3_* globals only. */
+var L3_LESSONS=[
+{"id":31,"title":"19 路大棋盘","en":"The 19×19 Board","term":"19 路棋盘 shíjiǔ lù qípán · 19×19 board","story":[["mo","哇，第三级啦！正式比赛常用<b>19 路棋盘</b>：横竖各 19 条线，一共 <b>361 个交叉点</b>，像一片大星空。"],["xue","别怕大。道理没变：还是先占角、再占边、最后看中间。13 路是很好的练习桥，9 路适合快棋。"]],"demo":[[["...................","...................","...................","...................","...................","...................","...................","...................","...................","...................","...................","...................","...................","...................","...................","...................","...................","...................","..................."],"19 路棋盘有 9 个小圆点，叫<b>星位</b>；正中间是<b>天元</b>。",[[3,3],[9,3],[15,3],[3,9],[9,9],[15,9],[3,15],[9,15],[15,15]]],[["...................","...................","...................","...B...........W...","...................","...................","...................","...................","...................","...................","...................","...................","...................","...................","...................","...W...........B...","...................","...................","..................."],"大棋盘开局也先占四个角。角上的星位在第 4 线上。",[[3,3],[15,3],[3,15],[15,15]]],[[".............",".............",".............","...B.........",".............",".............",".............",".............",".............",".........W...",".............",".............","............."],"13 路棋盘有 169 个点，故事比 9 路多，又不会太久。",[[3,3],[9,9]]],[[".........",".........","..B......",".........",".........",".........","......W..",".........","........."],"时间少就下 9 路，时间多试试 13 路或 19 路。选适合自己的大小。",[[2,2],[6,6]]]],"puzzles":[PZ({"rows":[".........",".........",".........",".........",".........",".........",".........",".........","........."],"play":1,"goal":"point","ans":[[2,2],[6,2],[2,6],[6,6]],"prompt":"在 9 路棋盘上占一个角上的星位","hint":"角附近带小圆点的点，在第 3 线上。","why":"占角啦！大棋盘小棋盘，都先占角。"}),PZ({"rows":[".....",".....",".....",".....","....."],"play":1,"goal":"choice","choices":["19 个","190 个","361 个"],"answer":2,"prompt":"19 路棋盘一共有多少个交叉点？","hint":"19×19，算一算。","why":"19×19=361 个交叉点，像一片星空。"}),PZ({"rows":[".....",".....",".....",".....","....."],"play":1,"goal":"choice","choices":["9 路棋盘","19 路棋盘","不下棋了"],"answer":0,"prompt":"只有 10 分钟，想下完一盘，选哪种棋盘？","hint":"点越少，下得越快。","why":"9 路适合快棋；时间多再下大棋盘。"})],"challenge":PZ({"rows":[".........",".........",".........",".........",".........",".........",".........",".........","........."],"play":1,"goal":"point","ans":[[4,4]],"prompt":"小挑战：点出 9 路棋盘的天元","hint":"正中间的点。","why":"天元！站在中间，能看向四面八方。"}),"phil":30},
+{"id":32,"title":"星位与小目","en":"Star Point & 3-4 Point","term":"小目 xiǎomù · 3-4 point","story":[["xue","占角有两种明星下法：<b>星位</b>在第 4 线，跑得快、影响大；<b>小目</b>一条边第 3 线、另一边第 4 线，守角更结实。"],["mo","想要速度选星位，想要稳稳的角选小目。方向也很重要：小目的长边朝哪儿，就更想往哪边发展！"]],"demo":[[[".........",".........","..B......",".........",".........",".........",".........",".........","........."],"9 路棋盘上，角星位在第 3 线；19 路上在第 4 线，都是离角不远的好点。",[[2,2]]],[[".........",".........","...B.....",".........",".........",".........",".........",".........","........."],"小目：一边第 4 线、一边第 3 线（亮光旁）。它把角守得更紧。",[[2,3],[3,2]]],[[".........",".........","...B.....",".....W...",".........",".........",".........",".........","........."],"对方来<b>挂角</b>靠近小目时，要想：守角，还是向边上发展？",[[5,3]]],[[".........",".........","...B.....","..B......",".........",".........",".........",".........","........."],"两颗子配合守角，角地更安全。伙伴一起，力量大。",[[2,2]]]],"puzzles":[PZ({"rows":[".........",".........",".........",".........",".........",".........",".........",".........","........."],"play":1,"goal":"point","ans":[[2,2],[6,2],[2,6],[6,6]],"prompt":"占一个角上的星位","hint":"带小圆点的角点。","why":"星位！速度快，影响大。"}),PZ({"rows":[".........",".........",".........",".........",".........",".........",".........",".........","........."],"play":1,"goal":"point","ans":[[2,3],[3,2]],"prompt":"在左上角下小目（两种方向都可以）","hint":"一边第 3 线、一边第 4 线，离角近一点。","why":"小目！守角结实，还能向边发展。"}),PZ({"rows":[".....",".....",".....",".....","....."],"play":1,"goal":"choice","choices":["小目","天元","对方的角里"],"answer":0,"prompt":"想稳稳守住角地，更适合先下哪里？","hint":"想想哪种占角离角更紧。","why":"小目守角更结实；星位更快、影响更大。"})],"challenge":PZ({"rows":[".........",".........","...B.....",".........",".........",".........",".........",".........","........."],"play":1,"goal":"point","ans":[[2,3]],"prompt":"小挑战：给小目找个守角伙伴，下在斜对面","hint":"小目在右边，伙伴下在左下斜对面。","why":"守角伙伴到位，角地更安全啦。"}),"phil":31},
+{"id":33,"title":"布局方向","en":"Opening Direction","term":"大场 dàchǎng · big opening point","story":[["mo","<b>布局</b>就是开局摆阵：先占角，再守角或挂角，然后抢边上的<b>大场</b>——空空的大地方！"],["xue","方向有讲究：朝自己强壮的棋发展，地会连成片；朝对方厚墙冲，就像撞墙。先看全盘，再落子。"]],"demo":[[[".........",".........","..B...W..",".........",".........",".........","..W...B..",".........","........."],"四个角都占好了。下一步看边上：哪边最空、最大？",[[4,2],[4,6]]],[[".........",".........","..B.B.W..",".........",".........",".........","..W...B..",".........","........."],"黑棋抢下上边大场，把两个角连成一片大势力。",[[4,2]]],[[".........",".........","..B...W..","..B......","..B......",".........",".........",".........","........."],"黑墙朝右。向右边发展最顺，墙的力量能帮忙。",[[4,3],[5,3]]],[[".........",".........","..B...W..","......W..","......W..",".........",".........",".........","........."],"白墙很厚。别一头撞上去，先去别的大场。",[[4,6]]]],"puzzles":[PZ({"rows":[".....",".....",".....",".....","....."],"play":1,"goal":"choice","choices":["占一个空角","在自己活棋里填一子","吃掉一颗没用的子"],"answer":0,"prompt":"开局时，哪个最大？","hint":"金角银边：先做大而容易的地方。","why":"空角最大！先占角，再抢大场。"}),PZ({"rows":[".........",".........","..B...W..",".........",".........",".........","..W......",".........","........."],"play":1,"goal":"point","ans":[[6,6]],"prompt":"还有一个空角，占它的星位","hint":"右下角还空着。","why":"最后一个角也占好啦，布局整齐。"}),PZ({"rows":[".....",".....",".....",".....","....."],"play":1,"goal":"choice","choices":["向右边空地发展","撞向对方厚墙","填自己眼里"],"answer":0,"prompt":"你的厚墙朝向右边，下一步往哪发展最好？","hint":"让墙的力量帮忙围地。","why":"朝自己强壮的方向发展，地连成片。"})],"challenge":PZ({"rows":[".........",".........","..B...W..",".........",".........",".........","..W...B..",".........","........."],"play":1,"goal":"point","ans":[[4,2]],"prompt":"小挑战：抢上边正中间的大场","hint":"上边两个角中间的空点。","why":"大场抢到了！边上势力连起来啦。"}),"phil":32},
+{"id":34,"title":"厚与薄","en":"Thickness & Thinness","term":"厚棋 hòu qí · thickness","story":[["xue","<b>厚棋</b>像结实的城墙：没有弱点，不怕打。厚棋不要用来围小地，要用来<b>攻击</b>对方的弱棋。"],["mo","<b>薄棋</b>就危险啦：有断点、气又少。薄棋先补好——连接、做眼、逃向朋友。"]],"demo":[[[".......",".BB....",".BB....",".BB....",".......",".......","......."],"黑棋结结实实，没有断点，这叫厚。",[[1,2],[2,2]]],[[".......","..W....",".B.B...","..W....",".......",".......","......."],"两颗黑子中间有断点，白棋一下就切断——这叫薄。",[[2,2]]],[[".......","..W....",".BBB...","..W....",".......",".......","......."],"补上断点连成一片，薄棋变厚啦。",[[2,2]]],[[".......",".B.....",".BB....",".B..W..",".......",".......","......."],"厚墙在左边，把白弱子朝厚墙赶，它就难逃。",[[4,3]]]],"puzzles":[PZ({"rows":[".......","..W....",".B.B...","..W....",".......",".......","......."],"play":1,"goal":"connect","a":[1,2],"b":[3,2],"ans":[[2,2]],"prompt":"补好断点，把薄棋连起来","hint":"下在两颗黑子中间。","why":"连接成功！薄棋变厚，不怕切断啦。"}),PZ({"rows":[".....",".....",".....",".....","....."],"play":1,"goal":"choice","choices":["攻击对方的弱棋","在墙边围一小块地","把墙拆掉"],"answer":0,"prompt":"你有一堵厚墙，最好的用法是？","hint":"厚棋的力量要用在战斗里。","why":"用厚棋攻击弱棋，能围地又能得势。"}),PZ({"rows":[".....","..W..",".WBW.",".....","....."],"play":1,"goal":"save","target":[2,2],"minLibs":3,"ans":[[2,3]],"prompt":"这颗黑子很薄又被打吃，救它！","hint":"朝唯一空方向延长。","why":"逃出来啦！气变多，薄棋有救了。"})],"challenge":PZ({"rows":[".......","..B....",".W.W...","..B....",".......",".......","......."],"play":1,"goal":"connect","a":[2,1],"b":[2,3],"ans":[[2,2]],"prompt":"小挑战：上下连起来，补薄变厚","hint":"下在中间空点。","why":"连成一片！没有断点的棋最安心。"}),"phil":33},
+{"id":35,"title":"攻与守","en":"Attack & Defense","term":"攻与守 gōng yǔ shǒu · attack & defense","story":[["mo","<b>攻击</b>弱棋不一定要吃掉它！赶着它跑，你就能围地、变厚。把对方赶向你的厚墙。"],["xue","<b>防守</b>要趁早：弱棋先连接朋友、做眼，或者逃向空地。等被打吃了再救，就太晚啦。"]],"demo":[[[".......",".B.....",".B.W...",".B.....",".......",".......","......."],"黑厚墙在左，白弱子在中间。攻击它，把它赶向厚墙。",[[3,2]]],[[".......",".B.....",".B.WB..",".B.....",".......",".......","......."],"黑棋从右边压，白子只能往厚墙方向逃，越逃越难。",[[4,2]]],[[".......",".......","....W..","...B.B.","....W..",".......","......."],"防守：两颗黑子中间有断点，先连起来最安全。",[[4,3]]],[[".......",".......","....W..","...BBB.","....W..",".......","......."],"连好啦！守住弱点，才有力气进攻。",[[4,3]]]],"puzzles":[PZ({"rows":[".....","..B..",".BW..",".....","....."],"play":1,"goal":"atari","target":[2,2],"ans":[[3,2],[2,3]],"prompt":"攻击！打吃这颗白子","hint":"堵住它一口气，让它只剩一口。","why":"打吃！白子要逃跑，你就能追着得利。"}),PZ({"rows":[".....","..W..",".WBW.",".....","....."],"play":1,"goal":"save","target":[2,2],"minLibs":3,"ans":[[2,3]],"prompt":"防守！救出被打吃的黑子","hint":"朝空方向延长。","why":"救回来啦！防守及时，棋还活着。"}),PZ({"rows":[".......",".......","...W...","..B.B..","...W...",".......","......."],"play":1,"goal":"connect","a":[2,3],"b":[4,3],"ans":[[3,3]],"prompt":"防守：连接两颗黑子，别被切断","hint":"下在正中间。","why":"连成一片，防守成功！"})],"challenge":PZ({"rows":[".....",".BB..",".BWB.",".....","....."],"play":1,"goal":"capture","need":1,"ans":[[2,3]],"prompt":"小挑战：攻击到底，吃掉这颗白子","hint":"堵住最后一口气。","why":"提子成功！攻得漂亮。"}),"phil":34},
+{"id":36,"title":"侵消与打入","en":"Reduction & Invasion","term":"侵消与打入 qīnxiāo yǔ dǎrù · reduction & invasion","story":[["xue","对方围了一大片势力时，有两种办法：<b>侵消</b>是在边上轻轻压一压，让他的地变小，自己很安全。"],["mo","<b>打入</b>是勇敢跳进里面！但要能活或能逃才行。对方太厚时打入，就像跳进陷阱。"]],"demo":[[[".........",".........","..B...W..","......W..","......W..","......W..","......W..",".........","........."],"白棋在右边围了大势力。黑棋在边上侵消，轻轻压小它。",[[4,4]]],[[".........",".........","..B...W..","......W..","....B.W..","......W..","......W..",".........","........."],"侵消的一子站在外面，很安全，白地却变小了。",[[4,4]]],[[".........",".........","..B...W..",".........",".........",".........","..W...W..",".........","........."],"中间很空时，可以打入进去，抢一块地或逃出来。",[[4,4]]],[[".........",".........","....W....","...W.W...","....B....","...W.W...","....W....",".........","........."],"周围全是白厚棋时别打入——这颗黑子很难活。",[[4,4]]]],"puzzles":[PZ({"rows":[".....",".....",".....",".....","....."],"play":1,"goal":"choice","choices":["在边上侵消，轻轻压小","一头打入最里面","填自己的眼"],"answer":0,"prompt":"对方势力很大、很厚，你应该先怎么做？","hint":"安全第一，慢慢压小。","why":"侵消安全又有效。太厚的地方不要硬打入。"}),PZ({"rows":[".........",".........","..B...W..","......W..","......W..","......W..","......W..",".........","........."],"play":1,"goal":"point","ans":[[4,4]],"prompt":"侵消！下在白势力左边中间，轻轻压一压","hint":"站在白墙左边两格处。","why":"侵消成功！白地变小，你还很安全。"}),PZ({"rows":[".....",".....",".....",".....","....."],"play":1,"goal":"choice","choices":["里面很空，能活或能逃","对方厚得像城墙","自己棋还没活"],"answer":0,"prompt":"什么时候打入比较好？","hint":"打入要有活路。","why":"有活路才打入；没活路先侵消。"})],"challenge":PZ({"rows":[".........",".........","..B...W..",".........",".........",".........","..W...W..",".........","........."],"play":1,"goal":"point","ans":[[4,4]],"prompt":"小挑战：中间很空，打入天元抢地盘","hint":"正中间的点。","why":"打入成功！中间空空的，你站稳啦。"}),"phil":35},
+{"id":37,"title":"中盘战斗","en":"Middle-Game Fighting","term":"中盘 zhōngpán · middle game","story":[["mo","<b>中盘</b>是棋盘中间的大战斗！连接自己的弱棋，切断对方的弱棋，数清气再动手。"],["xue","战斗时别只盯一处。问自己：谁更弱？谁的气更少？全盘哪里最大？冷静的棋手赢中盘。"]],"demo":[[[".......",".......","...W...","..B.B..","...W...",".......","......."],"黑子中间有断点。白棋切断，黑棋就分成两队。",[[3,3]]],[[".......",".......","...W...","..BBB..","...W...",".......","......."],"黑棋先连接，一队变强，气也共享。",[[3,3]]],[[".......",".......","..BB...",".BWW...","..BB...",".......","......."],"对杀：两颗白子只剩一口气，黑棋填上就赢。",[[4,3]]],[[".......",".......","..B.B..","...W...",".......",".......","......."],"白子被围在中间。数它的气：还有四口，别急着追。",[[3,2],[2,3],[4,3],[3,4]]]],"puzzles":[PZ({"rows":[".......",".......","..BB...",".BWW...","..BB...",".......","......."],"play":1,"goal":"capture","need":2,"ans":[[4,3]],"prompt":"中盘对杀：吃掉两颗白子","hint":"它们共享最后一口气，在右边。","why":"对杀获胜！数气准，战斗赢。"}),PZ({"rows":[".....","..B..",".BW..",".....","....."],"play":1,"goal":"atari","target":[2,2],"ans":[[3,2],[2,3]],"prompt":"打吃白子，开始攻击","hint":"让它只剩一口气。","why":"打吃！中盘战斗开始啦。"}),PZ({"rows":[".......",".......","...W...","..B.B..","...W...",".......","......."],"play":1,"goal":"connect","a":[2,3],"b":[4,3],"ans":[[3,3]],"prompt":"连接黑子，别让对方切断","hint":"下在正中间。","why":"连接成功！弱棋变强队。"})],"challenge":PZ({"rows":[".......",".......","..W....","...B...",".......",".......","......."],"play":1,"goal":"liberties","target":[3,3],"prompt":"小挑战：点出中间黑子的全部气","hint":"上下左右四个空点。","why":"4 口气！战斗前先数气，心里有数。"}),"phil":36},
+{"id":38,"title":"死活进阶：四五六","en":"Life & Death II: Four, Five, Six","term":"要点 yàodiǎn · vital point","story":[["xue","眼形里空点的形状决定死活。<b>直四</b>——四个空点排成直线——不用补就活，因为能做出两个眼。"],["mo","<b>五</b>个空点成十字、<b>六</b>个空点成花形时，中间是<b>要点</b>：谁先占要点，谁就赢。角上弯四很特殊，正式比赛通常算死，别让眼形弯在角上。"]],"demo":[[[".........",".BBBBBB..",".B....B..",".BBBBBB..",".........",".........",".........",".........","........."],"直四：四个空点排成一线。对方下哪里，你都能做出两个眼，所以活棋。",[[2,2],[3,2],[4,2],[5,2]]],[[".......","..BBB..",".BB.BB.",".B...B.",".BB.BB.","..BBB..","......."],"十字五：五个空点像十字。中心是要点，先占中心！",[[3,3]]],[[".......","..BBB..",".BB.BB.",".B.B.B.",".BB.BB.","..BBB..","......."],"黑棋占了中心，剩下四个分开的空点——眼够多，活啦。",[[3,2],[2,3],[4,3],[3,4]]],[[".........",".........","..BBBBB..","..BB..B..","..B...B..","..BB.BB..","..BBBBB..",".........","........."],"花六：六个空点像小花。中心还是要点，先下中心最安全。",[[4,4]]]],"puzzles":[PZ({"rows":[".........",".BBBBBB..",".B....B..",".BBBBBB..",".........",".........",".........",".........","........."],"play":1,"goal":"choice","choices":["活棋，不用补","死棋","一定要打劫"],"answer":0,"prompt":"直四（四个空点排成直线）是什么棋？","hint":"想想能不能做出两个眼。","why":"直四活棋！对方怎么下，都能做出两个眼。"}),PZ({"rows":[".......","..BBB..",".BB.BB.",".B...B.",".BB.BB.","..BBB..","......."],"play":1,"goal":"point","ans":[[3,3]],"prompt":"十字五：下在要点，让黑棋活下来","hint":"十字正中间。","why":"要点占对啦！剩下分开的空点，活棋。"}),PZ({"rows":[".........",".........","..BBBBB..","..BB..B..","..B...B..","..BB.BB..","..BBBBB..",".........","........."],"play":1,"goal":"point","ans":[[4,4]],"prompt":"花六：下在要点，让黑棋活下来","hint":"小花正中间。","why":"中心要点！花六活啦，你真厉害。"})],"challenge":PZ({"rows":[".....",".....",".....",".....","....."],"play":1,"goal":"choice","choices":["正式比赛通常算死棋","它是最强的活棋","它能吃掉全盘"],"answer":0,"prompt":"小挑战：角上弯四（四个空点弯在角里）要小心，因为？","hint":"弯四在角上很特殊。","why":"对！角上弯四通常算死，别让眼形弯在角上。"}),"phil":37},
+{"id":39,"title":"劫争进阶","en":"Ko Fights & Threats","term":"劫材 jiécái · ko threat","story":[["mo","打劫时不能马上提回来，要先在别处下<b>劫材</b>：一个对方不得不回应的大威胁。"],["xue","劫材要够大：打吃对方一队棋、威胁吃掉大块。对方回应了，你就能提回劫；对方不回应，你就把劫材变成真的收获。"]],"demo":[[[".BW..","BW.W.",".BW..",".....","....."],"黑棋下中间提一子，形成劫。白棋不能马上提回。",[[2,1]]],[[".BW..","B.BW.",".BW..",".....","....."],"黑棋提子后，中间空出。白棋先去别处找劫材。",[[1,1]]],[[".......",".......",".....B.","....BWB",".......",".......","......."],"好的劫材：打吃对方的棋，对方不得不救。",[[5,4]]],[[".BW..","BW.W.",".BW..",".....","....."],"对方回应劫材后，你就可以提回劫啦。轮流威胁，像拔河。",[[2,1]]]],"puzzles":[PZ({"rows":[".BW..","BW.W.",".BW..",".....","....."],"play":1,"goal":"capture","need":1,"ans":[[2,1]],"prompt":"先提子，开始打劫","hint":"下在中间空点，提掉白子。","why":"提子成功，劫开始啦！对方要先找劫材。"}),PZ({"rows":[".BW..","B.BW.",".BW..",".....","....."],"play":2,"goal":"notKo","ko":[1,1],"ans":[[4,4]],"prompt":"劫！白棋不能马上提回，先在别处下一手","hint":"不要下中间那个点，去别处制造威胁。","why":"对！先下劫材，再回来提劫。"}),PZ({"rows":[".....",".....",".....",".....","....."],"play":1,"goal":"choice","choices":["打吃对方一整队棋","在自己活棋里填一子","停一手"],"answer":0,"prompt":"哪种劫材最大？","hint":"对方不得不回应的威胁最大。","why":"打吃一队棋，对方必须救——这就是大劫材。"})],"challenge":PZ({"rows":[".....",".....",".....",".....","....."],"play":1,"goal":"choice","choices":["把劫材变成真的收获，比如真的吃掉那队棋","哭着认输","把棋盘推倒"],"answer":0,"prompt":"小挑战：对方不回应你的劫材，你应该？","hint":"威胁变成真的，就赚啦。","why":"对方不回应，你就真的吃掉那队棋，收获更大。"}),"phil":38},
+{"id":40,"title":"官子入门：先手后手","en":"Endgame Basics: Sente & Gote","term":"先手 xiānshǒu · sente","story":[["xue","棋下到最后收<b>官子</b>：把边界收好。<b>先手</b>是对方不得不回应的棋，下完你还能去别处。"],["mo","<b>后手</b>是对方不用回应的棋，下完轮到对方抢大地方。收官子先下先手，再下后手！"]],"demo":[[[".....","..B..",".BW..",".....","....."],"黑棋打吃白子，白棋不得不救——这是先手。",[[3,2],[2,3]]],[[".....","..B..",".BWB.",".....","....."],"白棋救了子，黑棋又能去别处下。先手真划算。",[[2,3]]],[[".......",".BB....",".BB....",".......",".......",".......","......."],"在自己地里填一子，对方不用回应——这是后手，要最后下。",[[1,3]]],[[".......",".......","..B....",".......","....W..",".......","......B"],"收官顺序：先下先手官子，再下大后手，最后小后手。",[[2,2],[4,4]]]],"puzzles":[PZ({"rows":[".....","..B..",".BW..",".....","....."],"play":1,"goal":"atari","target":[2,2],"ans":[[3,2],[2,3]],"prompt":"下先手：打吃白子，让它不得不救","hint":"堵住一口气。","why":"先手打吃！对方救完，你还能去别处。"}),PZ({"rows":[".....",".....",".....",".....","....."],"play":1,"goal":"choice","choices":["打吃对方，对方不得不救","在自己活棋里填一子","停一手"],"answer":0,"prompt":"哪手是先手？","hint":"对方不得不回应的就是先手。","why":"打吃是先手；填自己地里是后手，最后再下。"}),PZ({"rows":[".....",".....",".....",".....","....."],"play":1,"goal":"choice","choices":["先先手，再大后手，最后小后手","先小后手，再先手","随便下"],"answer":0,"prompt":"收官子时，顺序应该是？","hint":"先手下完还能抢别处。","why":"先下先手，再下大后手，最后小后手。"})],"challenge":PZ({"rows":[".......",".......","...W...","..B.B..","...W...",".......","......."],"play":1,"goal":"connect","a":[2,3],"b":[4,3],"ans":[[3,3]],"prompt":"小挑战：连接断点，守住弱点","hint":"下在正中间。","why":"连接成功！守住弱点，官子收得安心。"}),"phil":39},
+{"id":41,"title":"官子计算","en":"Counting Endgame Points","term":"官子 guānzǐ · endgame points","story":[["mo","官子也要算账！一手棋能围几目、吃几子，先算清楚再下。大的先下，小的后下。"],["xue","记住：吃掉对方的子，你多一分提子，还多出空点。算账时慢慢数，别漏掉。"]],"demo":[[["..B..","..B..","..B..","..B..","..B.."],"黑墙左边有两列空点：2×5=10 目。数地就是数空点。",[[0,2],[1,2]]],[[".....",".BB..",".BWB.","..B..","....."],"吃掉一颗白子：提子 1 分，空点也变成你的地。",[[2,2]]],[[".......",".......","..B.W..","..B.W..","..B.W..",".......","......."],"两边官子比大小：能围 4 目的先下，能围 2 目的后下。",[[3,3]]],[[".......",".......",".......",".BBB...",".......",".......","......."],"关门收官：补好墙角，一下围住一大片。",[[3,3]]]],"puzzles":[PZ({"rows":["..B..","..B..","..B..","..B..","..B.."],"play":1,"goal":"choice","choices":["5 目","10 目","15 目"],"answer":1,"prompt":"黑墙左边围了两列、每列 5 个空点，一共几目？","hint":"2 列 × 5 个。","why":"2×5=10 目，数得对！"}),PZ({"rows":[".....",".....",".....",".....","....."],"play":1,"goal":"choice","choices":["先手 4 目","后手 3 目","都不下"],"answer":0,"prompt":"一手先手官子能得 4 目，一手后手能得 3 目，先下哪个？","hint":"先手大，又保留主动。","why":"先下先手 4 目，下完还能去别处。"}),PZ({"rows":[".....",".....",".....",".....","....."],"play":1,"goal":"choice","choices":["2 分","3 分","4 分"],"answer":2,"prompt":"吃掉对方 2 颗子，提子加空点，一共多得几分？","hint":"提子 2 分，空出的 2 个点也是你的地。","why":"2+2=4 分！吃子时别漏算空点。"})],"challenge":PZ({"rows":[".....",".....",".....",".....","....."],"play":1,"goal":"choice","choices":["3 目","6 目","0 目"],"answer":1,"prompt":"小挑战：一手棋你得 3 目、不下对方就得 3 目，这手棋值多少？","hint":"你得的加上对方少得的。","why":"3+3=6 目！攻守一起算，这手很大。"}),"phil":40},
+{"id":42,"title":"名局故事","en":"Famous Games","term":"神之一手 shén zhī yí shǒu · divine move","story":[["xue","1846 年，年轻的<b>秀策</b>和高手下棋，一手棋下得太妙，旁观者发现对手的耳朵都红了——这盘棋叫<b>耳赤之局</b>。"],["mo","2016 年，电脑 <b>AlphaGo</b> 和韩国高手<b>李世石</b>下棋。第四局李世石下出惊人的第 78 手，人们叫它<b>神之一手</b>，他赢下了那一局！"]],"demo":[[["...................","...................","...................","...B...............","...................","...................","...................","...................","...................","...................","...................","...................","...................","...................","...................","...............W...","...................","...................","..................."],"示意图（不是原局）：很久以前的高手，在大棋盘上慢慢布局。",[[3,3],[15,15]]],[[".........",".........","..W......",".........","....B....",".........","......W..",".........","........."],"示意图：秀策一手下在中间附近，局势一下变好，对手耳朵红了。",[[4,4]]],[[".........",".........",".........","...B.....","....W....",".....B...",".........",".........","........."],"示意图：李世石的神之一手像楔子一样挤进中间，电脑也没想到。",[[4,4]]],[[".........",".........","..B......",".........",".........",".........","......W..",".........","........."],"名局告诉我们：认真思考的一手，能改变整盘棋。尊重对手，向高手学习。",[[2,2],[6,6]]]],"puzzles":[PZ({"rows":[".....",".....",".....",".....","....."],"play":1,"goal":"choice","choices":["对手的耳朵变红了","棋子是红色的","棋盘着火了"],"answer":0,"prompt":"耳赤之局里，为什么叫「耳赤」？","hint":"旁观者发现了对手的变化。","why":"秀策下得太妙，对手耳朵都红了，所以叫耳赤之局。"}),PZ({"rows":[".....",".....",".....",".....","....."],"play":1,"goal":"choice","choices":["李世石","AlphaGo","没下完"],"answer":0,"prompt":"2016 年 AlphaGo 对李世石，第四局谁赢了？","hint":"神之一手出现在哪一局？","why":"李世石用神之一手赢下第四局；AlphaGo 赢了整场 4 比 1。"}),PZ({"rows":[".....","..B..",".BWB.",".....","....."],"play":1,"goal":"capture","need":1,"ans":[[2,3]],"prompt":"像高手一样看准：吃掉这颗白子","hint":"堵住最后一口气。","why":"看准要点！高手也是这样一步步算的。"})],"challenge":PZ({"rows":[".....",".....",".....",".....","....."],"play":1,"goal":"choice","choices":["认真思考，一手能改变整盘棋","电脑永远不会输","下棋不用思考"],"answer":0,"prompt":"小挑战：从名局里，我们学到什么？","hint":"秀策和李世石都认真想了很久。","why":"认真思考、尊重对手——这就是名局的礼物。"}),"phil":41},
+{"id":43,"title":"线上对弈","en":"Online Play","term":"线上对弈 xiànshàng duìyì · online play","story":[["mo","在网上也能下棋！小朋友可以去 <b>Kids Go Server</b>，大一点的棋手常用 <b>KGS</b> 和 <b>OGS</b>。先打招呼：你好，请指教！"],["xue","网上也要有礼貌：不作弊、不用电脑帮忙想棋、输了说谢谢。保护自己：不用真名，不告诉别人你住在哪里、读哪所学校。"]],"demo":[[[".........",".........","..B......",".........",".........",".........","......W..",".........","........."],"线上对局开始：先说你好，请指教，再落子。",[[2,2]]],[[".........",".........","..B......",".........","....B....",".........","....W.W..",".........","........."],"认真下自己的棋。不用 AI 帮忙想，那样就不是你的棋了。",[[4,4]]],[[".........",".........","..B...W..",".........",".........",".........","..W...W..",".........","........."],"输了大方认输，说声谢谢。下次复盘，再进步。",[[6,6]]],[[".........",".........",".........",".........","....B....",".........",".........",".........","........."],"用昵称，不用真名。不舒服的消息，不回复，告诉信任的大人。",[[4,4]]]],"puzzles":[PZ({"rows":[".....",".....",".....",".....","....."],"play":1,"goal":"choice","choices":["打招呼：你好，请指教","直接骂对手","把对手踢出去"],"answer":0,"prompt":"线上对局开始时，应该怎么做？","hint":"网上也要有礼貌。","why":"先打招呼，礼貌又友好。"}),PZ({"rows":[".....",".....",".....",".....","....."],"play":1,"goal":"choice","choices":["不可以，那是作弊","可以，没人知道","应该的"],"answer":0,"prompt":"下棋时偷偷用 AI 帮忙想棋，可以吗？","hint":"要下自己的棋。","why":"不用 AI 作弊，输赢都是自己的学习。"}),PZ({"rows":[".....",".....",".....",".....","....."],"play":1,"goal":"choice","choices":["不告诉他，告诉信任的大人","马上告诉他","把照片发给他"],"answer":0,"prompt":"网上有人问你住在哪里、读哪所学校，你应该？","hint":"保护自己的信息。","why":"不分享个人信息；不舒服就告诉信任的大人。"})],"challenge":PZ({"rows":[".........",".........",".........",".........",".........",".........",".........",".........","........."],"play":1,"goal":"point","ans":[[2,2],[6,2],[2,6],[6,6]],"prompt":"小挑战：线上对局第一手，占一个角星位","hint":"角附近带小圆点的点。","why":"开局占角！礼貌打招呼，认真下棋。"}),"phil":42},
+{"id":44,"title":"复盘进阶","en":"Review Like a Player","term":"转折点 zhuǎnzhédiǎn · turning point","story":[["xue","高手复盘找<b>转折点</b>：哪一手之后，局势一下子变了？那一手就是宝藏线索。"],["mo","找到转折点，再想：当时还有什么更好的下法？比较两种下法，下次你就多一双眼睛。"]],"demo":[[[".........",".........","..B...W..",".........",".........",".........","..W...B..",".........","........."],"复盘开始：开局四个角占得不错。",[[2,2],[6,6]]],[[".........",".........","..B...W..","....W....","....B....",".........","..W...B..",".........","........."],"中盘打起来了。侦探注意：白子被打吃了吗？",[[4,3],[4,4]]],[[".........",".........","..B...W..","....W....","....W....","....W....","..W...B..",".........","........."],"黑棋没救子，白棋连成大队——这就是转折点！",[[4,4]]],[[".........",".........","..B...W..","....W....","....WB...",".........","..W...B..",".........","........."],"更好的下法：先打吃白子。比较一下，收获就来了。",[[5,4]]]],"puzzles":[PZ({"rows":[".....","..B..",".BWB.",".....","....."],"play":1,"goal":"capture","need":1,"ans":[[2,3]],"prompt":"复盘发现：当时应该先吃掉这颗白子","hint":"堵住最后一口气。","why":"对！转折点找到了：先提子，局势就不同。"}),PZ({"rows":[".......",".......",".......","...B...","..W.W..","...B...","......."],"play":1,"goal":"connect","a":[3,3],"b":[3,5],"ans":[[3,4]],"prompt":"复盘发现：当时应该连接救棋","hint":"下在中间空点。","why":"连接救棋！下次先看弱棋。"}),PZ({"rows":[".....",".....",".....",".....","....."],"play":1,"goal":"choice","choices":["局势一下子改变的那一手","棋盘中间的点","最后一手棋"],"answer":0,"prompt":"什么是转折点？","hint":"哪一手之后局势变了？","why":"转折点是局势改变的那一手，复盘先找它。"})],"challenge":PZ({"rows":[".....","..B..",".BW..",".....","....."],"play":1,"goal":"atari","target":[2,2],"ans":[[3,2],[2,3]],"prompt":"小挑战：复盘时找到这手打吃","hint":"让白子只剩一口气。","why":"打吃找到了！你的复盘眼睛越来越亮。"}),"phil":43},
+{"id":45,"title":"年度毕业赛","en":"Year Final","term":"毕业 bìyè · graduation","story":[["mo","年度毕业赛来啦！先热身：吃子、劫、死活，全部复习。然后选一盘毕业对局：<b>13 路</b>稳稳下，或挑战 <b>19 路</b>大棋盘！"],["xue","下完一整年，你已经是真正的棋手了。毕业对局后，领取你的<b>年度证书</b>。赢了庆祝，输了也庆祝——你走完了一整年！"]],"demo":[[[".............",".............",".............","...B.....W...",".............",".............",".............",".............",".............","...W.....B...",".............",".............","............."],"13 路毕业对局：四个角占好，慢慢下完一整盘。",[[3,3],[9,3],[3,9],[9,9]]],[["...................","...................","...................","...B...........W...","...................","...................","...................","...................","...................","...................","...................","...................","...................","...................","...................","...W...........B...","...................","...................","..................."],"19 路挑战：361 个点的大世界，你已经准备好了。",[[3,3],[15,15]]],[[".........",".........","..BBB....","..B.B....","..BBB....",".........",".........",".........","........."],"热身：中间空点是眼。两个眼的棋活得稳稳的。",[[3,3]]],[[".........",".........",".........",".........","....B....",".........",".........",".........","........."],"年度证书在终点等你。带着一整年的本领，落下毕业第一子！",[[4,4]]]],"puzzles":[PZ({"rows":[".....",".BB..",".BWB.",".....","....."],"play":1,"goal":"capture","need":1,"ans":[[2,3]],"prompt":"毕业热身 1：吃掉这颗白子","hint":"它只剩一口气了。","why":"提子成功！基本功扎实。"}),PZ({"rows":[".BW..","B.BW.",".BW..",".....","....."],"play":2,"goal":"notKo","ko":[1,1],"ans":[[4,4]],"prompt":"毕业热身 2：劫！白棋先在别处下一手","hint":"不要马上提回中间。","why":"对！劫材先行，你记住了。"}),PZ({"rows":[".......","..BBB..",".BB.BB.",".B...B.",".BB.BB.","..BBB..","......."],"play":1,"goal":"point","ans":[[3,3]],"prompt":"毕业热身 3：十字五，下要点活棋","hint":"十字正中间。","why":"要点！死活本领也过关啦。"})],"challenge":PZ({"rows":[".......",".......","...W...","..B.B..","...W...",".......","......."],"play":1,"goal":"connect","a":[2,3],"b":[4,3],"ans":[[3,3]],"prompt":"小挑战：连接黑子，准备毕业对局","hint":"下在正中间。","why":"连接成功！选 13 路还是 19 路，开始毕业赛吧！"}),"phil":44}];
+var L3_LESSON_EN=[{"story":["Wow, Level 3! Official games usually use the <b>19×19 board</b>: 19 lines each way, <b>361 intersections</b> in all — like a big starry sky.","Don't fear the size. The ideas are the same: corners first, then sides, then the center. The 13×13 board is a great practice bridge, and 9×9 is perfect for a quick game."],"demo":["The 19×19 board has 9 small dots called <b>star points 星位 xīngwèi</b>; the very center is <b>tiānyuán 天元</b>.","On the big board, too, take the four corners first. A corner star point sits on the 4th line.","The 13×13 board has 169 points — more story than 9×9, but not too long.","Short on time? Play 9×9. Have more time? Try 13×13 or 19×19. Choose the size that fits you."],"puzzles":[["Take a corner star point on the 9×9 board","The dotted point near a corner, on the 3rd line.","Corner taken! Big board or small, corners come first."],["How many intersections does a 19×19 board have?","Work out 19×19.","19×19 = 361 intersections, like a starry sky.",["19","190","361"]],["You have only 10 minutes and want to finish a game. Which board?","Fewer points means a faster game.","9×9 is right for a quick game; save the big board for when you have more time.",["The 9×9 board","The 19×19 board","Don't play at all"]]],"challenge":["Mini challenge: tap tiānyuán, the center of the 9×9 board","The point right in the middle.","Tiānyuán! From the center you can see in every direction."]},{"story":["There are two star ways to take a corner: the <b>star point 星位 xīngwèi</b> on the 4th line is fast and influential; the <b>3-4 point 小目 xiǎomù</b> — 3rd line one way, 4th line the other — guards the corner more solidly.","Want speed? Choose the star point. Want a firm corner? Choose the 3-4 point. Direction matters too: the long side of a 3-4 point shows where it wants to grow!"],"demo":["On a 9×9 board the corner star point is on the 3rd line; on 19×19 it is on the 4th line. Both are good points near the corner.","The 3-4 point: 4th line one way, 3rd line the other (by the glow). It holds the corner more tightly.","When your opponent <b>approaches 挂角 guàjiǎo</b> your 3-4 point, ask: guard the corner, or grow along the side?","Two stones guarding the corner together make the corner territory safer. Partners are stronger."],"puzzles":[["Take a corner star point","The dotted corner point.","Star point! Fast, with big influence."],["Play a 3-4 point in the top-left corner (either direction is fine)","3rd line one way, 4th line the other, close to the corner.","3-4 point! Solid in the corner, and ready to grow along the side."],["To hold corner territory firmly, where is it better to play first?","Think which corner move sits tighter to the corner.","The 3-4 point guards the corner more solidly; the star point is faster and more influential.",["The 3-4 point","Tiānyuán, the center","Inside your opponent's corner"]]],"challenge":["Mini challenge: find a corner-guarding partner for the 3-4 point, diagonally opposite","The 3-4 point is on the right; its partner goes diagonally down-left.","Partner in place — the corner is safer now."]},{"story":["The <b>opening 布局 bùjú</b> is setting up your formation: take corners first, then guard or approach corners, then grab the <b>big point 大场 dàchǎng</b> on the side — the wide-open place!","Direction matters: grow toward your own strong stones and territory joins up; charge into your opponent's thick wall and it's like running into a wall. See the whole board, then play."],"demo":["All four corners are taken. Next, look at the sides: which side is emptiest and biggest?","Black grabs the big point on the top side, joining two corners into one big sphere of influence.","Black's wall faces right. Growing to the right is smoothest — the wall's strength can help.","White's wall is thick. Don't charge straight into it; go to another big point first."],"puzzles":[["In the opening, which move is biggest?","Golden corners: start with the big, easy place.","The empty corner is biggest! Corners first, then big points.",["Take an empty corner","Fill a stone inside your own living group","Capture one useless stone"]],["One corner is still empty — take its star point","The bottom-right corner is still empty.","Last corner taken — a tidy opening!"],["Your thick wall faces right. Where is it best to grow next?","Let the wall's strength help you surround territory.","Grow toward your own strength, and territory joins into one piece.",["Grow into the open space on the right","Charge into your opponent's thick wall","Fill inside your own eye"]]],"challenge":["Mini challenge: grab the big point in the middle of the top side","The empty point between the two top corners.","Big point grabbed! Your side influence is connected."]},{"story":["<b>Thick stones 厚棋 hòu qí</b> are like a solid castle wall: no weak points, nothing to fear. Don't use thickness to surround tiny territory — use it to <b>attack</b> your opponent's weak stones.","<b>Thin stones 薄棋 báo qí</b> are in danger: cutting points and few liberties. Fix thin stones first — connect, make eyes, or run toward friends."],"demo":["Black is solid with no cutting points. This is thickness.","There is a cutting point between the two black stones; White can cut at once. This is thin.","Fill the cutting point and connect — thin becomes thick.","The thick wall is on the left. Drive the weak white stone toward it, and it can hardly escape."],"puzzles":[["Fix the cutting point and connect the thin stones","Play between the two black stones.","Connected! Thin becomes thick — no more fear of a cut."],["You have a thick wall. What is the best use for it?","Thickness does its work in fighting.","Use thickness to attack weak stones — you gain territory and influence.",["Attack your opponent's weak stones","Surround a tiny patch beside the wall","Take the wall apart"]],["This black stone is thin and in atari — save it!","Extend toward the only open direction.","It escaped! More liberties — the thin stone is saved."]],"challenge":["Mini challenge: connect top and bottom, turning thin into thick","Play in the middle empty point.","One group! Stones with no cutting points feel safest."]},{"story":["<b>Attacking 攻击 gōngjī</b> weak stones doesn't mean you must capture them! Chase them and you gain territory and thickness. Drive them toward your thick wall.","<b>Defend 防守 fángshǒu</b> early: connect weak stones to friends, make eyes, or run into open space. Waiting until atari is too late."],"demo":["Black's thick wall is on the left and a weak white stone is in the middle. Attack it and drive it toward the wall.","Black presses from the right. White can only run toward the thick wall — the more it runs, the harder it gets.","Defense: there is a cutting point between the two black stones. Connecting first is safest.","Connected! Guard your weak point, and then you have strength to attack."],"puzzles":[["Attack! Put this white stone in atari","Fill one liberty so only one is left.","Atari! White must run, and you can profit while chasing."],["Defend! Rescue the black stone in atari","Extend toward open space.","Saved! Timely defense keeps the stone alive."],["Defend: connect the two black stones so they can't be cut","Play right in the middle.","One group — defense successful!"]],"challenge":["Mini challenge: finish the attack and capture this white stone","Fill its last liberty.","Captured! A beautiful attack."]},{"story":["When your opponent builds a big sphere of influence, there are two ways in: <b>reduction 侵消 qīnxiāo</b> presses lightly from the edge, shrinking their territory while staying safe.","<b>Invasion 打入 dǎrù</b> is bravely jumping inside! But only if you can live or escape. Invading against thickness is like jumping into a trap."],"demo":["White has a big sphere on the right. Black reduces from the edge, pressing it smaller, gently.","The reducing stone stands outside, quite safe — yet White's territory has shrunk.","When the center is wide open, you can invade inside, take some territory, or run out.","When thick white stones are all around, don't invade — this black stone can hardly live."],"puzzles":[["Your opponent's sphere is big and thick. What should you do first?","Safety first — press it smaller, gently.","Reduction is safe and effective. Don't force an invasion into thickness.",["Reduce from the edge, pressing gently","Invade straight into the deepest part","Fill your own eye"]],["Reduce! Play in the middle, to the left of White's sphere, and press gently","Stand two points left of the white wall.","Reduction successful! White's territory shrinks and you stay safe."],["When is invading a good idea?","An invasion needs a way to live.","Invade only with a way to live or escape; otherwise reduce first.",["Inside is open, and you can live or escape","Your opponent is thick as a castle wall","Your own stones aren't alive yet"]]],"challenge":["Mini challenge: the center is wide open — invade at tiānyuán and claim space","The point right in the middle.","Invasion successful! The center was open, and you stand firm."]},{"story":["The <b>middle game 中盘 zhōngpán</b> is the great battle in the center of the board! Connect your weak stones, cut your opponent's, and count liberties before you strike.","While fighting, don't stare at just one place. Ask: who is weaker? Who has fewer liberties? Where is the biggest move on the whole board? Calm players win the middle game."],"demo":["There is a cutting point between the black stones. If White cuts, Black splits into two teams.","Black connects first — one strong team, sharing liberties.","Capturing race: the two white stones have one liberty left. Black fills it and wins.","The white stone is surrounded in the center. Count its liberties: still four. No need to rush the chase."],"puzzles":[["Middle-game capturing race: capture the two white stones","They share one last liberty.","Race won! Count liberties well and you win fights."],["Atari the white stone and start the attack","Leave it with just one liberty.","Atari! The middle-game battle begins."],["Connect the black stones so your opponent can't cut","Play right in the middle.","Connected! Weak stones become a strong team."]],"challenge":["Mini challenge: tap all the liberties of the black stone in the center","The four empty points up, down, left and right.","Four liberties! Count before you fight, and you'll know where you stand."]},{"story":["The shape of the empty points inside an eye space decides life and death. <b>Straight four 直四 zhí sì</b> — four empty points in a line — lives without another move, because it can always make two eyes.","When <b>five</b> empty points form a cross, or <b>six</b> form a flower, the center is the <b>vital point 要点 yàodiǎn</b>: whoever takes it first wins. Bent four in the corner is special — in official games it usually counts as dead, so don't let your eye shape bend in the corner."],"demo":["Straight four: four empty points in a line. Wherever your opponent plays, you can make two eyes — so it lives.","Cross five: five empty points like a cross. The center is the vital point — take it first!","Black takes the center. Four separate empty points remain — plenty of eyes. Alive!","Flower six: six empty points like a little flower. The center is still the vital point; playing there first is safest."],"puzzles":[["What is straight four (four empty points in a line)?","Think: can it make two eyes?","Straight four lives! Whatever your opponent does, it makes two eyes.",["Alive — no move needed","Dead","It must fight a ko"]],["Cross five: play the vital point so Black lives","Right in the middle of the cross.","Vital point found! Separate empty points remain — alive."],["Flower six: play the vital point so Black lives","Right in the middle of the little flower.","Center vital point! Flower six lives — well done."]],"challenge":["Mini challenge: bent four in the corner (four empty points bending in the corner) needs care, because…","Bent four in the corner is special.","Right! Bent four in the corner usually counts as dead — don't let your eye shape bend there.",["In official games it usually counts as dead","It is the strongest living shape","It can capture the whole board"]]},{"story":["In a ko fight you can't capture straight back. First play a <b>ko threat 劫材 jiécái</b> somewhere else: a big threat your opponent must answer.","A ko threat must be big enough: atari a whole group, or threaten to capture many stones. If your opponent answers, you may retake the ko; if they don't, turn the threat into a real gain."],"demo":["Black plays in the middle and captures one stone, making a ko. White can't capture straight back.","After Black's capture, the middle point is empty. White must go elsewhere to find a ko threat.","A good ko threat: atari your opponent's stones so they have to save them.","After your opponent answers the threat, you can retake the ko. Threat after threat, like tug-of-war."],"puzzles":[["Capture first and start the ko","Play in the middle empty point and capture the white stone.","Captured — the ko begins! Your opponent must find a threat first."],["Ko! White can't capture straight back — play somewhere else first","Don't play the middle point; make a threat elsewhere.","Right! Play a ko threat first, then come back for the ko."],["Which ko threat is biggest?","A threat your opponent must answer is biggest.","Atari on a whole group forces a rescue — that's a big ko threat.",["Atari on a whole group of your opponent's stones","Fill a stone inside your own living group","Pass"]]],"challenge":["Mini challenge: your opponent doesn't answer your ko threat. What do you do?","Turning the threat into reality is a gain.","If they don't answer, really capture that group — an even bigger gain.",["Turn the threat into a real gain, like really capturing that group","Cry and resign","Knock the board over"]]},{"story":["At the end of the game we play <b>endgame moves 官子 guānzǐ</b>, tidying the borders. <b>Sente 先手 xiānshǒu</b> is a move your opponent must answer — after it, you get to play elsewhere too.","<b>Gote 后手 hòushǒu</b> is a move your opponent doesn't need to answer; after it, they grab the next big place. In the endgame, play sente first, then gote!"],"demo":["Black ataris the white stone and White must save it — this is sente.","White saves the stone, and Black can play elsewhere again. Sente is a great deal.","Filling a stone inside your own territory needs no answer — this is gote. Play it last.","Endgame order: sente endgame moves first, then big gote, then small gote."],"puzzles":[["Play sente: atari the white stone so it must be saved","Fill one liberty.","Sente atari! After they save it, you play elsewhere too."],["Which move is sente?","A move your opponent must answer is sente.","Atari is sente; filling inside your own territory is gote — play it last.",["Atari, so your opponent must save the stone","Fill a stone inside your own living group","Pass"]],["In the endgame, what order should you play in?","After sente, you can still grab another place.","Sente first, then big gote, then small gote.",["Sente first, then big gote, then small gote","Small gote first, then sente","Any order is fine"]]],"challenge":["Mini challenge: connect the cutting point and guard the weak point","Play right in the middle.","Connected! The weak point is guarded and the endgame is safe."]},{"story":["Endgame moves need counting too! Before you play, count how many points a move surrounds and how many stones it captures. Big ones first, small ones later.","Remember: when you capture stones, you gain prisoner points and the empty points too. Count slowly and don't miss anything."],"demo":["Left of Black's wall are two columns of empty points: 2×5 = 10 points. Counting territory means counting empty points.","Capture one white stone: 1 prisoner point, and the empty point becomes your territory too.","Compare endgame moves on both sides: play the 4-point one before the 2-point one.","Closing the gate: finish the wall corner and surround a big area at once."],"puzzles":[["Black's wall surrounds two columns of 5 empty points on the left. How many points?","2 columns × 5 points.","2×5 = 10 points. Well counted!",["5 points","10 points","15 points"]],["A sente endgame move gains 4 points and a gote move gains 3. Which first?","Sente is bigger and keeps the initiative.","Play the sente 4 points first; then you can play elsewhere too.",["The sente 4 points","The gote 3 points","Neither"]],["You capture 2 stones. Prisoners plus empty points — how many points do you gain?","2 prisoner points, and the 2 empty points are your territory too.","2+2 = 4 points! Don't forget the empty points when you capture.",["2 points","3 points","4 points"]]],"challenge":["Mini challenge: a move gains you 3 points, and if you don't play it your opponent gains 3. How big is it?","Add what you gain to what your opponent loses.","3+3 = 6 points! Counting both sides, this move is big.",["3 points","6 points","0 points"]]},{"story":["In 1846, young <b>Shusaku 秀策</b> played a master. One move was so wonderful that a watcher noticed his opponent's ear had turned red — the game is called the <b>Ear-Reddening Game 耳赤之局</b>.","In 2016, the computer <b>AlphaGo</b> played Korean master <b>Lee Sedol 李世石</b>. In Game 4, Lee played the amazing Move 78, called the <b>divine move 神之一手 shén zhī yí shǒu</b>, and won that game!"],"demo":["A diagram (not the real game): long ago, masters built their positions slowly on the big board.","A diagram: Shusaku played near the center, the game turned in his favor, and his opponent's ear reddened.","A diagram: Lee Sedol's divine move wedged into the center like a wedge — even the computer didn't expect it.","Famous games teach us: one carefully thought-out move can change the whole game. Respect your opponent and learn from masters."],"puzzles":[["Why is it called the Ear-Reddening Game?","A watcher noticed a change in the opponent.","Shusaku played so wonderfully that his opponent's ear turned red.",["His opponent's ear turned red","The stones were red","The board caught fire"]],["AlphaGo vs Lee Sedol, 2016: who won Game 4?","In which game did the divine move appear?","Lee Sedol won Game 4 with the divine move; AlphaGo won the match 4 to 1.",["Lee Sedol","AlphaGo","It wasn't finished"]],["See it like a master: capture this white stone","Fill its last liberty.","You spotted the vital point! Masters calculate step by step, just like this."]],"challenge":["Mini challenge: what do famous games teach us?","Shusaku and Lee Sedol both thought long and carefully.","Think carefully and respect your opponent — that is the gift of famous games.",["One carefully thought-out move can change the whole game","Computers can never lose","Go needs no thinking"]]},{"story":["You can play Go online too! Kids can visit the <b>Kids Go Server</b>, and older players often use <b>KGS</b> and <b>OGS</b>. Say hello first: hi, please teach me!","Be polite online too: no cheating, no computer helping you think, and say thank you when you lose. Protect yourself: don't use your real name, and don't tell anyone where you live or which school you go to."],"demo":["An online game begins: say hello and please teach me, then play your stone.","Play your own game seriously. Don't let AI think for you — then it wouldn't be your game.","If you lose, resign gracefully and say thank you. Review later and improve.","Use a nickname, not your real name. Don't reply to messages that feel uncomfortable — tell a trusted adult."],"puzzles":[["When an online game starts, what should you do?","Be polite online too.","Greet your opponent first — polite and friendly.",["Say hello: hi, please teach me","Insult your opponent right away","Kick your opponent out"]],["Is it okay to secretly use AI to think during a game?","Play your own game.","No AI cheating — win or lose, the learning is yours.",["No, that is cheating","Yes, if nobody knows","Of course"]],["Someone online asks where you live and which school you go to. What do you do?","Protect your own information.","Don't share personal information; if it feels uncomfortable, tell a trusted adult.",["Don't tell them, and tell a trusted adult","Tell them right away","Send them a photo"]]],"challenge":["Mini challenge: first move of an online game — take a corner star point","The dotted point near a corner.","Corner taken! Greet politely and play seriously."]},{"story":["Strong players review by hunting for the <b>turning point 转折点 zhuǎnzhédiǎn</b>: after which move did the game suddenly change? That move is a treasure clue.","Find the turning point, then ask: what better move was there? Compare the two choices, and next time you will see with new eyes."],"demo":["Review begins: the four corners were taken well in the opening.","A middle-game fight starts. Detective, notice: is the white stone in atari?","Black didn't save the stone, and White connected into a big group — this is the turning point!","The better move: atari the white stone first. Compare the two, and the lesson appears."],"puzzles":[["Review discovery: you should have captured this white stone first","Fill its last liberty.","Right! Turning point found: capture first, and the game changes."],["Review discovery: you should have connected to save your stones","Play in the middle empty point.","Connected and saved! Next time, look at weak stones first."],["What is a turning point?","After which move did the game change?","The turning point is the move that changed the game — find it first when you review.",["The move where the game suddenly changed","The center point of the board","The last move of the game"]]],"challenge":["Mini challenge: find this atari while reviewing","Leave the white stone with one liberty.","Atari found! Your reviewing eyes are getting sharper."]},{"story":["The year final is here! First, warm up: capture, ko, life and death — review it all. Then choose your graduation game: a steady <b>13×13</b>, or challenge the big <b>19×19</b> board!","After a whole year, you are a real Go player. After the graduation game, receive your <b>year certificate</b>. Win and celebrate, lose and celebrate too — you finished a whole year!"],"demo":["The 13×13 graduation game: take the four corners and play a whole game, slowly and surely.","The 19×19 challenge: the big world of 361 points — you are ready for it.","Warm-up: the middle empty point is an eye. A group with two eyes lives safely.","Your year certificate waits at the finish. With a whole year of skills, play your first graduation stone!"],"puzzles":[["Graduation warm-up 1: capture this white stone","It has one liberty left.","Captured! Your basics are solid."],["Graduation warm-up 2: ko! White plays somewhere else first","Don't capture straight back in the middle.","Right! Ko threat first — you remembered."],["Graduation warm-up 3: cross five — play the vital point and live","Right in the middle of the cross.","Vital point! Your life-and-death skills pass too."]],"challenge":["Mini challenge: connect the black stones and get ready for the graduation game","Play right in the middle.","Connected! Choose 13×13 or 19×19, and begin the year final!"]}];
+var L3_PHIL=[{"t":"大棋盘与耐心","tpy":"dà qípán yǔ nàixīn","en":"Patience on the Big Board","c":"#7fc8d8","body":"棋盘越大，越不能急。一手一手慢慢下，大世界也会变得清楚。","py":"Qípán yuè dà, yuè bùnéng jí. Yì shǒu yì shǒu mànman xià, dà shìjiè yě huì biàn de qīngchu.","bodyEn":"The bigger the board, the less you should rush. Play one move at a time, slowly, and the big world becomes clear.","q":"面对一件很大的事，你会先做哪一小步？","qpy":"Miànduì yí jiàn hěn dà de shì, nǐ huì xiān zuò nǎ yì xiǎo bù?","qEn":"When you face something very big, what small step do you take first?"},{"t":"选择与方向","tpy":"xuǎnzé yǔ fāngxiàng","en":"Choices Point Somewhere","c":"#5aa469","body":"星位快，小目稳，没有哪种永远最好。先想你想要什么，再选方向。","py":"Xīngwèi kuài, xiǎomù wěn, méiyǒu nǎ zhǒng yǒngyuǎn zuì hǎo. Xiān xiǎng nǐ xiǎng yào shénme, zài xuǎn fāngxiàng.","bodyEn":"The star point is fast and the 3-4 point is solid; neither is always best. First think about what you want, then choose your direction.","q":"你最近做了一个什么选择？你想要的是什么？","qpy":"Nǐ zuìjìn zuòle yí gè shénme xuǎnzé? Nǐ xiǎng yào de shì shénme?","qEn":"What choice have you made recently? What did you want?"},{"t":"方向与同伴","tpy":"fāngxiàng yǔ tóngbàn","en":"Grow Toward Friends","c":"#f2c94c","body":"朝自己强壮的棋发展，地就连成片。朝朋友的方向努力，力量也会连起来。","py":"Cháo zìjǐ qiángzhuàng de qí fāzhǎn, dì jiù lián chéng piàn. Cháo péngyou de fāngxiàng nǔlì, lìliàng yě huì lián qǐlái.","bodyEn":"Grow toward your own strong stones and territory joins up. Work in the direction of your friends, and your strength joins up too.","q":"谁是能让你变强壮的朋友？","qpy":"Shéi shì néng ràng nǐ biàn qiángzhuàng de péngyou?","qEn":"Who is a friend who makes you stronger?"},{"t":"厚与内心","tpy":"hòu yǔ nèixīn","en":"Thickness Inside","c":"#4a90c4","body":"厚棋不怕打，因为它没有弱点。心里结实的人，也不怕小风浪。","py":"Hòu qí bú pà dǎ, yīnwèi tā méiyǒu ruòdiǎn. Xīnlǐ jiēshi de rén, yě bú pà xiǎo fēnglàng.","bodyEn":"Thick stones don't fear attack, because they have no weak points. A person who is solid inside doesn't fear small storms either.","q":"什么事让你心里变得结实？","qpy":"Shénme shì ràng nǐ xīnlǐ biàn de jiēshi?","qEn":"What makes you feel solid inside?"},{"t":"攻与守的平衡","tpy":"gōng yǔ shǒu de pínghéng","en":"Attack and Defense in Balance","c":"#e8837a","body":"只攻不守，自己的棋会受伤；只守不攻，就错过机会。攻守平衡，才走得远。","py":"Zhǐ gōng bù shǒu, zìjǐ de qí huì shòushāng; zhǐ shǒu bù gōng, jiù cuòguò jīhuì. Gōng shǒu pínghéng, cái zǒu de yuǎn.","bodyEn":"Attack without defense and your own stones get hurt; defend without attacking and you miss chances. Balance attack and defense, and you go far.","q":"你更喜欢进攻还是防守？为什么？","qpy":"Nǐ gèng xǐhuan jìngōng háishi fángshǒu? Wèishénme?","qEn":"Do you like attacking or defending more? Why?"},{"t":"轻轻地改变","tpy":"qīngqīng de gǎibiàn","en":"Change, Gently","c":"#7fc8d8","body":"侵消不用硬闯，轻轻一压，大势力就变小了。有些改变，温柔比用力更有效。","py":"Qīnxiāo búyòng yìng chuǎng, qīngqīng yí yā, dà shìlì jiù biàn xiǎo le. Yǒuxiē gǎibiàn, wēnróu bǐ yònglì gèng yǒuxiào.","bodyEn":"Reduction doesn't force its way in; one gentle press and a big sphere shrinks. Some changes work better gently than by force.","q":"你有没有轻轻一句话，就改变了事情？","qpy":"Nǐ yǒu méiyǒu qīngqīng yí jù huà, jiù gǎibiànle shìqing?","qEn":"Has one gentle sentence ever changed things for you?"},{"t":"战斗与冷静","tpy":"zhàndòu yǔ lěngjìng","en":"Calm in Battle","c":"#5aa469","body":"中盘越乱，越要冷静数气。慌张的手下错棋，冷静的眼睛找到路。","py":"Zhōngpán yuè luàn, yuè yào lěngjìng shǔ qì. Huāngzhāng de shǒu xià cuò qí, lěngjìng de yǎnjing zhǎodào lù.","bodyEn":"The messier the middle game, the more calmly you must count liberties. A panicky hand plays wrong; calm eyes find the road.","q":"事情很乱的时候，你怎样让自己冷静？","qpy":"Shìqing hěn luàn de shíhou, nǐ zěnyàng ràng zìjǐ lěngjìng?","qEn":"When things are messy, how do you calm yourself down?"},{"t":"要点与关键","tpy":"yàodiǎn yǔ guānjiàn","en":"The Vital Point","c":"#f2c94c","body":"很多棋只差一个要点。找到最关键的地方，一手就能改变全部。","py":"Hěn duō qí zhǐ chà yí gè yàodiǎn. Zhǎodào zuì guānjiàn de dìfang, yì shǒu jiù néng gǎibiàn quánbù.","bodyEn":"Many positions are one vital point away from changing. Find the most important place, and one move can change everything.","q":"你做过的一件最关键的小事是什么？","qpy":"Nǐ zuòguo de yí jiàn zuì guānjiàn de xiǎoshì shì shénme?","qEn":"What is the most important small thing you have done?"},{"t":"威胁与承诺","tpy":"wēixié yǔ chéngnuò","en":"Threats and Promises","c":"#4a90c4","body":"劫材是威胁，也是承诺：对方不回应，你就要真的做到。说话算数，棋才有力量。","py":"Jiécái shì wēixié, yě shì chéngnuò: duìfāng bù huíyìng, nǐ jiù yào zhēn de zuòdào. Shuōhuà suànshù, qí cái yǒu lìliàng.","bodyEn":"A ko threat is a threat, and also a promise: if your opponent doesn't answer, you must really do it. Keeping your word gives your stones strength.","q":"你答应过的事，都做到了吗？","qpy":"Nǐ dāyingguo de shì, dōu zuòdàole ma?","qEn":"Have you kept the promises you made?"},{"t":"先手与主动","tpy":"xiānshǒu yǔ zhǔdòng","en":"Keeping the Initiative","c":"#e8837a","body":"先手的人带着节奏走。主动做事的人，也带着自己的节奏走。","py":"Xiānshǒu de rén dàizhe jiézòu zǒu. Zhǔdòng zuòshì de rén, yě dàizhe zìjǐ de jiézòu zǒu.","bodyEn":"The player with sente moves with the rhythm. A person who acts on their own initiative moves with their own rhythm too.","q":"今天你想主动先做哪件事？","qpy":"Jīntiān nǐ xiǎng zhǔdòng xiān zuò nǎ jiàn shì?","qEn":"What would you like to do first today, on your own initiative?"},{"t":"计算与珍惜","tpy":"jìsuàn yǔ zhēnxī","en":"Count and Treasure","c":"#7fc8d8","body":"一目一目算清楚，才知道每手棋的价值。时间也一样，珍惜每一小块。","py":"Yí mù yí mù suàn qīngchu, cái zhīdào měi shǒu qí de jiàzhí. Shíjiān yě yíyàng, zhēnxī měi yí xiǎo kuài.","bodyEn":"Count point by point, and you know the value of every move. Time is the same — treasure every little piece.","q":"你最珍惜的时间是哪一段？","qpy":"Nǐ zuì zhēnxī de shíjiān shì nǎ yí duàn?","qEn":"Which piece of time do you treasure most?"},{"t":"向高手学习","tpy":"xiàng gāoshǒu xuéxí","en":"Learning from Masters","c":"#5aa469","body":"秀策和李世石的故事告诉我们：高手也是一步步想出来的。向他们学习，你也能下出好棋。","py":"Xiùcè hé Lǐ Shìshí de gùshi gàosu wǒmen: gāoshǒu yě shì yí bù bù xiǎng chūlái de. Xiàng tāmen xuéxí, nǐ yě néng xià chū hǎo qí.","bodyEn":"The stories of Shusaku and Lee Sedol tell us: masters also think their way there, step by step. Learn from them, and you can play wonderful moves too.","q":"你最想向谁学习？学什么？","qpy":"Nǐ zuì xiǎng xiàng shéi xuéxí? Xué shénme?","qEn":"Who would you most like to learn from? What would you learn?"},{"t":"网上也要善良","tpy":"wǎngshàng yě yào shànliáng","en":"Kindness Online","c":"#f2c94c","body":"隔着屏幕，对面也是真的人。礼貌的话、诚实的棋，在网上一样重要。","py":"Gézhe píngmù, duìmiàn yě shì zhēn de rén. Lǐmào de huà, chéngshí de qí, zài wǎngshàng yíyàng zhòngyào.","bodyEn":"Behind the screen is a real person too. Polite words and honest play matter just as much online.","q":"你在网上说过最友好的话是什么？","qpy":"Nǐ zài wǎngshàng shuōguo zuì yǒuhǎo de huà shì shénme?","qEn":"What is the kindest thing you have said online?"},{"t":"转折点与人生","tpy":"zhuǎnzhédiǎn yǔ rénshēng","en":"Turning Points","c":"#4a90c4","body":"一盘棋有转折点，人生也有。找到它，看懂它，下一次你就更聪明。","py":"Yì pán qí yǒu zhuǎnzhédiǎn, rénshēng yě yǒu. Zhǎodào tā, kàndǒng tā, xià yí cì nǐ jiù gèng cōngming.","bodyEn":"A game has turning points, and so does life. Find them, understand them, and next time you will be wiser.","q":"你生活里的一次转折点是什么？","qpy":"Nǐ shēnghuó lǐ de yí cì zhuǎnzhédiǎn shì shénme?","qEn":"What was a turning point in your life?"},{"t":"一整年的礼物","tpy":"yì zhěng nián de lǐwù","en":"A Whole Year's Gift","c":"#e8837a","body":"一整年一手一手走过来，你已经不一样了。证书是纪念，真正的礼物是你的眼睛和耐心。","py":"Yì zhěng nián yì shǒu yì shǒu zǒu guòlái, nǐ yǐjīng bù yíyàng le. Zhèngshū shì jìniàn, zhēnzhèng de lǐwù shì nǐ de yǎnjing hé nàixīn.","bodyEn":"Move by move through a whole year, you have changed. The certificate is a keepsake; the real gift is your eyes and your patience.","q":"这一年，你觉得自己哪里变厉害了？","qpy":"Zhè yì nián, nǐ juéde zìjǐ nǎlǐ biàn lìhai le?","qEn":"This year, where do you feel you have grown stronger?"}];
+var L3_HOOKS=[["mo","哇哇哇，361 个点！第三级的大棋盘探险，出发啦！"],["xue","星位跑得快，小目守得稳。今天来认识占角的两位明星。"],["mo","布局像摆阵打仗——先占角，再抢大场，冲呀！"],["xue","厚棋像城墙，薄棋要小心。这一课摸摸棋子的强壮程度。"],["mo","攻！守！这一课像练武功——先站稳，再出招。"],["xue","轻轻压一压，还是勇敢跳进去？这一课学侵消和打入。"],["mo","中盘大战斗来啦！连接、切断、数气——准备好了吗？"],["xue","直四活、五六抢要点。今天当死活小侦探，进阶版。"],["mo","打劫像拔河！今天学找大劫材，嘿嘿。"],["xue","先手像有礼貌地敲门：对方必须开门，你还能再去下一家。"],["mo","算账时间！官子大小算清楚，一分都不浪费。"],["xue","今天听两个真实的故事：一盘让耳朵变红，一手被叫作神之一手。"],["mo","网上也能找到棋友！礼貌、安全、认真下——出发！"],["xue","小侦探进阶：今天找转折点，那一手改变了整盘棋。"],["mo","年度毕业赛！一整年的本领，全部拿出来吧！"]];
+var L3_HOOKS_EN=["Wow, 361 points! Our Level 3 big-board adventure begins!","The star point is fast, the 3-4 point is solid. Today, meet the two stars of corner play.","The opening is like setting up a formation — corners first, then grab the big point. Charge!","Thick stones are like a castle wall; thin stones need care. Today we feel how strong stones are.","Attack! Defend! This lesson is like kung fu — stand firm first, then strike.","Press gently, or jump in bravely? Today we learn reduction and invasion.","The great middle-game battle is here! Connect, cut, count liberties — are you ready?","Straight four lives; for five and six, grab the vital point. Today: life-and-death detective, advanced edition.","A ko fight is like tug-of-war! Today we hunt for big ko threats. Hee hee.","Sente is like politely knocking: they must open the door, and you can still visit the next house.","Counting time! Work out endgame values clearly and waste not a single point.","Today, two true stories: one game that reddened an ear, and one move called divine.","You can find Go friends online too! Polite, safe, and serious — let's go!","Detective, advanced edition: today we find the turning point, the one move that changed the game.","The year final! Bring out everything you learned this whole year!"];
+var L3_LEARNED=["19 路有 361 个点；道理不变，先角后边再中间，13 路是练习桥。","星位快、影响大；小目守角结实，方向决定发展。","布局顺序：占角、守角或挂角、抢大场；朝自己强壮的方向发展。","厚棋没弱点，用来攻击；薄棋有断点，先连接补好。","攻击弱棋得地得势，不必吃掉；防守趁早，先连接、做眼、逃跑。","侵消在边上轻轻压小对方势力；打入要能活或能逃，太厚别硬闯。","中盘战斗：连接弱棋、切断对方、先数气、看全盘。","直四活棋不用补；十字五、花六先占中心要点；角上弯四通常算死。","打劫先下大劫材：对方回应就提回劫，不回应就把威胁变成收获。","官子先下先手（对方不得不回应），再下后手；后手最后收。","官子先算大小：围几目、吃几子加空点，大的先下。","秀策耳赤之局（1846）和李世石神之一手（2016 第四局）告诉我们认真思考的力量。","线上对弈：先打招呼、不作弊、输了说谢谢；用昵称，保护个人信息。","复盘找转折点，比较更好的下法，把教训变成下次的眼睛。","完成一整年！毕业对局选 13 路或 19 路，领取年度证书。"];
+var L3_LEARNED_EN=["The 19×19 board has 361 points; the ideas stay the same — corners, sides, then center — and 13×13 is a practice bridge.","The star point is fast and influential; the 3-4 point guards the corner solidly, and its direction shows where to grow.","Opening order: take corners, guard or approach them, then grab big points; grow toward your own strength.","Thick stones have no weak points — use them to attack. Thin stones have cutting points — connect and fix them first.","Attacking weak stones gains territory and influence — no need to capture. Defend early: connect, make eyes, or run.","Reduction presses a big sphere smaller from the edge; invade only if you can live or escape — never force your way into thickness.","Middle-game fighting: connect weak stones, cut your opponent, count liberties first, and see the whole board.","Straight four lives with no move needed; for cross five and flower six, take the center vital point first; bent four in the corner usually counts as dead.","In a ko fight, play a big threat first: if your opponent answers, retake the ko; if not, turn the threat into a real gain.","In the endgame play sente first (your opponent must answer), then gote; save gote for last.","Count endgame moves first: points surrounded, stones captured plus empty points — biggest first.","Shusaku's Ear-Reddening Game (1846) and Lee Sedol's divine move (2016, Game 4) show the power of careful thinking.","Online play: greet first, no cheating, thank your opponent; use a nickname and protect your personal information.","Review by finding the turning point and comparing a better move — turn the lesson into new eyes for next time.","You finished a whole year! Choose 13×13 or 19×19 for the graduation game, and receive your year certificate."];
+var L3_GLOSS=[["小目","xiǎomù","3-4 point","一边第 3 线、一边第 4 线的占角点，守角结实。"],["大场","dàchǎng","big opening point","布局时边上空空的大地方，值得抢。"],["厚棋","hòu qí","thickness","没有弱点、很强壮的棋，用来攻击。"],["薄棋","báo qí","thin stones","有断点、气少的弱棋，要先补好。"],["侵消","qīnxiāo","reduction","在对方势力边上轻轻压一压，让他的地变小。"],["打入","dǎrù","invasion","跳进对方势力里面，要能活或能逃。"],["中盘","zhōngpán","middle game","布局之后的大战斗阶段，连接、切断、攻击。"],["直四","zhí sì","straight four","四个空点排成直线，不用补就活。"],["先手","xiānshǒu","sente","对方不得不回应的棋，下完还能去别处。"],["后手","hòushǒu","gote","对方不用回应的棋，要最后下。"],["官子","guānzǐ","endgame points","最后收边界的棋，要算大小、先先手。"],["神之一手","shén zhī yí shǒu","divine move","妙得像神下的一手，如李世石 2016 年第四局第 78 手。"],["转折点","zhuǎnzhédiǎn","turning point","局势一下子改变的那一手，复盘先找它。"],["线上对弈","xiànshàng duìyì","online play","在网上和棋友下棋，如 Kids Go Server、KGS、OGS。"]];
+var L3_GLOSS_EN=["A corner point on the 3rd line one way and the 4th the other; it guards the corner solidly.","A wide-open big place on the side in the opening, worth grabbing.","Strong stones with no weak points, used for attacking.","Weak stones with cutting points and few liberties; fix them first.","Pressing lightly at the edge of your opponent's sphere to shrink their territory.","Jumping inside your opponent's sphere; you must be able to live or escape.","The great fighting stage after the opening: connecting, cutting, attacking.","Four empty points in a line; it lives with no move needed.","A move your opponent must answer; then you play elsewhere too.","A move your opponent need not answer; play it last.","Endgame moves that tidy the borders; count their size and play sente first.","A move so wonderful it seems divine, like Lee Sedol's Move 78 in Game 4, 2016.","The move where the game suddenly changed; find it first when reviewing.","Playing Go online with other players, such as on Kids Go Server, KGS and OGS."];
+
+LESSONS.push.apply(LESSONS,L2_LESSONS.concat(L3_LESSONS));
+PHILOSOPHY.push.apply(PHILOSOPHY,L2_PHIL.concat(L3_PHIL));
+GLOSSARY.push.apply(GLOSSARY,L2_GLOSS.concat(L3_GLOSS));
 /*DATA-END*/
 /* ===== App state & progress ===== */
 var LS_KEY="weiqi-go-quest-v1";
@@ -804,9 +1310,8 @@ function renderHero(){
  $("heroTitle").innerHTML=LANG()==="en"
   ?'小小棋盘大世界<span class="en-title">Go Quest — A Little Board, a Big World</span>'
   :(LANG()==="bi"?'小小棋盘大世界<span class="en-title">Go Quest — A Little Board, a Big World</span>':'小小棋盘大世界');
- $("heroSub").innerHTML=bi(
-  '<b>围棋 wéiqí · Go</b> —— 黑白两色，361 个交叉点，藏着一个大宇宙。<br>跟着小墨和小雪，从第一颗棋子开始，一路玩到自己下一盘！',
-  '<b>围棋 wéiqí · Go</b> — black and white stones, 361 intersections, and a whole universe hiding inside.<br>Join Xiǎomò and Xiǎoxuě, from placing your first stone to playing a full game!');
+ $("heroSub").innerHTML=bi('<b>围棋 wéiqí · Go</b> —— 黑白两色，361 个交叉点，藏着一个大宇宙。跟着小墨和小雪一起下棋吧！',
+  '<b>围棋 wéiqí · Go</b> — black and white stones, 361 intersections, and a whole universe hiding inside. Come play Go with Xiǎomò and Xiǎoxuě!');
  var hl=$("heroLang");if(hl)hl.classList.add("lang-switch")}
 function coachName(who,full){
  if(who==="mo")return full?T("黑子小墨","Xiǎomò · Black Stone"):T("小墨","Xiǎomò");
@@ -917,7 +1422,7 @@ demo:["Near the end, the territories become clear. When there's no good move, yo
 puzzles:[["How many points of territory has the black wall surrounded on the left?","There are two columns of empty points on the left, 5 in each.","2 columns × 5 = 10 points. Counting territory means counting surrounded empty points.",["5 points","10 points","15 points"]],
 ["Why does White get komi?","Think about who moves first.","Moving first is an advantage, so White gets komi to make the game fair.",["Because white stones look nicer","Because Black moves first, so White is compensated","Because White has more stones"]],
 ["Your opponent just played. What should you do?","Go is also called “hand talk” — a silent conversation.","Look carefully and think before you play. No take-backs respects yourself and your opponent.",["Rush to play immediately","Look at the whole board, then play — no take-backs","Take your opponent's stone away"]]],
-challenge:["Mini challenge: fill the wall corner and surround the bottom-left","The bottom row needs one more stone on the left of the wall.","Surrounded! You can play a complete game now. Next quest: the beauty of shape."]},
+challenge:["Mini challenge: fill the wall corner and surround the bottom-left","The bottom row needs one more stone on the left of the wall.","Surrounded! You can play a complete game now. Next lesson: the beauty of shape."]},
 {story:["A shape isn't just about looking nice — a good <b>shape 棋形 qíxíng</b> is stronger and more efficient! The <b>tiger's mouth 虎口 hǔkǒu</b> and <b>bamboo joint 竹节 zhújié</b> are both good shapes.",
 "The <b>empty triangle 空三角 kōng sānjiǎo</b> is a bit clumsy: three stones around one empty point spend strength without helping much. Think first, then play."],
 demo:["Two black stones stand diagonally. One more side around the middle empty point makes a <b>tiger's mouth</b>.",
@@ -960,7 +1465,7 @@ puzzles:[["Review discovery: you should have captured this white stone first","F
 ["When you review a game, what's the first thing to do?","A detective looks for clues, not blame.","Find one good move and one move to improve, and you'll grow.",["Find one good move and one move that could be better","Only blame your opponent for being too strong","Knock the board over and stop looking"]]],
 challenge:["Mini challenge: find this atari while reviewing","The two white stones have two liberties; block one.","Atari found! Your detective eyes are getting sharper."]},
 {story:["The graduation tournament is here! First, mixed warm-up puzzles: capture, ko, eyes and territory — review everything.",
-"Then finish a full 9-line game against the robot. Win and celebrate, lose and celebrate too — you have cleared Level 1!"],
+"Then finish a full 9-line game against the robot. Win and celebrate, lose and celebrate too — you have finished all 15 lessons of Level 1!"],
 demo:["Warm-up one: two white stones have one liberty left — capture them together.",
 "Warm-up two: this is a ko. You can't capture straight back; play elsewhere first.",
 "Warm-up three: Black with two eyes lives safely and soundly.",
@@ -969,6 +1474,7 @@ puzzles:[["Graduation puzzle 1: capture two white stones at once","They share on
 ["Graduation puzzle 2: ko! White plays somewhere else first","Don't capture the middle stone straight back.","Right! You remembered the ko rule."],
 ["Graduation puzzle 3: finish the roof so Black lives with two eyes","The top row is missing one stone.","Two eyes — alive! This group is safe."]],
 challenge:["Mini challenge: finish the wall and split the board in two","The wall needs one more stone at the bottom.","Surrounded! Are you ready for the graduation game?"]}];
+LESSON_EN.push.apply(LESSON_EN,L2_LESSON_EN.concat(L3_LESSON_EN));
 LESSONS.forEach(function(L,i){var e=LESSON_EN[i];if(!e)return;
  L.story.forEach(function(s,j){s[2]=e.story[j]});
  L.demo.forEach(function(d,j){d[4]=e.demo[j]});
@@ -1022,6 +1528,7 @@ var GLOSS_EN=["Black and white stones take turns on intersections; whoever surro
 "Stones placed before the game so a weaker player can compete fairly.",
 "Judging who has more territory and who is ahead.",
 "Stones that cannot be saved and are removed when counting. They are marked automatically — tap to change the marking."];
+GLOSS_EN.push.apply(GLOSS_EN,L2_GLOSS_EN.concat(L3_GLOSS_EN));
 GLOSSARY.forEach(function(g,i){g[4]=GLOSS_EN[i]});
 
 function addXP(n){progress.xp+=n;save();renderStats()}
@@ -1070,7 +1577,7 @@ var LINES={
  wrong2:["我给你一个小秘密：盯住亮光附近，那里有好棋。","来，跟着我的手指看——答案就在亮光边上。","别急，先数一数气，答案自己会跳出来。"],
  hint:["让我想想……嗯，提示在下面啦。","小声告诉你一个方向，别告诉小墨哦。","嗯嗯，我闻到好棋的味道了，看提示！"],
  challenge:["小挑战通过！你比刚才又厉害了一点点。","Wow! 挑战成功，星星在向你招手！","太棒了！这一关也被你攻下啦。"],
- celebrate:["完成啦！你看，棋盘上的星星都亮起来了。","闯关成功！小墨小雪为你跳支舞！","太厉害了！下一关的大门已经打开啦。","你做到了！把今天的本领装进口袋，继续出发！"],
+ celebrate:["完成啦！你看，棋盘上的星星都亮起来了。","一课完成！小墨小雪为你跳支舞！","太厉害了！下一课的大门已经打开啦。","你做到了！把今天的本领装进口袋，继续出发！"],
  home:["棋盘已经摆好啦，就等你落子。","今天也来下一手吧，一小步也是进步。","小墨小雪都在这儿，陪你慢慢变强。"]};
 var HOOKS_EN=[
 "Hey! A new Go player! Today we dive into the little universe of the board and see where stones stand.",
@@ -1088,6 +1595,7 @@ var HOOKS_EN=[
 "Playing a stronger player? No fear! Set the handicap stones and say it loud: please teach me!",
 "Detectives, gather round. Reviewing isn't blame — it's hunting for clues. Where's the good move?",
 "Graduation tournament! Warm-up puzzles plus one full game — a certificate waits at the finish!"];
+HOOKS.push.apply(HOOKS,L2_HOOKS.concat(L3_HOOKS));HOOKS_EN.push.apply(HOOKS_EN,L2_HOOKS_EN.concat(L3_HOOKS_EN));
 var LINES_EN={
  correct:["Yes! That's the move!","Right, right! Your eyes are getting sharper!","Nice! What a beautiful move.","Wow, you found it yourself! I'm clapping for you.","Exactly! The whole board just sparkled for you."],
  capture:["Hee hee, captured! No liberties left — off it goes!","Capture! Fast and accurate.","Got it! You filled every last liberty.","Beautiful capture! Xiǎomò loves this trick."],
@@ -1145,18 +1653,23 @@ document.addEventListener("pointerdown",function(){ensureAudio()},{once:true});
 /* badges */
 var BADGES=[
  {id:"first",mark:"子",name:"第一颗子",en:"First Stone",desc:"答对第一道题"},
- {id:"capture",mark:"吃",name:"吃子小高手",en:"Capture Star",desc:"完成第 3 关「吃子」"},
+ {id:"capture",mark:"吃",name:"吃子小高手",en:"Capture Star",desc:"完成第 3 课「吃子」"},
  {id:"streak5",mark:"连",name:"连对 5 题",en:"Five in a Row",desc:"连续答对 5 道题"},
- {id:"lesson3",mark:"三",name:"小小棋手",en:"3 Lessons",desc:"完成 3 关"},
- {id:"lesson5",mark:"五",name:"棋盘探险家",en:"5 Lessons",desc:"完成 5 关"},
+ {id:"lesson3",mark:"三",name:"小小棋手",en:"3 Lessons",desc:"完成 3 课"},
+ {id:"lesson5",mark:"五",name:"棋盘探险家",en:"5 Lessons",desc:"完成 5 课"},
  {id:"bank12",mark:"闯",name:"闯关达人",en:"Puzzle Explorer",desc:"题库完成 12 题"},
  {id:"firstwin",mark:"胜",name:"首胜纪念",en:"First Win",desc:"吃子大作战或对弈获胜"},
- {id:"shape",mark:"形",name:"棋形小达人",en:"Shape Star",desc:"完成第 11 关「棋形之美」"},
- {id:"review",mark:"盘",name:"复盘小侦探",en:"Review Detective",desc:"完成第 14 关「复盘小侦探」"},
- {id:"graduate",mark:"棋",name:"毕业棋手",en:"Graduate Player",desc:"完成第一级全部 15 关"}];
+ {id:"shape",mark:"形",name:"棋形小达人",en:"Shape Star",desc:"完成第 11 课「棋形之美」"},
+ {id:"review",mark:"盘",name:"复盘小侦探",en:"Review Detective",desc:"完成第 14 课「复盘小侦探」"},
+ {id:"graduate",mark:"棋",name:"毕业棋手",en:"Graduate Player",desc:"完成第一级全部 15 课"},
+ {id:"fighter",mark:"战",name:"战斗小将",en:"Fighting Star",desc:"完成第二级第 5 课「枷吃」"},
+ {id:"lifedeath",mark:"活",name:"死活入门",en:"Life & Death Rookie",desc:"完成第二级第 7 课「死活入门」"},
+ {id:"board13",mark:"路",name:"13 路棋手",en:"13-Line Player",desc:"完成第二级第 13 课「13路棋盘」"},
+ {id:"board19",mark:"盘",name:"19 路探险家",en:"19-Line Explorer",desc:"完成第三级第 1 课「19路大棋盘」"},
+ {id:"yearplayer",mark:"年",name:"年度棋手",en:"Player of the Year",desc:"完成全部 45 课"}];
 var BADGE_DESC_EN={first:"Answer your first puzzle correctly",capture:"Finish Lesson 3, Capture",
  streak5:"Answer 5 puzzles correctly in a row",lesson3:"Finish 3 lessons",lesson5:"Finish 5 lessons",
- bank12:"Finish 12 puzzle-bank puzzles",firstwin:"Win at First Capture or a full game",graduate:"Finish all 15 lessons of Level 1",shape:"Finish Lesson 11, The Beauty of Shape",review:"Finish Lesson 14, Review Detective"};
+ bank12:"Finish 12 puzzle-bank puzzles",firstwin:"Win at First Capture or a full game",graduate:"Finish all 15 lessons of Level 1",fighter:"Finish Level 2 Lesson 5, The Net",lifedeath:"Finish Level 2 Lesson 7, Life & Death Basics",board13:"Finish Level 2 Lesson 13, The 13×13 Board",board19:"Finish Level 3 Lesson 1, The 19×19 Board",yearplayer:"Finish all 45 lessons",shape:"Finish Lesson 11, The Beauty of Shape",review:"Finish Lesson 14, Review Detective"};
 var toastQueue=[],toastBusy=false;
 function awardBadge(id){if(progress.badges.indexOf(id)>=0)return false;
  progress.badges.push(id);save();
@@ -1179,6 +1692,11 @@ function checkBadges(){var done=Object.keys(progress.stars).length;
  if(progress.stars[11])awardBadge("shape");
  if(progress.stars[14])awardBadge("review");
  if(done>=15)awardBadge("graduate");
+ if(progress.stars[20])awardBadge("fighter");
+ if(progress.stars[22])awardBadge("lifedeath");
+ if(progress.stars[28])awardBadge("board13");
+ if(progress.stars[31])awardBadge("board19");
+ if(done>=45)awardBadge("yearplayer");
  if(progress.bankDone.length>=12)awardBadge("bank12");
  if(progress.correctStreak>=5)awardBadge("streak5")}
 function badgeShelfHTML(){return '<h2 class="sec">'+T("我的徽章","My Badges")+'</h2>'
@@ -1202,7 +1720,7 @@ var LEARNED=["棋子站在交叉点上，黑棋先下，一人一手。",
  "金角银边草肚皮：开局先占角，再占边。",
  "让子让对局公平又开心；请指教，谢谢。",
  "复盘找一步好棋、一步可改进的棋。",
- "第一级通关！毕业是新的开始。"];
+ "完成第一级 15 课！毕业是新的开始。"];
 
 var LEARNED_EN=["Stones stand on intersections. Black plays first, one stone at a time.",
 "Liberties are the empty points next to a stone: 4 in the middle, 3 on the edge, 2 in the corner.",
@@ -1218,13 +1736,14 @@ var LEARNED_EN=["Stones stand on intersections. Black plays first, one stone at 
 "Golden corners, silver sides, grassy center: corners first in the opening.",
 "Handicap stones make games fair and fun; say please teach me, and thank you.",
 "Reviewing finds one good move and one move to improve — losing teaches too.",
-"You cleared Level 1 of Go Quest. Graduation is a beginning!"];
+"You finished Level 1: 15 lessons of Go. Graduation is a beginning!"];
+LEARNED.push.apply(LEARNED,L2_LEARNED.concat(L3_LEARNED));LEARNED_EN.push.apply(LEARNED_EN,L2_LEARNED_EN.concat(L3_LEARNED_EN));
 function renderStats(){$("stats").innerHTML=
- '<span class="stat">⭐ '+T("星星","Stars")+' <span class="n">'+totalStars()+' / 45</span></span>'
+ '<span class="stat">⭐ '+T("星星","Stars")+' <span class="n">'+totalStars()+' / 135</span></span>'
  +'<span class="stat">✦ XP <span class="n">'+progress.xp+'</span></span>'
  +'<span class="stat">🔥 '+T("连续学习","Day streak")+' <span class="n">'+(progress.streak||1)+' '+T("天","days")+'</span></span>'
  +'<span class="stat">'+T("题库","Puzzles")+' <span class="n">'+progress.bankDone.length+' / '+BANK.length+'</span></span>'
- +'<span class="stat">'+T("课程","Lessons")+' <span class="n">'+Object.keys(progress.stars).length+' / 15</span></span>'
+ +'<span class="stat">'+T("课程","Lessons")+' <span class="n">'+Object.keys(progress.stars).length+' / 45</span></span>'
  +'<button class="stat sound-btn" id="soundToggle" aria-pressed="'+!!progress.sound+'">'
  +(progress.sound?"🔊 "+T("音效开","Sound on"):"🔇 "+T("音效关","Sound off"))+'</button>';
  var sb=$("soundToggle");if(sb)sb.addEventListener("click",function(){
@@ -1280,38 +1799,39 @@ function iconSVG(kind){var p={play:'<circle cx="14" cy="14" r="9" fill="#2c424e"
  phil:'<path d="M23 8 C14 14 10 22 23 38 C36 22 32 14 23 8Z" fill="#5aa469"/>',
  book:'<path d="M10 8 h22 a4 4 0 0 1 4 4 v26 H14 a4 4 0 0 1-4-4Z" fill="#7fc8d8"/><path d="M10 32 a4 4 0 0 1 4-4 h22" fill="none" stroke="#2e5a6b" stroke-width="3"/>'};
  return '<svg width="46" height="46" viewBox="0 0 46 46" aria-hidden="true">'+p[kind]+'</svg>'}
+function dispNo(id){return ((id-1)%15)+1}
 function goHome(){rerenderCurrent=goHome;window.scrollTo(0,0);renderStats();renderLangSwitches();
  var doneCount=Object.keys(progress.stars).length;
  var cur=LESSONS.findIndex(function(l){return !progress.stars[l.id]});
- var h='<h2 class="sec">'+T("闯关路线 · 认识棋盘","Quest Trail · Meet the Board")+'</h2>'
-  +'<p class="sec-sub">'+bi("跟着故事学一招、到棋盘上试一手。想玩的时候就来。"
-    +(doneCount?" 已经完成 "+doneCount+" 关，继续加油！":" 从第一关开始吧！"),
-    "Follow a story, pick up a new move, and try it on the board. Play at your own pace."
-    +(doneCount?" You have finished "+doneCount+" quest"+(doneCount>1?"s":"")+" — keep going!":" Start with the first quest!"))+'</p>'
-  +'<div class="progressbar" aria-label="'+Tp("学习进度","Learning progress")+'"><i style="width:'+(doneCount/15*100)+'%"></i></div>'
-  +'<p class="sec-sub">'+bi("已完成 <b>"+doneCount+" / 15</b> 关 · 星星 "+totalStars()+" / 45 · XP "+progress.xp
-    +(progress.streak>1?" · 已经连续探索 "+progress.streak+" 天啦，慢慢来就好。":""),
-    "<b>"+doneCount+" of 15</b> quests done · Stars "+totalStars()+" / 45 · XP "+progress.xp
+ var h='<div class="progressbar" aria-label="'+Tp("学习进度","Learning progress")+'"><i style="width:'+(doneCount/45*100)+'%"></i></div>'
+  +'<p class="sec-sub">'+bi("已完成 <b>"+doneCount+" / 45</b> 课 · 星星 "+totalStars()+" / 135 · XP "+progress.xp
+    +(progress.streak>1?" · 已经连续学习 "+progress.streak+" 天啦，慢慢来就好。":""),
+    "<b>"+doneCount+" of 45</b> lessons done · Stars "+totalStars()+" / 135 · XP "+progress.xp
     +(progress.streak>1?" · "+progress.streak+" days in a row — nice and steady.":""))+'</p>'
   +'<div class="home-coach">'+coachBubble(doneCount%2?"xue":"mo",
-     doneCount>=15?bi("第一级全部通关啦！你已经是毕业棋手了，去下一盘真正的棋吧！","You cleared Level 1! You're a graduate player — go play a real game!")
-     :doneCount>=11?bi("进入最后五关啦，毕业比赛在前面等你！","Into the final five quests — the graduation tournament is ahead!")
+     doneCount>=45?bi("45 课全走完啦！你是年度棋手了，去下一盘真正的棋吧！","All 45 lessons done! You are a Player of the Year — go play a real game!")
+     :doneCount>=30?bi("第三级啦！19 路大棋盘在等你，慢慢来。","Level 3! The big 19-line board is waiting — take your time.")
+     :doneCount>=15?bi("第二级学会战斗！倒扑、接不归……小墨的绝招都教你。","Level 2, Learn to Fight! Snapbacks and nets — Xiǎomò will teach you every trick.")
+     :doneCount>=11?bi("第一级最后五课啦，毕业比赛在前面等你！","Into the final five lessons of Level 1 — the graduation tournament is ahead!")
      :doneCount>=8?bi("已经走完一半多啦，棋盘在向你招手！","More than halfway there — the board is waving at you!")
-     :doneCount>=1?bi("你已经出发啦！下一关在前面等你，不着急。","You're on your way! The next quest is waiting — no hurry.")
+     :doneCount>=1?bi("你已经出发啦！下一课在前面等你，不着急。","You're on your way! The next lesson is waiting — no hurry.")
      :pickLine("home"),"")+'</div>'
   +'<div class="path">';
- LESSONS.forEach(function(l,i){var st=progress.stars[l.id]||0,un=lessonUnlocked(i);
-  h+='<div class="node-row"><button class="node '+(st?"done":"")+(i===cur?" current":"")+'" data-lesson="'+i+'" '+(un?"":"disabled")+'>'
-   +'<span class="badge">'+(st?"✓":l.id)+'</span><span><h3>'+(LANG()==="en"?"Quest "+l.id+" · "+l.en:"第 "+l.id+" 关 · "+l.title)+'</h3>'
-   +'<p>'+(LANG()==="zh"?l.en+"<br>":LANG()==="bi"?'<span class="en-sub">'+l.en+'</span>':"")+l.term+'</p>'
-   +(st?starsHTML(st):(un?'<span class="lock" style="color:#d97706">▶ '+T("开始这一关","Start this quest")+'</span>':'<span class="lock">🔒 '+T("先完成上一关","Clear the previous quest first")+'</span>'))
-   +'</span></button></div>'});
+ var LEVELS=[["第一级 · 认识棋盘","Level 1 · Meet the Board",1,15],["第二级 · 学会战斗","Level 2 · Learn to Fight",16,30],["第三级 · 走向棋手","Level 3 · Become a Player",31,45]];
+ LEVELS.forEach(function(lv){
+  var lvDone=LESSONS.slice(lv[2]-1,lv[3]).filter(function(l){return progress.stars[l.id]}).length;
+  h+='<h3 class="level-head">'+T(lv[0],lv[1])+' <span class="lvcount">'+lvDone+' / 15</span></h3>';
+  LESSONS.slice(lv[2]-1,lv[3]).forEach(function(l){var i=l.id-1,st=progress.stars[l.id]||0,un=lessonUnlocked(i);
+   h+='<div class="node-row"><button class="node '+(st?"done":"")+(i===cur?" current":"")+'" data-lesson="'+i+'" '+(un?"":"disabled")+'>'
+    +'<span class="badge">'+(st?"✓":dispNo(l.id))+'</span><span><h3>'+(LANG()==="en"?"Lesson "+dispNo(l.id)+" · "+l.en:"第 "+dispNo(l.id)+" 课 · "+l.title)+'</h3>'
+    +'<p>'+(LANG()==="zh"?l.en+"<br>":LANG()==="bi"?'<span class="en-sub">'+l.en+'</span>':"")+l.term+'</p>'
+    +(st?starsHTML(st):(un?'<span class="lock" style="color:#d97706">▶ '+T("开始这一课","Start this lesson")+'</span>':'<span class="lock">🔒 '+T("先完成上一课","Finish the lesson before first")+'</span>'))
+    +'</span></button></div>'})});
  h+='</div><div class="toggle-row"><label><input type="checkbox" id="teacherMode" '+(progress.teacher?"checked":"")
-  +'> '+T("老师模式：解锁全部关卡","Teacher mode: unlock all quests")+'</label></div>';
- h+=yearMapHTML();
+  +'> '+T("老师模式：全部课程解锁","Teacher mode: unlock all lessons")+'</label></div>';
  h+='<h2 class="sec">'+T("自由探索","Explore")+'</h2><p class="sec-sub">'
-  +bi("想换个玩法，就来下一局，或者翻翻棋理小卡片。","Play a game or flip through the philosophy cards whenever you like.")+'</p><div class="entries">'
-  +'<button class="entry e1" data-go="play"><span class="ic">'+iconSVG("play")+'</span><h3>'+T("自由对弈","Free Play")+'<small>FREE PLAY</small></h3><p>'+bi("5 路 / 9 路 / 13 路，和机器人下，或双人同屏。","5, 9 or 13 lines — play the robot, or two players on one screen.")+'</p></button>'
+  +bi("学累了就来玩一局，或者翻翻棋理小卡片。","Tired of lessons? Play a game, or flip through the philosophy cards.")+'</p><div class="entries">'
+  +'<button class="entry e1" data-go="play"><span class="ic">'+iconSVG("play")+'</span><h3>'+T("自由对弈","Free Play")+'<small>FREE PLAY</small></h3><p>'+bi("5 路 / 9 路 / 13 路 / 19 路，和机器人下，或双人同屏。","5, 9, 13 or 19 lines — play the robot, or two players on one screen.")+'</p></button>'
   +'<button class="entry e2" data-go="capture"><span class="ic">'+iconSVG("capture")+'</span><h3>'+T("吃子大作战","First Capture")+'<small>FIRST CAPTURE</small></h3><p>'+bi("先吃到约定颗数就赢，适合刚入门的小棋手。","First to capture the agreed number of stones wins — perfect for brand-new players.")+'</p></button>'
   +'<button class="entry e3" data-go="bank"><span class="ic">'+iconSVG("puzzle")+'</span><h3>'+T("闯关题库","Puzzle Bank")+'<small>PUZZLES · '+BANK.length+'</small></h3><p>'+bi("吃子、打吃、连接、死活、征子……一题一题闯。","Capture, atari, connect, life and death, ladders… one puzzle at a time.")+'</p></button>'
   +'<button class="entry e4" data-go="phil"><span class="ic">'+iconSVG("phil")+'</span><h3>'+T("棋理小卡片","Go Philosophy Cards")+'<small>PHILOSOPHY</small></h3><p>'+bi("气、放下、手谈……棋盘里的人生智慧。","Liberties, letting go, hand talk… life wisdom from the board.")+'</p></button>'
@@ -1328,20 +1848,7 @@ function goHome(){rerenderCurrent=goHome;window.scrollTo(0,0);renderStats();rend
  $("teacherMode").addEventListener("change",function(e){progress.teacher=e.target.checked;save();goHome()});
 }
 
-function yearMapHTML(){
- var cards=[
-  {cls:"",t:"第一级 · 认识棋盘",en:"Level 1 · Meet the Board",w:"入门路线",we:"Start here",
-   p:"认识棋盘和棋子的气，试试吃子、围地，最后自己下一盘。",pe:"Meet the board, count liberties, try capturing and surrounding territory, then play a full game."},
-  {cls:"soon",t:"第二级 · 学会战斗",en:"Level 2 · Learn to Fight",w:"路线预览",we:"Route preview",
-   p:"试试进阶吃子、死活和布局，在 13 路棋盘上练习判断形势。",pe:"Explore capture tactics, life and death, and opening ideas on a 13-line board."},
-  {cls:"soon",t:"第三级 · 走向棋手",en:"Level 3 · Become a Player",w:"路线预览",we:"Route preview",
-   p:"走上 19 路棋盘，探索攻防和官子，从名局中找灵感。",pe:"Move up to the 19-line board, explore attack, defense, and endgame, and find inspiration in classic games."},
-  {cls:"holiday",t:"趣味挑战",en:"Fun Challenges",w:"随时可玩",we:"Play anytime",
-   p:"闯一道题、翻一张棋理卡，或者和家人下一局。",pe:"Try a puzzle, flip a philosophy card, or play a game with family."}];
- return '<h2 class="sec">'+T("围棋探索地图","Go Explorer Map")+'</h2>'
-  +'<div class="year-map">'+cards.map(function(c){
-    return '<div class="year-card '+c.cls+'"><h3>'+T(c.t,c.en)+'</h3><div class="weeks">'+Tp(c.w,c.we)+'</div>'
-     +'<p>'+bi(c.p,c.pe)+'</p></div>'}).join("")+'</div>'}
+
 function footerHTML(){return '<p class="footer">'
  +bi("小小棋盘大世界 · Weiqi Go Quest —— 黑白之间，自有天地。落子无悔，步步向前。",
    "Go Quest — between black and white, a whole world. No take-backs; step by step, forward.")
@@ -1355,7 +1862,7 @@ function wireBack(){$("backBtn").addEventListener("click",goHome);renderLangSwit
 /* ===== Lesson flow: story -> demo -> puzzles -> challenge -> philosophy ===== */
 function startLesson(i){var L=LESSONS[i];rerenderCurrent=function(){startLesson(i)};window.scrollTo(0,0);
  var steps=[["故事","Story"],["演示","Demo"],["练习","Practice"],["小挑战","Mini Challenge"],["棋理","Philosophy"]];
- var h=topbar("第 "+L.id+" 关 · "+L.title,"Quest "+L.id+" · "+L.en)
+ var h=topbar("第 "+dispNo(L.id)+" 课 · "+L.title,"Lesson "+dispNo(L.id)+" · "+L.en)
   +'<p><span class="term-tag">'+L.term+'</span></p>'
   +'<div class="progressbar"><i id="lessonBar" style="width:10%"></i></div>'
   +'<p class="sec-sub" id="stepLabel"></p><div id="lessonBody"></div>';
@@ -1412,11 +1919,11 @@ function startLesson(i){var L=LESSONS[i];rerenderCurrent=function(){startLesson(
    +'<div class="phil" style="border-top-color:'+ph.c+';box-shadow:none;padding:6px">'
    +philCardInner(ph,L.phil,Tp("棋理小卡片","Philosophy Card")+" · ")+'</div>'
    +'<div class="btnrow"><button class="btn sun" id="finishLesson">'
-   +(L.id===15?T("开始毕业对局（9 路）","Start the graduation game (9 lines)")+' ▶'
+   +((L.id===15||L.id===30||L.id===45)?T("开始毕业对局","Start the graduation game")+' ▶'
               :T("完成这一课","Finish this lesson")+' ★')+'</button></div></div>';
   wirePhilButtons($("lessonBody"));wirePhilToggles($("lessonBody"),philosophy);
   $("finishLesson").addEventListener("click",function(){
-   if(L.id===15){showGraduation(mistakes);return}
+   if(L.id===15||L.id===30||L.id===45){showGraduation(mistakes,L.id);return}
    var stars=mistakes===0?3:(mistakes<=2?2:1);
    var prev=progress.stars[L.id]||0;
    if(stars>prev)progress.stars[L.id]=stars;
@@ -1425,8 +1932,8 @@ function startLesson(i){var L=LESSONS[i];rerenderCurrent=function(){startLesson(
    var next=LESSONS[i+1];
    var starSpans="";for(var si=0;si<3;si++)starSpans+='<span'+(si<stars?'':' class="off"')+'>★</span>';
    $("lessonBody").innerHTML='<div class="card center">'
-    +coachBubble(i%2?"xue":"mo",bi("<b>第 "+L.id+" 周「"+L.title+"」完成！</b>",
-        "<b>Week "+L.id+" “"+L.en+"” complete!</b>")
+    +coachBubble(i%2?"xue":"mo",bi("<b>第 "+dispNo(L.id)+" 课「"+L.title+"」完成！</b>",
+        "<b>Lesson "+dispNo(L.id)+" “"+L.en+"” complete!</b>")
       +" "+pickLine("celebrate")
       +(mistakes===0?bi(" 一次全对，棋感很好！"," All correct first try — great Go sense!")
                     :bi(" 错了也没关系，复盘就是进步。"," Mistakes are fine — reviewing is how we improve.")),"party")
@@ -1435,7 +1942,7 @@ function startLesson(i){var L=LESSONS[i];rerenderCurrent=function(){startLesson(
     +'<div class="recap">'+bi("这一课你学会了："+LEARNED[i],"In this lesson you learned: "+LEARNED_EN[i])+'</div>'
     +'<div class="btnrow" style="justify-content:center">'
     +(next?'<button class="btn sun" id="nextLesson" style="font-size:19px;padding:16px 34px">'
-        +(LANG()==="en"?"Next quest: "+next.en:T("下一关："+next.title,"Next: "+next.en))+' →</button>'
+        +(LANG()==="en"?"Next lesson: "+next.en:T("下一课："+next.title,"Next: "+next.en))+' →</button>'
           :'<button class="btn sun" id="gradGame" style="font-size:19px;padding:16px 34px">'+T("去玩一局：毕业对局 9 路","Play a game: 9-line graduation match")+' →</button>')
     +'<button class="btn ghost" id="backHome2">'+T("回地图","Back to map")+'</button></div></div>';
    setStep(4);confettiBurst(46);playSound("fanfare");
@@ -1499,14 +2006,20 @@ function scoringController(panelId,hooks){
    playSound("pop");update();return true}}}
 
 /* ===== L15 graduation game (9x9 vs bot) + certificate ===== */
-function showGraduation(mistakes){
- rerenderCurrent=function(){showGraduation(mistakes)};window.scrollTo(0,0);
+function showGraduation(mistakes,levelId){levelId=levelId||15;
+ rerenderCurrent=function(){showGraduation(mistakes,levelId)};window.scrollTo(0,0);
  document.body.classList.remove("has-cert");
- app.innerHTML=topbar("毕业小比赛 · 毕业对局","Graduation Tournament · Final Game")
+ app.innerHTML=topbar(levelId===45?"年度毕业赛 · 毕业对局":levelId===30?"第二级毕业赛 · 毕业对局":"毕业小比赛 · 毕业对局",levelId===45?"Year Final · Graduation Game":levelId===30?"Level 2 Final · Graduation Game":"Graduation Tournament · Final Game")
  +'<div class="card"><div class="board-flex"><div class="board-box" id="gradBoard"></div>'
  +'<div class="side">'
- +coachBubble("mo",bi("毕业对局开始！你执黑，先占角、围地、做眼。输赢都庆祝，下完就是毕业棋手！",
-   "The graduation game begins! You play Black: take corners, surround territory, make eyes. Win or lose, we celebrate — finish the game and you graduate!"),"happy")
+ +coachBubble("mo",bi(levelId===45?"年度毕业赛开始！你执黑，在大棋盘上用一整年学到的本领。输赢都庆祝，下完就是年度棋手！"
+   :levelId===30?"第二级毕业赛开始！13 路棋盘，你执黑。把吃子技巧和死活本领都用上，输赢都庆祝！"
+   :"毕业对局开始！你执黑，先占角、围地、做眼。输赢都庆祝，下完就是毕业棋手！",
+   levelId===45?"The year final begins! You play Black — use everything you learned this year on the big board. Win or lose, we celebrate!"
+   :levelId===30?"The Level 2 final begins! A 13-line board, you play Black. Use your capture tricks and life-and-death skills — win or lose, we celebrate!"
+   :"The graduation game begins! You play Black: take corners, surround territory, make eyes. Win or lose, we celebrate — finish the game and you graduate!"),"happy")
+ +(levelId===45?'<label class="lbl">'+T("毕业对局棋盘","Graduation board")+'</label><div class="seg" id="gradSizeSeg">'
+   +'<button data-gsize="13">13 '+T("路","lines")+'</button><button data-gsize="19" class="on">19 '+T("路","lines")+'</button></div>':"")
  +'<p style="margin-top:14px"><span class="turn-pill" id="gradTurn"></span></p>'
  +'<div class="score-line" id="gradCaps"></div>'
  +'<div class="feedback" id="gradFb"></div><div id="gradScorePanel"></div>'
@@ -1518,7 +2031,8 @@ function showGraduation(mistakes){
    "Simple scoring: surrounded empty points + captures, White komi 6.5. Dead stones are marked automatically — tap to correct them, then confirm.")+'</p>'
  +'</div></div></div>';
  wireBack();
- var st={size:9,board:GoEngine.empty(9),turn:1,captures:{1:0,2:0},prevHash:null,koForbid:null,passes:0,last:null};
+ var gradSize=levelId===15?9:levelId===30?13:19;
+ var st={size:gradSize,board:GoEngine.empty(gradSize),turn:1,captures:{1:0,2:0},prevHash:null,koForbid:null,passes:0,last:null};
  var history=[],over=false,territory=null,timer=null;
  var scoring=scoringController("gradScorePanel",{
   state:function(){return st},draw:function(){draw()},
@@ -1535,8 +2049,8 @@ function showGraduation(mistakes){
  function finish(resultZh,resultEn){
   if(over)return;over=true;clearTimeout(timer);draw();
   var stars=mistakes===0?3:(mistakes<=2?2:1);
-  var prev=progress.stars[15]||0;
-  if(stars>prev)progress.stars[15]=stars;
+  var prev=progress.stars[levelId]||0;
+  if(stars>prev)progress.stars[levelId]=stars;
   addXP(prev?5:50);save();checkBadges();
   confettiBurst(60);playSound("fanfare");
   var today=new Date();
@@ -1544,8 +2058,8 @@ function showGraduation(mistakes){
   document.body.classList.add("has-cert");
   app.innerHTML=topbar("毕业证书","Graduation Certificate")
   +'<div class="card center no-print">'+coachBubble("xue",
-     bi("<b>毕业啦！</b>"+resultZh+" 你闯完了第一级，是真正的毕业棋手了！",
-        "<b>You graduated!</b> "+resultEn+" You cleared Level 1 — a real graduate Go player!"),"party")
+     bi("<b>毕业啦！</b>"+resultZh+(levelId===45?" 你走完了三级 45 课，是年度棋手了！":levelId===30?" 你走完了第二级 15 课，学会战斗啦！":" 你走完了第一级 15 课，是真正的毕业棋手了！"),
+        "<b>You graduated!</b> "+resultEn+(levelId===45?" You finished all three levels — 45 lessons. Player of the Year!":levelId===30?" You finished Level 2 — you have learned to fight!":" You finished all 15 lessons of Level 1 — a real graduate Go player!")),"party")
   +'<p style="margin-top:14px"><label class="lbl" style="display:inline">'+T("写上你的名字","Write your name")+'：</label> '
   +'<input id="certNameInput" maxlength="24" value="'+esc(progress.certName||"")+'" placeholder="'+Tp("小棋手","Little Go Player")+'"></p></div>'
   +'<div class="cert" id="certificate">'
@@ -1553,28 +2067,34 @@ function showGraduation(mistakes){
   +'<h2>'+T("围棋毕业证书","Go Graduation Certificate")+'</h2>'
   +'<p>'+bi("兹证明","This certifies that")+'</p>'
   +'<div class="cert-name" id="certName">'+esc(progress.certName||Tp("小棋手","Little Go Player"))+'</div>'
-  +'<p>'+bi("完成了<b>小小棋盘大世界 · 第一级</b>全部关卡，<br>学会了规则、气、吃子、围地、眼、棋形、让子与复盘，<br>并下完了一盘完整的 9 路毕业对局。",
-     "has completed <b>Go Quest · Level 1</b>,<br>learning the rules, liberties, capture, territory, eyes, shape, handicap games and reviewing,<br>and finished a complete 9-line graduation game.")+'</p>'
-  +'<div class="cert-meta"><span class="score-chip">⭐ '+T("星星","Stars")+' '+totalStars()+' / 45</span>'
+  +'<p>'+bi(levelId===45?"完成了<b>小小棋盘大世界 · 三级（45 课）</b>全部课程，<br>从第一颗子下到 19 路大棋盘，学会了布局、攻防、官子与复盘，<br>并下完了一盘年度毕业对局。"
+     :levelId===30?"完成了<b>小小棋盘大世界 · 第二级（15 课）</b>全部课程，<br>学会了倒扑、接不归、死活、守角挂角与形势判断，<br>并下完了一盘完整的 13 路毕业对局。"
+     :"完成了<b>小小棋盘大世界 · 第一级（15 课）</b>全部课程，<br>学会了规则、气、吃子、围地、眼、棋形、让子与复盘，<br>并下完了一盘完整的 9 路毕业对局。",
+     levelId===45?"has completed <b>Go Quest · All Three Levels (45 lessons)</b>,<br>from the very first stone to the big 19-line board — opening, fighting, endgame and reviewing,<br>and finished the year-final graduation game."
+     :levelId===30?"has completed <b>Go Quest · Level 2 (15 lessons)</b>,<br>learning snapback, under the stones, life and death, corners and judging positions,<br>and finished a complete 13-line graduation game."
+     :"has completed <b>Go Quest · Level 1 (15 lessons)</b>,<br>learning the rules, liberties, capture, territory, eyes, shape, handicap games and reviewing,<br>and finished a complete 9-line graduation game.")+'</p>'
+  +'<div class="cert-meta"><span class="score-chip">⭐ '+T("星星","Stars")+' '+totalStars()+' / 135</span>'
   +'<span class="score-chip">✦ XP '+progress.xp+'</span>'
   +'<span class="score-chip">'+T("徽章","Badges")+' '+progress.badges.length+' / '+BADGES.length+'</span>'
   +'<span class="score-chip">'+dateStr+'</span></div>'
   +'<p>'+bi("黑子小墨 · 白子小雪 敬赠<br>落子无悔，步步向前。毕业不是结束，是新的开始！",
      "With love from Xiǎomò and Xiǎoxuě<br>No take-backs; step by step, forward. Graduation is a beginning!")+'</p>'
   +'</div>'
-  +'<div class="card no-print"><h3 style="color:var(--dai);margin-top:0">'+T("下一步：第二级预告","Next: Level 2 Preview")+'</h3>'
-  +'<p style="line-height:1.8">'+bi("<b>第二级 · 学会战斗</b>（路线预览）：吃子技巧进阶、死活入门、布局常识、13 路棋盘、形势判断。现在可以继续玩自由对弈、吃子大作战和闯关题库，或者去 Kids Go Server 和真人下棋。",
-     "<b>Level 2 · Learn to Fight</b> (route preview): capture techniques, life-and-death basics, opening ideas, the 13-line board, and judging positions. For now, keep playing Free Play, First Capture and the Puzzle Bank — or play real people on Kids Go Server.")+'</p>'
-  +'<div class="btnrow"><button class="btn sun" id="certPrint">🖨 '+T("打印证书","Print certificate")+'</button>'
-  +'<button class="btn" id="certPlay">'+T("再下一局","Play another game")+'</button>'
+  +'<div class="card no-print"><h3 style="color:var(--dai);margin-top:0">'+T(levelId===45?"下一步：更大的棋盘世界":levelId===30?"下一步：第三级 · 走向棋手":"下一步：第二级 · 学会战斗",levelId===45?"Next: The Wider World of Go":levelId===30?"Next: Level 3 · Become a Player":"Next: Level 2 · Learn to Fight")+'</h3>'
+  +'<p style="line-height:1.8">'+bi(levelId===45?"一年走完了！继续自由对弈和题库，或者去 Kids Go Server、KGS 和真人下棋。棋盘之外，还有更大的世界。"
+     :levelId===30?"<b>第三级 · 走向棋手</b>：19 路大棋盘、布局方向、厚薄攻防、官子、名局故事、线上对弈。回地图继续出发！"
+     :"<b>第二级 · 学会战斗</b>：倒扑、接不归、双打吃、死活入门、13 路棋盘。回地图继续出发！",
+     levelId===45?"The year is complete! Keep playing Free Play and puzzles, or play real people on Kids Go Server and KGS. Beyond the board is a bigger world."
+     :levelId===30?"<b>Level 3 · Become a Player</b>: the 19-line board, opening direction, thickness, endgame, famous games, playing online. Back to the map and keep going!"
+     :"<b>Level 2 · Learn to Fight</b>: snapback, under the stones, double atari, life-and-death basics, the 13-line board. Back to the map and keep going!")+'</p>'
+  +'<div class="btnrow"><button class="btn sun" id="certPlay">'+T("再下一局","Play another game")+'</button>'
   +'<button class="btn ghost" id="certHome">'+T("回地图","Back to map")+'</button></div></div>';
   wireBack();
   var inp=$("certNameInput");
   inp.addEventListener("input",function(){
    progress.certName=inp.value.trim();save();
    $("certName").textContent=progress.certName||Tp("小棋手","Little Go Player")});
-  $("certPrint").addEventListener("click",function(){window.print()});
-  $("certPlay").addEventListener("click",function(){document.body.classList.remove("has-cert");showGame("free",9)});
+  $("certPlay").addEventListener("click",function(){document.body.classList.remove("has-cert");showGame("free",gradSize)});
   $("certHome").addEventListener("click",function(){document.body.classList.remove("has-cert");goHome()});
   window.scrollTo(0,0)}
  function countAndFinish(){if(over||scoring.active())return;
@@ -1629,6 +2149,11 @@ function showGraduation(mistakes){
   finish("<b>你认输了，白棋获胜。</b>认输也是礼貌，下完这一课就是毕业。",
          "<b>You resigned, so White wins.</b> Resigning is polite too — finishing this lesson is graduating.")});
  $("gradCount").addEventListener("click",function(){if(!over)countAndFinish()});
+ if(levelId===45){var seg=$("gradSizeSeg");seg.querySelectorAll("button").forEach(function(b){
+   b.addEventListener("click",function(){if(over||history.length)return;gradSize=+b.dataset.gsize;
+    seg.querySelectorAll("button").forEach(function(x){x.classList.toggle("on",x===b)});
+    st={size:gradSize,board:GoEngine.empty(gradSize),turn:1,captures:{1:0,2:0},prevHash:null,koForbid:null,passes:0,last:null};
+    territory=null;scoring.reset();draw()})})}
  draw();
  feedback($("gradFb"),"info",bi("你执黑先下。占角、围地、两眼活棋——下完点「结束并数地」。",
   "You play Black and move first. Take corners, surround territory, make two eyes — then tap “Finished — count the score”."));
@@ -1732,7 +2257,7 @@ function showGame(mode,presetSize){rerenderCurrent=function(){showGame(mode,pres
  +'<div class="card"><div class="board-flex"><div class="board-box" id="gameBoard"></div>'
  +'<div class="side">'
  +'<label class="lbl">'+T("棋盘大小","Board size")+'</label><div class="seg" id="sizeSeg">'
- +[5,9,13].filter(function(s){return !isCap||s!==13}).map(function(s){
+ +[5,9,13,19].filter(function(s){return !isCap||s<=9}).map(function(s){
    return '<button data-size="'+s+'" class="'+(s===(presetSize||(isCap?5:9))?"on":"")+'">'+s+' '+T("路","lines")+' '+s+'×'+s+'</button>'}).join("")+'</div>'
  +'<label class="lbl">'+T("对手","Opponent")+'</label><div class="seg" id="modeSeg">'
  +'<button data-mode="botB" class="on">'+T("我执黑 vs 机器人","I play Black vs robot")+'</button>'
@@ -1943,8 +2468,10 @@ function showPhil(){rerenderCurrent=showPhil;window.scrollTo(0,0);
  +'<p class="sec-sub">'+bi("围棋不只是输赢。每一课都有一张卡片，这里可以全部读完：中文、拼音、英文，还可以听朗读，想一想那个问题。",
    "Go is not only about winning and losing. Every lesson has a card; here you can read them all — Chinese, pinyin and English, with voices to listen to and a question to think about.")+'</p>'
  +philTogglesHTML()
- +'<div class="phil-grid">'+PHILOSOPHY.map(function(ph,i){
-   return '<article class="phil" style="border-top-color:'+ph.c+'">'+philCardInner(ph,i,"")+'</article>'}).join("")+'</div>';
+ +[["第一级 · 认识棋盘","Level 1 · Meet the Board",0,15],["第二级 · 学会战斗","Level 2 · Learn to Fight",15,30],["第三级 · 走向棋手","Level 3 · Become a Player",30,45]].map(function(lv){
+   return '<h3 class="level-head">'+T(lv[0],lv[1])+'</h3><div class="phil-grid">'
+    +PHILOSOPHY.slice(lv[2],lv[3]).map(function(ph,j){var i=lv[2]+j;
+      return '<article class="phil" style="border-top-color:'+ph.c+'">'+philCardInner(ph,i,"")+'</article>'}).join("")+'</div>'}).join("");
  wireBack();wirePhilButtons(app);wirePhilToggles(app,showPhil)}
 function showGloss(){rerenderCurrent=showGloss;window.scrollTo(0,0);
  app.innerHTML=topbar("术语表","Glossary")
