@@ -259,6 +259,22 @@ label.lbl{font-weight:800;color:var(--dai);display:block;margin:14px 0 6px}
 .hero .lang-switch{margin-top:14px}
 .hero .en-title{display:block;font-size:.52em;color:#3d6b7c;letter-spacing:.01em;margin-top:2px}
 .node .en-sub{font-size:12.5px}
+
+/* Level picker and compact per-level route */
+.go-levels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:9px 0 18px}
+.go-level-card{display:flex;flex-direction:column;align-items:flex-start;min-width:0;gap:7px;padding:17px 16px;border:1px solid #b5d5dc;border-radius:17px;background:#f1fafd;color:var(--ink);text-decoration:none}
+.go-level-card:nth-child(2){background:#fff4de;border-color:#e7c891}.go-level-card:nth-child(3){background:#e8f3e9;border-color:#b0d0b6}
+.go-level-card:hover{border-color:#2e5a6b;box-shadow:0 3px 12px #24404d19}.go-level-card:focus-visible,.go-route a:focus-visible,.go-route-return:focus-visible{outline:3px solid #266d7e;outline-offset:2px}
+.go-level-card strong{font-size:1.12rem}.go-level-card p{font-size:.88rem;margin:0}.go-level-card small{font-weight:700;color:#345561}.go-level-card span{font-size:.88rem;font-weight:750;margin-top:auto;color:#244e59}
+.go-route{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 13px}.go-route a,.go-route-return{display:inline-block;background:#fffdf7;color:var(--ink);border:1px solid #a9ccd6;border-radius:12px;text-decoration:none;padding:7px 11px;font-size:.89rem}
+.go-route a[aria-current=page]{font-weight:750;background:#2e5a6b;color:#fff;border-color:#2e5a6b}.go-route a:hover:not([aria-current=page]),.go-route-return:hover{background:#ebf7fa}
+.path.go-path{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.path.go-path:before,.path.go-path:after{content:none}.path.go-path .node-row{padding:0;justify-content:stretch;min-width:0;margin:0}
+.path.go-path .node{max-width:none;width:100%;height:100%;margin:0}
+.go-route-return{margin:10px 0 2px}.go-level-head{margin-bottom:4px}
+body.go-level-page .hero{padding-top:12px;padding-bottom:12px}body.go-level-page .hero h1{font-size:clamp(22px,4vw,34px)}
+body.go-level-page #heroSub,body.go-level-page #coaches{display:none}
+@media(max-width:670px){.go-levels,.path.go-path{grid-template-columns:minmax(0,1fr)}.go-level-card{padding:13px 14px}.go-route a{padding:7px 9px}.path.go-path{gap:7px}}
 </style>
 </head>
 <body>
@@ -1800,35 +1816,53 @@ function iconSVG(kind){var p={play:'<circle cx="14" cy="14" r="9" fill="#2c424e"
  book:'<path d="M10 8 h22 a4 4 0 0 1 4 4 v26 H14 a4 4 0 0 1-4-4Z" fill="#7fc8d8"/><path d="M10 32 a4 4 0 0 1 4-4 h22" fill="none" stroke="#2e5a6b" stroke-width="3"/>'};
  return '<svg width="46" height="46" viewBox="0 0 46 46" aria-hidden="true">'+p[kind]+'</svg>'}
 function dispNo(id){return ((id-1)%15)+1}
+var GO_LEVELS=[
+ ["第一级 · 认识棋盘","Level 1 · Meet the Board","落子、数气、吃子，试着自己下一盘。","Place stones, count liberties, capture, and play your first game."],
+ ["第二级 · 学会战斗","Level 2 · Learn to Fight","练习吃子技巧、死活和 13 路棋盘。","Explore capture tactics, life and death, and the 13-line board."],
+ ["第三级 · 走向棋手","Level 3 · Become a Player","挑战 19 路棋盘，练布局、攻防和官子。","Try the 19-line board, opening, attack and defense, and endgame."]
+];
+function goSelectedLevel(){
+ var value=new URLSearchParams(window.location.search).get("level");
+ return /^[123]$/.test(value||"")?Number(value):0;
+}
+function goLevelLessons(n){return LESSONS.slice((n-1)*15,n*15)}
+function goLevelDone(n){return goLevelLessons(n).filter(function(l){return !!progress.stars[l.id]}).length}
+function goLevelCard(n,lv){
+ return '<a class="go-level-card" href="?level='+n+'"><strong>'+T(lv[0],lv[1])+'</strong><p>'+bi(lv[2],lv[3])+'</p>'
+  +'<small>'+T("已完成 "+goLevelDone(n)+" / 15 关",goLevelDone(n)+" / 15 quests complete")+'</small>'
+  +'<span>'+T("查看这一等级 →","View these quests →")+'</span></a>';
+}
+function goLevelNav(active){
+ var labels=[["一级","Level 1"],["二级","Level 2"],["三级","Level 3"]];
+ return '<nav class="go-route" aria-label="'+T("围棋级别","Go levels")+'"><a href="?">'+T("← 全部级别","← All levels")+'</a>'
+  +labels.map(function(l,i){var n=i+1;return '<a href="?level='+n+'"'+(active===n?' aria-current="page"':'')+'>'+T(l[0],l[1])+'</a>'}).join("")+'</nav>';
+}
 function goHome(){rerenderCurrent=goHome;window.scrollTo(0,0);renderStats();renderLangSwitches();
- var doneCount=Object.keys(progress.stars).length;
+ var selected=goSelectedLevel();
+ document.body.classList.toggle("go-level-page",!!selected);
  var cur=LESSONS.findIndex(function(l){return !progress.stars[l.id]});
- var h='<div class="progressbar" aria-label="'+Tp("学习进度","Learning progress")+'"><i style="width:'+(doneCount/45*100)+'%"></i></div>'
-  +'<p class="sec-sub">'+bi("已完成 <b>"+doneCount+" / 45</b> 课 · 星星 "+totalStars()+" / 135 · XP "+progress.xp
-    +(progress.streak>1?" · 已经连续学习 "+progress.streak+" 天啦，慢慢来就好。":""),
-    "<b>"+doneCount+" of 45</b> lessons done · Stars "+totalStars()+" / 135 · XP "+progress.xp
-    +(progress.streak>1?" · "+progress.streak+" days in a row — nice and steady.":""))+'</p>'
-  +'<div class="home-coach">'+coachBubble(doneCount%2?"xue":"mo",
-     doneCount>=45?bi("45 课全走完啦！你是年度棋手了，去下一盘真正的棋吧！","All 45 lessons done! You are a Player of the Year — go play a real game!")
-     :doneCount>=30?bi("第三级啦！19 路大棋盘在等你，慢慢来。","Level 3! The big 19-line board is waiting — take your time.")
-     :doneCount>=15?bi("第二级学会战斗！倒扑、接不归……小墨的绝招都教你。","Level 2, Learn to Fight! Snapbacks and nets — Xiǎomò will teach you every trick.")
-     :doneCount>=11?bi("第一级最后五课啦，毕业比赛在前面等你！","Into the final five lessons of Level 1 — the graduation tournament is ahead!")
-     :doneCount>=8?bi("已经走完一半多啦，棋盘在向你招手！","More than halfway there — the board is waving at you!")
-     :doneCount>=1?bi("你已经出发啦！下一课在前面等你，不着急。","You're on your way! The next lesson is waiting — no hurry.")
-     :pickLine("home"),"")+'</div>'
-  +'<div class="path">';
- var LEVELS=[["第一级 · 认识棋盘","Level 1 · Meet the Board",1,15],["第二级 · 学会战斗","Level 2 · Learn to Fight",16,30],["第三级 · 走向棋手","Level 3 · Become a Player",31,45]];
- LEVELS.forEach(function(lv){
-  var lvDone=LESSONS.slice(lv[2]-1,lv[3]).filter(function(l){return progress.stars[l.id]}).length;
-  h+='<h3 class="level-head">'+T(lv[0],lv[1])+' <span class="lvcount">'+lvDone+' / 15</span></h3>';
-  LESSONS.slice(lv[2]-1,lv[3]).forEach(function(l){var i=l.id-1,st=progress.stars[l.id]||0,un=lessonUnlocked(i);
+ var h="";
+ if(!selected){
+  h='<h2 class="sec go-level-head">'+T("围棋探索地图","Go Explorer Map")+'</h2>'
+   +'<p class="sec-sub">'+bi("想从哪一级开始？点进去，只看这一级的 15 关。","Pick a level to see just its 15 quests.")+'</p>'
+   +'<div class="go-levels">'+GO_LEVELS.map(function(lv,n){return goLevelCard(n+1,lv)}).join("")+'</div>';
+ }else{
+  var lv=GO_LEVELS[selected-1],done=goLevelDone(selected);
+  h=goLevelNav(selected)+'<h2 class="sec go-level-head">'+T(lv[0],lv[1])+' <span class="lvcount">'+done+' / 15</span></h2>'
+   +'<p class="sec-sub">'+bi(lv[2],lv[3])+'</p>'
+   +'<div class="progressbar" aria-label="'+T("本级进度","Level progress")+'"><i style="width:'+(done/15*100)+'%"></i></div>'
+   +(selected>1&&!lessonUnlocked((selected-1)*15)?'<p class="sec-sub">'+bi("可以先看关卡。完成上一级后，就能从这里继续。","Preview the quests here. Finish the previous level to start playing.")+'</p>':'')
+   +'<div class="path go-path">';
+  goLevelLessons(selected).forEach(function(l){var i=l.id-1,st=progress.stars[l.id]||0,un=lessonUnlocked(i);
    h+='<div class="node-row"><button class="node '+(st?"done":"")+(i===cur?" current":"")+'" data-lesson="'+i+'" '+(un?"":"disabled")+'>'
-    +'<span class="badge">'+(st?"✓":dispNo(l.id))+'</span><span><h3>'+(LANG()==="en"?"Lesson "+dispNo(l.id)+" · "+l.en:"第 "+dispNo(l.id)+" 课 · "+l.title)+'</h3>'
+    +'<span class="badge">'+(st?"✓":dispNo(l.id))+'</span><span><h3>'+(LANG()==="en"?"Quest "+dispNo(l.id)+" · "+l.en:"第 "+dispNo(l.id)+" 关 · "+l.title)+'</h3>'
     +'<p>'+(LANG()==="zh"?l.en+"<br>":LANG()==="bi"?'<span class="en-sub">'+l.en+'</span>':"")+l.term+'</p>'
-    +(st?starsHTML(st):(un?'<span class="lock" style="color:#d97706">▶ '+T("开始这一课","Start this lesson")+'</span>':'<span class="lock">🔒 '+T("先完成上一课","Finish the lesson before first")+'</span>'))
-    +'</span></button></div>'})});
- h+='</div><div class="toggle-row"><label><input type="checkbox" id="teacherMode" '+(progress.teacher?"checked":"")
-  +'> '+T("老师模式：全部课程解锁","Teacher mode: unlock all lessons")+'</label></div>';
+    +(st?starsHTML(st):(un?'<span class="lock" style="color:#a95909">▶ '+T("开始这一关","Start this quest")+'</span>':'<span class="lock">🔒 '+T("先完成上一关","Clear the previous quest first")+'</span>'))
+    +'</span></button></div>'});
+  h+='</div><a class="go-route-return" href="?">'+T("← 返回级别目录","← Back to all levels")+'</a>';
+ }
+ h+='<div class="toggle-row"><label><input type="checkbox" id="teacherMode" '+(progress.teacher?"checked":"")
+  +'> '+T("老师模式：解锁全部关卡","Teacher mode: unlock all quests")+'</label></div>';
  h+='<h2 class="sec">'+T("自由探索","Explore")+'</h2><p class="sec-sub">'
   +bi("学累了就来玩一局，或者翻翻棋理小卡片。","Tired of lessons? Play a game, or flip through the philosophy cards.")+'</p><div class="entries">'
   +'<button class="entry e1" data-go="play"><span class="ic">'+iconSVG("play")+'</span><h3>'+T("自由对弈","Free Play")+'<small>FREE PLAY</small></h3><p>'+bi("5 路 / 9 路 / 13 路 / 19 路，和机器人下，或双人同屏。","5, 9, 13 or 19 lines — play the robot, or two players on one screen.")+'</p></button>'
