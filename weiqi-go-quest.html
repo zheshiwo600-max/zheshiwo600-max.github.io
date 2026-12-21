@@ -1,0 +1,1967 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>小小棋盘大世界 · Weiqi Go Quest</title>
+<style>
+:root{
+ --sky:#dff2f7;--sky2:#bfe6f2;--tianqing:#7fc8d8;--dai:#2e5a6b;--ink:#23404d;
+ --paper:#fffdf7;--card:#ffffff;--muted:#5d7d89;--line:#cfe6ec;
+ --hong:#e8837a;--hong-bg:#fdecea;--ehuang:#f2c94c;--ehuang-bg:#fdf3d7;
+ --zhu:#5aa469;--zhu-bg:#e6f4e8;--lan:#4a90c4;--lan-bg:#e3f0fa;
+ --wood:#eec27f;--wood2:#e0aa5e;--shadow:0 10px 30px rgba(46,90,107,.14);
+ --r:20px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;color:var(--ink);
+ background:linear-gradient(180deg,var(--sky) 0%,#eef9fb 340px,#f7fcfd 100%);min-height:100vh;
+ padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button{font:inherit;cursor:pointer;min-height:44px}
+button:focus-visible,a:focus-visible{outline:3px solid var(--ehuang);outline-offset:2px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px 64px}
+/* hero */
+.hero{position:relative;overflow:hidden;border-radius:0 0 36px 36px;
+ background:linear-gradient(135deg,#a8dcea 0%,#cdeef5 55%,#fdf3d7 130%);padding:34px 16px 26px}
+.hero-in{max-width:1080px;margin:0 auto;display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.hero h1{font-family:"Songti SC","Noto Serif SC",serif;font-size:clamp(30px,6vw,52px);margin:0 0 6px;color:var(--dai);letter-spacing:.02em}
+.hero .sub{font-size:clamp(15px,2.6vw,19px);color:#3d6b7c;margin:0;max-width:34em;line-height:1.65}
+.hero .sub b{color:var(--dai)}
+.coaches{display:flex;gap:14px;margin-left:auto}
+.coach{text-align:center}
+.coach .face{width:104px;height:104px;filter:drop-shadow(0 8px 14px rgba(46,90,107,.25))}
+.coach .name{font-weight:700;color:var(--dai);margin-top:2px}
+.coach .name small{display:block;font-weight:500;color:var(--muted);font-size:12px}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.stat{background:rgba(255,255,255,.85);border:2px solid #fff;border-radius:999px;padding:7px 16px;font-weight:700;color:var(--dai);box-shadow:var(--shadow);font-size:15px}
+.stat .n{color:#d97706}
+.grid-lines{position:absolute;inset:0;opacity:.16;pointer-events:none;
+ background:repeating-linear-gradient(0deg,transparent 0 47px,#2e5a6b 47px 48px),repeating-linear-gradient(90deg,transparent 0 47px,#2e5a6b 47px 48px)}
+/* sections */
+h2.sec{font-family:"Songti SC","Noto Serif SC",serif;font-size:clamp(22px,4vw,30px);color:var(--dai);margin:36px 0 4px}
+.sec-sub{color:var(--muted);margin:0 0 16px;line-height:1.6}
+.entries{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
+.entry{border:none;text-align:left;border-radius:var(--r);padding:20px;color:var(--ink);box-shadow:var(--shadow);transition:transform .15s}
+.entry:hover{transform:translateY(-3px)}
+.entry .ic{width:46px;height:46px;border-radius:14px;background:rgba(255,255,255,.75);display:grid;place-items:center;margin-bottom:10px}
+.entry h3{margin:0 0 4px;font-size:19px}
+.entry h3 small{display:block;font-size:12px;color:var(--muted);font-weight:600;letter-spacing:.04em}
+.entry p{margin:0;color:#46636f;font-size:14px;line-height:1.55}
+.e1{background:linear-gradient(140deg,#fdecea,#fff)} .e2{background:linear-gradient(140deg,#fdf3d7,#fff)}
+.e3{background:linear-gradient(140deg,#e3f0fa,#fff)} .e4{background:linear-gradient(140deg,#e6f4e8,#fff)}
+.e5{background:linear-gradient(140deg,#e8f6f8,#fff)}
+/* path */
+.path{position:relative;max-width:560px;margin:10px auto 0;padding:8px 0}
+.path:before{content:"";position:absolute;left:50%;top:0;bottom:0;width:0;border-left:4px dashed #a8d3de;transform:translateX(-50%)}
+.node-row{position:relative;display:flex;margin:14px 0}
+.node-row:nth-child(odd){justify-content:flex-start;padding-right:52%}
+.node-row:nth-child(even){justify-content:flex-end;padding-left:52%}
+.node{position:relative;width:100%;max-width:300px;border:3px solid #fff;border-radius:22px;background:var(--card);
+ box-shadow:var(--shadow);padding:14px 16px;text-align:left;display:flex;gap:12px;align-items:center;transition:transform .15s}
+.node:hover:not(:disabled){transform:translateY(-3px) scale(1.02)}
+.node:disabled{opacity:.55;cursor:not-allowed}
+.node .badge{flex:0 0 auto;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;
+ font-family:"Songti SC",serif;font-size:22px;font-weight:800;color:#fff;background:var(--tianqing)}
+.node.done .badge{background:var(--zhu)}
+.node.current{border-color:var(--ehuang);box-shadow:0 0 0 4px var(--ehuang-bg),var(--shadow)}
+.node.current .badge{background:var(--ehuang);color:#7a5410;animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@media (prefers-reduced-motion:reduce){.node.current .badge{animation:none}html{scroll-behavior:auto}}
+.node h3{margin:0;font-size:17px;color:var(--dai)}
+.node p{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.45}
+.stars{color:#e8a13a;letter-spacing:2px;font-size:15px}
+.stars .off{color:#d7e5ea}
+.lock{font-size:13px;color:var(--muted);font-weight:700}
+/* generic view */
+.view{display:none}.view.on{display:block}
+.topbar{display:flex;align-items:center;gap:12px;margin:22px 0 14px;flex-wrap:wrap}
+.back{border:2px solid var(--line);background:#fff;border-radius:999px;padding:8px 18px;font-weight:700;color:var(--dai)}
+.topbar h2{font-family:"Songti SC","Noto Serif SC",serif;margin:0;color:var(--dai);font-size:clamp(22px,4.5vw,32px)}
+.topbar .en{color:var(--muted);font-weight:600}
+.card{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:22px;margin:14px 0}
+.progressbar{height:14px;background:#e3eff3;border-radius:999px;overflow:hidden;margin:8px 0 4px}
+.progressbar i{display:block;height:100%;background:linear-gradient(90deg,var(--tianqing),var(--zhu));border-radius:999px;transition:width .4s}
+.speech{display:flex;gap:14px;align-items:flex-start}
+.speech .face{width:72px;height:72px;flex:0 0 auto}
+.bubble{background:var(--lan-bg);border-radius:18px;padding:14px 18px;line-height:1.75;font-size:17px;flex:1}
+.bubble b{color:var(--dai)}
+.bubble .who{font-weight:800;color:var(--dai);font-size:14px}
+.btn{border:none;border-radius:999px;padding:12px 26px;font-weight:800;font-size:16px;background:var(--dai);color:#fff;box-shadow:0 6px 0 #1d3d49;transition:transform .1s}
+.btn:active{transform:translateY(3px);box-shadow:0 3px 0 #1d3d49}
+.btn.sun{background:var(--ehuang);color:#6b4a08;box-shadow:0 6px 0 #d9a92e}
+.btn.sun:active{box-shadow:0 3px 0 #d9a92e}
+.btn.ghost{background:#fff;color:var(--dai);border:2px solid var(--line);box-shadow:none}
+.btn.green{background:var(--zhu);box-shadow:0 6px 0 #3f7a4a}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btnrow{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px;align-items:center}
+.seg{display:inline-flex;background:#e3eff3;border-radius:999px;padding:4px;gap:4px;flex-wrap:wrap}
+.seg button{border:none;background:transparent;border-radius:999px;padding:8px 16px;font-weight:700;color:var(--muted);min-height:40px}
+.seg button.on{background:#fff;color:var(--dai);box-shadow:0 2px 8px rgba(46,90,107,.18)}
+label.lbl{font-weight:800;color:var(--dai);display:block;margin:14px 0 6px}
+/* board */
+.board-flex{display:flex;gap:22px;flex-wrap:wrap;align-items:flex-start}
+.board-box{flex:1 1 340px;max-width:560px;margin:0 auto;width:100%}
+.board{background:linear-gradient(145deg,#f3d194,var(--wood) 45%,var(--wood2));border-radius:16px;
+ padding:14px;box-shadow:var(--shadow),inset 0 0 0 3px rgba(146,96,32,.35);position:relative}
+.board svg{display:block;width:100%;height:auto;touch-action:manipulation}
+.board .pt{cursor:pointer}
+.board .pt:focus{outline:none}
+.side{flex:1 1 260px;min-width:min(100%,260px)}
+.turn-pill{display:inline-flex;align-items:center;gap:8px;font-weight:800;color:var(--dai);background:var(--lan-bg);padding:8px 16px;border-radius:999px}
+.dot{width:18px;height:18px;border-radius:50%;display:inline-block;box-shadow:inset -2px -3px 5px rgba(0,0,0,.35)}
+.dot.b{background:radial-gradient(circle at 35% 30%,#6b7c85,#16232a 70%)}
+.dot.w{background:radial-gradient(circle at 35% 30%,#fff,#cfdde2 75%);border:1px solid #b9cdd4}
+.score-line{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+.score-chip{background:#f2f8fa;border:2px solid var(--line);border-radius:14px;padding:8px 14px;font-weight:700;color:var(--dai)}
+.score-panel{margin-top:14px;border:2px dashed #7fc8d8;border-radius:16px;padding:14px;background:#f2fbfe}
+.score-panel .preview{font-size:17px;line-height:1.8;margin:10px 0}
+.feedback{border-radius:16px;padding:14px 18px;line-height:1.7;font-size:16px;margin-top:14px;display:none}
+.feedback.show{display:block}
+.feedback.good{background:var(--zhu-bg);color:#2c5c38}
+.feedback.hint{background:var(--ehuang-bg);color:#6b4a08}
+.feedback.info{background:var(--lan-bg);color:var(--dai)}
+.prompt{font-size:19px;font-weight:800;color:var(--dai);line-height:1.6;margin:0 0 6px}
+.prompt small{display:block;font-size:14px;color:var(--muted);font-weight:600}
+.choices{display:grid;gap:10px;margin-top:14px}
+.choice{text-align:left;border:3px solid var(--line);background:#fff;border-radius:16px;padding:14px 18px;font-size:16px;font-weight:700;color:var(--ink)}
+.choice:hover{border-color:var(--tianqing)}
+.choice.right{border-color:var(--zhu);background:var(--zhu-bg)}
+.choice.wrong{border-color:var(--hong);background:var(--hong-bg)}
+/* cards grids */
+.phil-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.phil{border-radius:var(--r);padding:22px;box-shadow:var(--shadow);background:#fff;border-top:10px solid var(--tianqing)}
+.phil h3{margin:0 0 4px;font-family:"Songti SC",serif;color:var(--dai);font-size:21px}
+.phil .en{color:var(--muted);font-size:13px;font-weight:700}
+.phil p{line-height:1.8;margin:10px 0}
+.phil .q{background:var(--ehuang-bg);border-radius:12px;padding:10px 14px;font-weight:700;color:#6b4a08;line-height:1.6}
+.phil .tpy{color:var(--lan);font-size:15px;font-weight:700;margin:0 0 2px}
+.phil .py-line{color:var(--muted);font-size:15px;line-height:1.75;margin:2px 0 6px}
+.phil .en-line{color:#46636f;font-size:15px;line-height:1.7;margin:4px 0 10px}
+.phil .q .qpy{display:block;font-weight:600;font-size:14px;color:#8a6a25;margin-top:4px}
+.phil .q .qen{display:block;font-weight:600;font-size:14px;color:#8a6a25;margin-top:2px}
+.phil-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.listen-btn{flex:1 1 130px;min-height:48px;border:3px solid var(--tianqing);background:var(--lan-bg);color:var(--dai);border-radius:14px;font-size:16px;font-weight:800;padding:10px 14px;cursor:pointer}
+.listen-btn:hover{border-color:var(--lan)}
+.listen-btn.speaking{background:var(--tianqing);color:#fff}
+.listen-btn:disabled{opacity:.55;cursor:default}
+.phil-toggles{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 16px}
+.phil-toggles .tog{min-height:44px;border:3px solid var(--line);background:#fff;color:var(--muted);border-radius:999px;font-size:15px;font-weight:800;padding:8px 18px;cursor:pointer}
+.phil-toggles .tog.on{border-color:var(--tianqing);background:var(--lan-bg);color:var(--dai)}
+.phil-toggles .tts-note{color:var(--muted);font-size:13px}
+.gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.term{background:#fff;border-radius:16px;box-shadow:var(--shadow);padding:16px 18px}
+.term .zh{font-size:24px;font-weight:800;color:var(--dai);font-family:"Songti SC",serif}
+.term .py{color:var(--lan);font-weight:700;margin-left:8px}
+.term .en{color:var(--muted);font-weight:700;font-size:13px}
+.term p{margin:6px 0 0;line-height:1.65;color:#46636f}
+.puz-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.puz{border:3px solid #fff;background:#fff;border-radius:18px;box-shadow:var(--shadow);padding:16px;text-align:left}
+.puz.done{border-color:var(--zhu)}
+.puz .cat{font-size:12px;font-weight:800;color:var(--lan);letter-spacing:.05em}
+.puz h4{margin:4px 0;font-size:16px;color:var(--dai)}
+.puz p{margin:0;font-size:13px;color:var(--muted)}
+.big-stars{font-size:52px;text-align:center;letter-spacing:10px;color:#e8a13a;margin:8px 0}
+.big-stars .off{color:#d7e5ea}
+.center{text-align:center}
+.term-tag{display:inline-block;background:var(--hong-bg);color:#a84a42;border-radius:999px;padding:2px 12px;font-weight:800;font-size:14px;margin:2px}
+.footer{color:var(--muted);font-size:13px;line-height:1.8;margin-top:44px;border-top:2px dashed var(--line);padding-top:16px}
+.footer a{color:var(--lan);font-weight:700}
+.toggle-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px;color:var(--muted);font-weight:700}
+@media(max-width:640px){
+ .coaches{margin-left:0}.coach .face{width:78px;height:78px}
+ .node-row:nth-child(odd){padding-right:14%}.node-row:nth-child(even){padding-left:14%}
+ .card{padding:16px}.speech .face{width:54px;height:54px}.bubble{font-size:16px}
+}
+
+/* coach personality & rewards */
+.coach .face,.speech .face{animation:coachBob 2.6s ease-in-out infinite;transform-origin:50% 85%}
+.speech .face{width:64px;height:64px}
+@keyframes coachBob{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-5px) rotate(1deg)}}
+.face.happy{animation:coachHappy .65s ease-in-out 2}
+@keyframes coachHappy{0%,100%{transform:translateY(0) scale(1)}35%{transform:translateY(-13px) scale(1.07) rotate(-3deg)}65%{transform:translateY(0) scale(.97)}}
+.face.think{animation:coachThink 1.1s ease-in-out infinite}
+@keyframes coachThink{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg) translateY(-2px)}}
+.face.party{animation:coachParty .55s ease-in-out 4}
+@keyframes coachParty{0%,100%{transform:translateY(0) rotate(0)}30%{transform:translateY(-16px) rotate(-6deg) scale(1.08)}60%{transform:translateY(-4px) rotate(6deg)}}
+.bubble{position:relative;animation:bubbleIn .35s ease-out}
+@keyframes bubbleIn{from{opacity:0;transform:translateY(8px) scale(.97)}to{opacity:1;transform:none}}
+.bubble.mo{background:#eef3f5}.bubble.xue{background:var(--lan-bg)}
+.coach-line{display:none;margin-top:14px}.coach-line.show{display:block}
+.coach-line .face{width:56px;height:56px}
+.sparkle{position:absolute;pointer-events:none;color:#e8a13a;font-size:20px;animation:sparkFly .9s ease-out forwards}
+@keyframes sparkFly{from{opacity:1;transform:translateY(0) scale(.7)}to{opacity:0;transform:translateY(-46px) scale(1.3) rotate(40deg)}}
+.xp-pop{position:fixed;z-index:90;pointer-events:none;font-weight:900;font-size:24px;color:#d97706;
+ text-shadow:0 2px 0 #fff,0 4px 12px rgba(217,119,6,.35);animation:xpFloat 1.25s ease-out forwards}
+@keyframes xpFloat{0%{opacity:0;transform:translateY(10px) scale(.7)}18%{opacity:1;transform:translateY(0) scale(1.15)}100%{opacity:0;transform:translateY(-74px) scale(1)}}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:80;overflow:hidden}
+.confetti i{position:absolute;top:-16px;width:10px;height:16px;border-radius:3px;animation:confFall linear forwards}
+@keyframes confFall{to{transform:translateY(108vh) rotate(680deg);opacity:.85}}
+.big-stars span{display:inline-block;animation:starIn .55s cubic-bezier(.2,1.6,.4,1) both}
+.big-stars span:nth-child(2){animation-delay:.28s}.big-stars span:nth-child(3){animation-delay:.56s}
+@keyframes starIn{from{opacity:0;transform:scale(.2) rotate(-50deg)}to{opacity:1;transform:scale(1) rotate(0)}}
+.xp-count{font-size:22px;font-weight:900;color:#d97706;margin:4px 0}
+.recap{background:var(--zhu-bg);color:#2c5c38;border-radius:14px;padding:12px 18px;font-weight:700;line-height:1.7;max-width:560px;margin:12px auto}
+.badge-shelf{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:12px;margin-top:14px}
+.badge-card{background:#fff;border-radius:18px;box-shadow:var(--shadow);padding:16px 10px;text-align:center;border:3px solid #fff}
+.badge-card.locked{opacity:.48;filter:grayscale(.7)}
+.badge-medal{width:58px;height:58px;margin:0 auto 8px;border-radius:50%;display:grid;place-items:center;
+ font-family:"Songti SC",serif;font-size:26px;font-weight:900;color:#fff;background:radial-gradient(circle at 35% 30%,#ffe29a,#e8a13a 70%);
+ box-shadow:0 6px 14px rgba(217,119,6,.35),inset 0 0 0 3px rgba(255,255,255,.65)}
+.badge-card.locked .badge-medal{background:radial-gradient(circle at 35% 30%,#e8f0f3,#b9cdd4 70%);box-shadow:none}
+.badge-card h4{margin:0;font-size:15px;color:var(--dai)}
+.badge-card p{margin:3px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+.badge-toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,140%);z-index:95;max-width:min(92vw,430px);
+ background:#fff;border:3px solid var(--ehuang);border-radius:20px;box-shadow:0 16px 40px rgba(46,90,107,.3);
+ padding:14px 20px;display:flex;gap:14px;align-items:center;transition:transform .45s cubic-bezier(.2,1.4,.4,1);cursor:pointer;text-align:left}
+.badge-toast.show{transform:translate(-50%,0)}
+.badge-toast .badge-medal{margin:0;flex:0 0 auto}
+.badge-toast b{color:var(--dai);font-size:17px}.badge-toast span{display:block;color:var(--muted);font-size:13px;line-height:1.5}
+.home-coach{margin:16px 0 4px}
+.sound-btn{border:2px solid #fff;cursor:pointer}
+@media (prefers-reduced-motion:reduce){
+ .coach .face,.speech .face,.face.happy,.face.think,.face.party,.bubble,.big-stars span{animation:none!important}
+ .confetti{display:none}.xp-pop{animation-duration:.01s}.sparkle{display:none}
+ .badge-toast{transition:none}}
+
+/* year map + certificate */
+.year-map{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-top:14px}
+.year-card{border-radius:var(--r);padding:20px;box-shadow:var(--shadow);background:#fff;border-top:10px solid var(--tianqing)}
+.year-card h3{margin:0 0 4px;color:var(--dai);font-size:19px}
+.year-card .weeks{font-weight:900;color:#d97706}
+.year-card p{margin:8px 0 0;line-height:1.65;color:#46636f;font-size:14.5px}
+.year-card.soon{opacity:.82;border-top-color:#c3d6dd}
+.year-card.holiday{border-top-color:var(--ehuang)}
+.cert{max-width:760px;margin:10px auto;background:linear-gradient(160deg,#fffdf7,#fdf3d7);border:6px double #d9a92e;
+ border-radius:24px;padding:38px 34px;text-align:center;box-shadow:var(--shadow)}
+.cert h2{font-family:"Songti SC","Noto Serif SC",serif;color:var(--dai);font-size:clamp(28px,5vw,42px);margin:6px 0}
+.cert .cert-name{font-family:"Songti SC",serif;font-size:clamp(26px,5vw,38px);font-weight:900;color:#a84a42;margin:14px 0 4px}
+.cert p{line-height:1.85;font-size:17px}
+.cert .cert-meta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:18px 0}
+.cert input{font:inherit;font-size:18px;font-weight:800;text-align:center;border:3px solid var(--line);
+ border-radius:14px;padding:10px 16px;max-width:280px;width:100%;color:var(--dai)}
+@media print{
+ body.has-cert .hero,body.has-cert .topbar,body.has-cert .no-print{display:none!important}
+ body.has-cert{background:#fff}
+ body.has-cert .wrap{padding:0}
+ body.has-cert .cert{box-shadow:none;margin:0 auto}
+}
+/* i18n */
+.en-sub{display:block;font-size:.86em;color:var(--muted);font-weight:600;line-height:1.55;margin-top:2px}
+.bubble .en-sub,.feedback .en-sub,.recap .en-sub{color:inherit;opacity:.75}
+.en-inline{font-size:.82em;opacity:.75;font-weight:700}
+.lang-switch{display:inline-flex}
+.lang-switch .seg{background:rgba(255,255,255,.75);box-shadow:var(--shadow)}
+.topbar .lang-switch{margin-left:auto}
+.hero .lang-switch{margin-top:14px}
+.hero .en-title{display:block;font-size:.52em;color:#3d6b7c;letter-spacing:.01em;margin-top:2px}
+.node .en-sub{font-size:12.5px}
+</style>
+</head>
+<body>
+<header class="hero" id="hero">
+ <div class="grid-lines"></div>
+ <div class="hero-in" style="position:relative">
+  <div>
+   <h1 id="heroTitle">小小棋盘大世界</h1>
+   <p class="sub" id="heroSub"></p>
+   <div class="lang-switch" id="heroLang"></div>
+   <div class="stats" id="stats"></div>
+  </div>
+  <div class="coaches" id="coaches"></div>
+ </div>
+</header>
+<main class="wrap" id="app"></main>
+<script>
+"use strict";
+/*ENGINE-START*/
+/* ===== Go engine (pure, no DOM) ===== */
+var GoEngine=(function(){
+ function idx(s,x,y){return y*s+x}
+ function inB(s,x,y){return x>=0&&y>=0&&x<s&&y<s}
+ function nbrs(s,x,y){var r=[];if(x>0)r.push([x-1,y]);if(x<s-1)r.push([x+1,y]);if(y>0)r.push([x,y-1]);if(y<s-1)r.push([x,y+1]);return r}
+ function empty(s){return new Array(s*s).fill(0)}
+ function parse(rows){var s=rows.length,b=empty(s);
+  for(var y=0;y<s;y++)for(var x=0;x<s;x++){var c=rows[y][x];b[idx(s,x,y)]=(c==="B"?1:(c==="W"?2:0))}
+  return {size:s,board:b}}
+ function toRows(s,b){var r=[];for(var y=0;y<s;y++){var row="";for(var x=0;x<s;x++){var v=b[idx(s,x,y)];row+=v===1?"B":(v===2?"W":".")}r.push(row)}return r}
+ function group(s,b,x,y){var col=b[idx(s,x,y)];if(!col)return{stones:[],libs:[],color:0};
+  var seen={},libSeen={},stones=[],libs=[],stack=[[x,y]];seen[idx(s,x,y)]=1;
+  while(stack.length){var p=stack.pop();stones.push(p);
+   nbrs(s,p[0],p[1]).forEach(function(n){var v=b[idx(s,n[0],n[1])];
+    if(v===0){if(!libSeen[idx(s,n[0],n[1])]){libSeen[idx(s,n[0],n[1])]=1;libs.push(n)}}
+    else if(v===col&&!seen[idx(s,n[0],n[1])]){seen[idx(s,n[0],n[1])]=1;stack.push(n)}})}
+  return{stones:stones,libs:libs,color:col}}
+ function hash(b){return b.join("")}
+ /* state: {size,board,turn(1|2),captures:{1,2},prevHash,koForbid:[x,y]|null,passes} */
+ function tryPlay(st,x,y){
+  var s=st.size,b=st.board,col=st.turn,opp=col===1?2:1;
+  if(!inB(s,x,y))return{ok:false,reason:"out"};
+  if(b[idx(s,x,y)]!==0)return{ok:false,reason:"occupied"};
+  if(st.koForbid&&st.koForbid[0]===x&&st.koForbid[1]===y)return{ok:false,reason:"ko"};
+  var nb=b.slice();nb[idx(s,x,y)]=col;var captured=[];
+  nbrs(s,x,y).forEach(function(n){if(nb[idx(s,n[0],n[1])]===opp){
+   var g=group(s,nb,n[0],n[1]);
+   if(g.libs.length===0)g.stones.forEach(function(p){
+    if(nb[idx(s,p[0],p[1])]===opp){nb[idx(s,p[0],p[1])]=0;captured.push(p)}})}});
+  var mine=group(s,nb,x,y);
+  if(mine.libs.length===0)return{ok:false,reason:"suicide"};
+  if(st.prevHash&&hash(nb)===st.prevHash)return{ok:false,reason:"ko"};
+  var caps={1:st.captures?st.captures[1]:0,2:st.captures?st.captures[2]:0};
+  caps[col]+=captured.length;
+  return{ok:true,captured:captured,state:{size:s,board:nb,turn:opp,captures:caps,
+   prevHash:hash(b),koForbid:null,passes:0,last:[x,y]}}}
+ function pass(st){return{size:st.size,board:st.board.slice(),turn:st.turn===1?2:1,
+  captures:{1:st.captures[1],2:st.captures[2]},prevHash:null,koForbid:null,
+  passes:(st.passes||0)+1,last:null}}
+ function legalMoves(st){var r=[];for(var y=0;y<st.size;y++)for(var x=0;x<st.size;x++)
+  if(st.board[idx(st.size,x,y)]===0&&tryPlay(st,x,y).ok)r.push([x,y]);return r}
+ /* Simplified scoring: empty regions bordered by one color = that color's
+    territory; score = territory + captured stones; White + komi. At scoring
+    time dead stones are auto-marked (detectDead) and can be toggled by hand
+    before confirming (scoreWithDead). */
+ function score(st,komi){komi=(komi==null?6.5:komi);var s=st.size,b=st.board;
+  var seen=new Array(s*s).fill(false),terr={1:0,2:0},owner=new Array(s*s).fill(0);
+  for(var y=0;y<s;y++)for(var x=0;x<s;x++){var i=idx(s,x,y);
+   if(b[i]!==0||seen[i])continue;var region=[],borders={},stack=[[x,y]];seen[i]=true;
+   while(stack.length){var p=stack.pop();region.push(p);
+    nbrs(s,p[0],p[1]).forEach(function(n){var v=b[idx(s,n[0],n[1])];
+     if(v!==0)borders[v]=true;
+     else if(!seen[idx(s,n[0],n[1])]){seen[idx(s,n[0],n[1])]=true;stack.push(n)}})}
+   var ks=Object.keys(borders);
+   if(ks.length===1){var c=+ks[0];terr[c]+=region.length;
+    region.forEach(function(p){owner[idx(s,p[0],p[1])]=c})}}
+  var black=terr[1]+st.captures[1],white=terr[2]+st.captures[2]+komi;
+  return{territory:terr,owner:owner,black:black,white:white,komi:komi,
+   winner:black>white?1:(white>black?2:0),diff:Math.abs(black-white)}}
+
+ /* ===== Dead-stone detection for the scoring phase =====
+    Conservative, like the scoring step on OGS/KGS:
+    1) Benson unconditional life: a chain with two "vital" empty regions
+       (every point of the region touches the chain) can never be captured,
+       so it is definitely alive and never auto-marked.
+    2) A non-Benson group is auto-marked dead only when it is fully enclosed:
+       removing it leaves one empty region bordered only by opponent stones,
+       the surrounding opponent stones outnumber it, and it has fewer than
+       two eye regions and no big (>=4 point) eye space that might still live.
+    3) Seki / capturing-race guard: if an opponent group shares exactly the
+       same liberties, the position is ambiguous and nothing is auto-marked.
+    Anything ambiguous stays alive by default; players tap a group in the
+    scoring phase to correct the marking by hand. */
+ function allGroups(s,b){var seen=new Array(s*s).fill(false),out=[];
+  for(var y=0;y<s;y++)for(var x=0;x<s;x++){var i=idx(s,x,y);
+   if(b[i]&&!seen[i]){var g=group(s,b,x,y);
+    g.stones.forEach(function(p){seen[idx(s,p[0],p[1])]=true});out.push(g)}}
+  return out}
+ function emptyRegions(s,b){var seen=new Array(s*s).fill(false),out=[];
+  for(var y=0;y<s;y++)for(var x=0;x<s;x++){var i=idx(s,x,y);
+   if(b[i]!==0||seen[i])continue;var region=[],borders={},stack=[[x,y]];seen[i]=true;
+   while(stack.length){var p=stack.pop();region.push(p);
+    nbrs(s,p[0],p[1]).forEach(function(n){var v=b[idx(s,n[0],n[1])];
+     if(v!==0)borders[v]=true;
+     else if(!seen[idx(s,n[0],n[1])]){seen[idx(s,n[0],n[1])]=true;stack.push(n)}})}
+   out.push({points:region,borders:Object.keys(borders).map(Number)})}
+  return out}
+ function bensonAlive(s,b,col){
+  var chains=allGroups(s,b).filter(function(g){return g.color===col});
+  var regions=emptyRegions(s,b).filter(function(r){
+   return r.borders.length===1&&r.borders[0]===col});
+  function chainKey(g){return g.stones.map(function(p){return idx(s,p[0],p[1])}).sort(function(a,b2){return a-b2}).join(",")}
+  function adjacentChains(r){var set={};
+   r.points.forEach(function(p){nbrs(s,p[0],p[1]).forEach(function(n){
+    if(b[idx(s,n[0],n[1])]===col){var g=group(s,b,n[0],n[1]);set[chainKey(g)]=g}})});return set}
+  function vitalFor(r,g){var mine={};
+   g.stones.forEach(function(p){mine[idx(s,p[0],p[1])]=1});
+   return r.points.every(function(p){
+    return nbrs(s,p[0],p[1]).some(function(n){return mine[idx(s,n[0],n[1])]})})}
+  var changed=true;
+  while(changed){changed=false;
+   for(var ci=chains.length-1;ci>=0;ci--){var g=chains[ci];
+    var vital=regions.filter(function(r){return vitalFor(r,g)});
+    if(vital.length<2){var k=chainKey(g);chains.splice(ci,1);changed=true;
+     regions=regions.filter(function(r){return !adjacentChains(r)[k]})}}}
+  var alive={};chains.forEach(function(g){g.stones.forEach(function(p){
+   alive[idx(s,p[0],p[1])]=true})});return alive}
+ function detectDead(st){var s=st.size,b=st.board.slice(),dead={};
+  var guard=0;
+  while(guard++<s*s){var markedThisRound=false;
+   var alive={1:bensonAlive(s,b,1),2:bensonAlive(s,b,2)};
+   var groups=allGroups(s,b),regions=emptyRegions(s,b);
+   for(var gi=0;gi<groups.length;gi++){var g=groups[gi],col=g.color,opp=col===1?2:1;
+    if(g.stones.some(function(p){return alive[col][idx(s,p[0],p[1])]}))continue;
+    /* eye regions: empty regions bordered only by this color, touching g */
+    var gset={};g.stones.forEach(function(p){gset[idx(s,p[0],p[1])]=1});
+    var eyeRegions=regions.filter(function(r){
+     return r.borders.length===1&&r.borders[0]===col&&r.points.some(function(p){
+      return nbrs(s,p[0],p[1]).some(function(n){return gset[idx(s,n[0],n[1])]})})});
+    if(eyeRegions.length>=2)continue;
+    if(eyeRegions.some(function(r){return r.points.length>=4}))continue;
+    /* seki / shared-liberty guard */
+    var libSet={};g.libs.forEach(function(p){libSet[idx(s,p[0],p[1])]=1});
+    var seki=groups.some(function(h){return h.color===opp&&h.libs.length>0&&
+     h.libs.every(function(p){return libSet[idx(s,p[0],p[1])]})&&
+     g.libs.every(function(p){return h.libs.some(function(q){return q[0]===p[0]&&q[1]===p[1]})})});
+    if(seki)continue;
+    /* enclosed? remove g; flood its empty region; borders only opponent */
+    var nb=b.slice();g.stones.forEach(function(p){nb[idx(s,p[0],p[1])]=0});
+    var start=g.stones[0],seen={},region=[],borders={},oppStones={},stack=[start];
+    seen[idx(s,start[0],start[1])]=1;
+    while(stack.length){var p=stack.pop();region.push(p);
+     nbrs(s,p[0],p[1]).forEach(function(n){var v=nb[idx(s,n[0],n[1])];
+      if(v!==0){borders[v]=true;if(v===opp)oppStones[idx(s,n[0],n[1])]=1}
+      else if(!seen[idx(s,n[0],n[1])]){seen[idx(s,n[0],n[1])]=1;stack.push(n)}})}
+    var ks=Object.keys(borders);
+    if(ks.length!==1||+ks[0]!==opp)continue;
+    if(Object.keys(oppStones).length<=g.stones.length)continue;
+    if(region.length>s*s*0.6)continue;
+    /* a big region open to the edge is unsettled, not clearly dead */
+    var touchesEdge=region.some(function(p){
+     return p[0]===0||p[1]===0||p[0]===s-1||p[1]===s-1});
+    if(touchesEdge&&region.length>=s*2)continue;
+    g.stones.forEach(function(p){dead[idx(s,p[0],p[1])]=col;
+     b[idx(s,p[0],p[1])]=0});
+    markedThisRound=true;break}
+   if(!markedThisRound)break}
+  return dead}
+ function scoreWithDead(st,dead,komi){var s=st.size,b=st.board.slice();
+  var deadCount={1:0,2:0};
+  Object.keys(dead||{}).forEach(function(k){var i=+k;
+   if(b[i]){deadCount[b[i]]++;b[i]=0}});
+  var caps={1:st.captures[1]+deadCount[2],2:st.captures[2]+deadCount[1]};
+  var sc=score({size:s,board:b,turn:st.turn,captures:caps},komi);
+  sc.dead=dead||{};sc.deadCount=deadCount;sc.captures=caps;return sc}
+ function isEyeLike(s,b,x,y,col){if(b[idx(s,x,y)]!==0)return false;
+  return nbrs(s,x,y).every(function(n){return b[idx(s,n[0],n[1])]===col})}
+ function botMove(st,rng){rng=rng||Math.random;var s=st.size,b=st.board,col=st.turn,opp=col===1?2:1;
+  var empties=b.filter(function(v){return v===0}).length;
+  if(empties<=Math.max(2,s*s*0.04))return null;
+  var moves=legalMoves(st);if(!moves.length)return null;
+  var scored=moves.map(function(m){var x=m[0],y=m[1],sc=rng()*6;
+   var r=tryPlay(st,x,y);if(!r.ok)return{m:m,sc:-1e9};
+   var nb=r.state.board;
+   sc+=r.captured.length*120;
+   var mine=group(s,nb,x,y);
+   if(mine.libs.length===1&&r.captured.length===0)sc-=70;      /* self-atari */
+   if(mine.libs.length===2)sc-=8;
+   /* save own group that was in atari */
+   nbrs(s,x,y).forEach(function(n){if(b[idx(s,n[0],n[1])]===col){
+    var g0=group(s,b,n[0],n[1]);if(g0.libs.length===1&&mine.libs.length>1)sc+=65+g0.stones.length*8}});
+   /* put opponent group in atari / threaten */
+   var seenG={};
+   nbrs(s,x,y).forEach(function(n){if(nb[idx(s,n[0],n[1])]===opp&&!seenG[idx(s,n[0],n[1])]){
+    var g=group(s,nb,n[0],n[1]);g.stones.forEach(function(p){seenG[idx(s,p[0],p[1])]=1});
+    if(g.libs.length===1)sc+=55+g.stones.length*10;
+    else if(g.libs.length===2)sc+=16}});
+   /* connect two friendly groups */
+   var friendly={};nbrs(s,x,y).forEach(function(n){
+    if(b[idx(s,n[0],n[1])]===col){var g=group(s,b,n[0],n[1]);
+     friendly[g.stones.map(function(p){return idx(s,p[0],p[1])}).sort().join(",")]=1}});
+   if(Object.keys(friendly).length>=2)sc+=30;
+   /* don't fill own eye */
+   if(isEyeLike(s,b,x,y,col)&&r.captured.length===0)sc-=90;
+   /* opening: corners & edges good, first line & center less */
+   var stones=s*s-empties,edge=Math.min(x,y,s-1-x,s-1-y);
+   if(stones<s*2){if(edge===2)sc+=18;else if(edge===1)sc+=12;else if(edge===0)sc-=6;
+    var cd=Math.abs(x-(s-1)/2)+Math.abs(y-(s-1)/2);if(cd<2)sc-=10}
+   else if(edge===0)sc-=4;
+   /* adjacency to action keeps game lively */
+   var adj=0;nbrs(s,x,y).forEach(function(n){if(b[idx(s,n[0],n[1])]!==0)adj++});
+   sc+=adj*4;
+   return{m:m,sc:sc}});
+  scored.sort(function(a,b2){return b2.sc-a.sc});
+  if(scored[0].sc<-40&&empties<s*s*0.25)return null;
+  var top=scored.filter(function(o){return o.sc>=scored[0].sc-4});
+  return top[Math.floor(rng()*top.length)].m}
+ return{idx:idx,inB:inB,nbrs:nbrs,empty:empty,parse:parse,toRows:toRows,group:group,
+  hash:hash,tryPlay:tryPlay,pass:pass,legalMoves:legalMoves,score:score,botMove:botMove,
+  isEyeLike:isEyeLike,allGroups:allGroups,emptyRegions:emptyRegions,
+  bensonAlive:bensonAlive,detectDead:detectDead,scoreWithDead:scoreWithDead};
+})();
+/*ENGINE-END*/
+/*DATA-START*/
+/* ===== Lesson & puzzle data =====
+   Boards are row strings: B=black W=white .=empty. Puzzles are verified by
+   an engine test harness (answer move must achieve the stated goal). */
+function PZ(o){return o}
+var E5=[".....",".....",".....",".....","....."];
+var LESSONS=[
+{id:1,title:"棋盘是小宇宙",en:"The Board Is a Little Universe",term:"交叉点 jiāochādiǎn · intersection",
+ story:[["mo","你好呀！我是黑子<b>小墨</b>。围棋的棋盘像一张星空地图，棋子不住在格子里，而是站在<b>线和线的交叉点</b>上。"],
+        ["xue","我是白子<b>小雪</b>。规则第一条：<b>黑棋先下</b>，然后一人一手，轮流下。棋盘有 9 路、13 路、19 路，我们先用小棋盘练习。"]],
+ demo:[
+  [E5,"这是一张 5 路小棋盘。数一数：横线和竖线交叉的地方，就是可以下子的<b>交叉点</b>。",[[2,2]]],
+  [[".....",".....","..B..",".....","....."],"黑棋先下！小墨把第一颗子放在正中间——这里叫<b>天元</b>。",[[2,2]]],
+  [[".....",".....","..BW.",".....","....."],"轮到白棋。小雪在旁边落子。一人一手，像轮流说话。",[[3,2]]],
+  [["B....",".....","..BW.",".....","....W"],"边上、角上也能下。角落里有两面“墙”（棋盘边），以后你会发现角特别宝贵。",[[0,0],[4,4]]]],
+ puzzles:[
+  PZ({rows:E5,play:1,goal:"point",ans:[[2,2]],mark:[[2,2]],prompt:"点一点棋盘正中间的天元",hint:"找横竖两条中间线的交叉点。",why:"天元在棋盘正中心，棋子站在交叉点上，不在格子里。"}),
+  PZ({rows:[".....",".....","..W..",".....","....."],play:1,goal:"point",ans:[[0,0]],mark:[[0,0]],prompt:"黑棋下在左上角的交叉点",hint:"最左边的竖线和最上边的横线相交的地方。",why:"角上的点也能下子，而且以后很容易围地。"}),
+  PZ({rows:E5,play:1,goal:"point",ans:[[3,1]],mark:[[3,1]],prompt:"点一点亮光的交叉点",hint:"它在天元的右上方一格。",why:"每一步都落在一个交叉点上，落子之后就不能再移动啦。"})],
+ challenge:PZ({rows:[".....",".B...",".....","...W.","....."],play:1,goal:"point",ans:[[2,2]],mark:[[2,2]],prompt:"小挑战：下在正中间，把小宇宙分成两半",hint:"天元就是正中间。",why:"占住中心，四面八方都看得见。"}),
+ phil:0},
+{id:2,title:"气：呼吸的法则",en:"Liberties: The Law of Breathing",term:"气 qì · liberty",
+ story:[["xue","每颗棋子都要<b>呼吸</b>。它上下左右相邻的空交叉点，就是它的<b>气</b>。"],
+        ["mo","中间的棋子有 4 口气，边上 3 口，角上只有 2 口。气被堵完，棋子就活不成了——下一课你就知道会发生什么。"]],
+ demo:[
+  [[".....",".....","..B..",".....","....."],"黑子在中间。亮起的 4 个点是它的<b>气</b>：上、下、左、右。",[],[2,2]],
+  [["..B..",".....",".....",".....","....."],"黑子在边上：有一边是棋盘外，只剩 <b>3 口气</b>。",[],[2,0]],
+  [["B....",".....",".....",".....","....."],"黑子在角上：两边都是墙，只剩 <b>2 口气</b>。所以角上的子要小心！",[],[0,0]],
+  [[".....",".....",".BB..",".....","....."],"两颗连在一起的黑子一起呼吸，一共有 <b>6 口气</b>。连起来更强壮！",[],[1,2]]],
+ puzzles:[
+  PZ({rows:[".....",".....","..B..",".....","....."],play:1,goal:"liberties",target:[2,2],prompt:"点出这颗黑子的全部气",hint:"上下左右四个相邻的空点。",why:"中间的棋子有 4 口气。"}),
+  PZ({rows:["..W..",".....",".....",".....","....."],play:2,goal:"liberties",target:[2,0],prompt:"点出边上这颗白子的全部气",hint:"上方是棋盘外，不算气。",why:"边上的棋子有 3 口气。"}),
+  PZ({rows:[".....",".....",".....",".....","B...."],play:1,goal:"liberties",target:[0,4],prompt:"点出角上这颗黑子的全部气",hint:"只有右边和上边两个空点。",why:"角上的棋子只有 2 口气，最容易被吃。"})],
+ challenge:PZ({rows:[".....",".....",".BB..",".....","....."],play:1,goal:"liberties",target:[1,2],prompt:"小挑战：点出这两颗黑子合起来的全部气",hint:"两颗子共用呼吸，数一数周围所有空点，一共 6 个。",why:"连在一起的棋子共享气：2 颗子有 6 口气，比单独时强壮。"}),
+ phil:1},
+{id:3,title:"吃子：提子啦",en:"Capture! Removing Stones",term:"提子 tízǐ · capture",
+ story:[["mo","当一颗棋子的气全部被堵住，它就要被<b>提走</b>——这叫<b>提子</b>，也叫吃子。"],
+        ["xue","被提走的子放在棋盘边计数。先练一个小游戏：<b>吃子大作战</b>——先吃到约定颗数的人赢！"]],
+ demo:[
+  [[".....","..B..",".BW..",".....","....."],"白子还剩两口气：右边和下面（亮光处是下面一口）。",[[2,3]],[2,2]],
+  [[".....","..B..",".BWB.",".....","....."],"黑棋堵住右边，白子只剩下面 1 口气——被打吃了！",[[2,3]],[2,2]],
+  [[".....","..B..",".B.B.","..B..","....."],"黑棋堵上最后一口气，白子没气了，被<b>提走</b>！",[[2,2]]],
+  [[".....","..B..",".B.B.","..B..","....."],"空出来的点，以后可能成为黑棋的地。吃子不只是拿走对方，还打开了空间。",[[2,2]]]],
+ puzzles:[
+  PZ({rows:[".....","..B..",".BWB.",".....","....."],play:1,goal:"capture",ans:[[2,3]],prompt:"黑棋下在哪里，能吃掉白子？",hint:"堵住白子最后一口气。",why:"白子没气了，被提走！"}),
+  PZ({rows:["WB...",".....",".....",".....","....."],play:1,goal:"capture",ans:[[0,1]],prompt:"角上的白子只剩一口气，吃掉它！",hint:"角上的子只有 2 口气，一口已经被堵了。",why:"角上最容易吃子，因为气最少。"}),
+  PZ({rows:[".....",".BB..","BWWB.","..BB.","....."],play:1,goal:"capture",need:2,ans:[[1,3]],prompt:"一次吃掉两颗白子！",hint:"两颗白子连在一起，共享最后一口气。",why:"连在一起的子一起没气，一起被提走。"})],
+ challenge:PZ({rows:[".....",".....",".....",".....","...BW"],play:1,goal:"capture",ans:[[4,3]],prompt:"小挑战：吃掉角落里的白子",hint:"它只剩上面一口气。",why:"提子成功！去试试「吃子大作战」吧。"}),
+ phil:2},
+{id:4,title:"打吃与逃跑",en:"Atari and Escape",term:"打吃 dǎchī · atari",
+ story:[["xue","当一组棋子只剩 <b>1 口气</b>，就叫被<b>打吃</b>（atari）。下一步不救，就会被吃掉。"],
+        ["mo","被打吃时有三条路：<b>逃跑</b>（延长）、<b>连接</b>朋友、或者<b>反吃</b>对方。先学会看见危险！"]],
+ demo:[
+  [[".....","..B..",".BW..",".....","....."],"白子还剩 2 口气。黑棋堵住一口……",[[3,2],[2,3]],[2,2]],
+  [[".....","..B..",".BWB.",".....","....."],"只剩 1 口气了！这就是<b>打吃</b>。白棋必须马上行动。",[[2,3]],[2,2]],
+  [[".....","..B..",".BWB.","..W..","....."],"白棋向下逃跑，气又变多了。逃跑要朝空旷的地方跑。",[],[2,3]],
+  [[".....","..B..",".BWB.","..W..","....."],"记住：每次落子前，先看看谁只剩 1 口气。",[]]],
+ puzzles:[
+  PZ({rows:[".....","..B..",".BW..",".....","....."],play:1,goal:"atari",target:[2,2],ans:[[3,2],[2,3]],prompt:"黑棋下在哪里，能打吃白子？",hint:"让白子只剩 1 口气。",why:"打吃！白子下一步必须逃跑或被吃。"}),
+  PZ({rows:[".....","..W..",".WBW.",".....","....."],play:1,goal:"save",target:[2,2],minLibs:3,ans:[[2,3]],prompt:"黑子被打吃了，帮它逃跑！",hint:"朝唯一的空方向延长。",why:"逃出来了，气变多了。"}),
+  PZ({rows:[".....","..W..",".WBW.",".B.B.","..B.."],play:1,goal:"connect",a:[2,2],b:[2,4],ans:[[2,3]],prompt:"连接下面的朋友，救出黑子",hint:"下在中间的空点，和朋友们连成一片。",why:"连上朋友，共享很多气，安全啦。"})],
+ challenge:PZ({rows:[".....",".BB..","BWWB.",".....","....."],play:1,goal:"atari",target:[1,2],ans:[[1,3],[2,3]],prompt:"小挑战：打吃这两颗白子",hint:"它们还有 2 口气，堵住一口。",why:"两颗子一起被打吃，威胁更大。"}),
+ phil:3},
+{id:5,title:"连接与切断",en:"Connect and Cut",term:"连接 liánjiē · connect",
+ story:[["mo","上下左右相邻的同色棋子连成一组，<b>共享气</b>。斜着碰到不算连接哦！"],
+        ["xue","所以高手常常想两件事：把自己的子<b>连起来</b>，把对方的子<b>切断</b>。"]],
+ demo:[
+  [[".....",".....",".B.B.",".....","....."],"两颗黑子中间隔着一个空点，还没有连上。",[[2,2]]],
+  [[".....","..W..",".B.B.","..W..","....."],"白棋在上下虎视眈眈。如果白棋下在中间，黑子就被切断了。",[[2,2]]],
+  [[".....","..W..",".BBB.","..W..","....."],"黑棋先连上！三颗子共享气，变成一支小队。",[]],
+  [[".....",".B.B.",".....",".B.B.","....."],"斜着相邻不算连接。中间的空点，是双方都要抢的<b>要点</b>。",[[2,2]]]],
+ puzzles:[
+  PZ({rows:[".....","..W..",".B.B.","..W..","....."],play:1,goal:"connect",a:[1,2],b:[3,2],ans:[[2,2]],prompt:"把两颗黑子连起来",hint:"下在它们中间。",why:"连接成功，小队更强壮。"}),
+  PZ({rows:[".....","..B..",".W.W.","..B..","....."],play:1,goal:"point",ans:[[2,2]],prompt:"切断两颗白子，不让它们连上",hint:"抢中间的要点。",why:"切断了！两颗白子只能各自为战。"}),
+  PZ({rows:[".....","..B..",".B.B.",".....","....."],play:1,goal:"point",ans:[[2,3]],prompt:"补上最后一边，做出「虎口」",hint:"让中间的空点被四颗黑子围住。",why:"虎口里的空点很安全，对方不敢轻易进来。"})],
+ challenge:PZ({rows:[".....",".BW..","..B..",".....","....."],play:1,goal:"connect",a:[1,1],b:[2,2],ans:[[1,2]],prompt:"小挑战：斜着不算连上，真正连起来！",hint:"下在左下角的空点，同时挨着两颗黑子。",why:"连接完成。记住：只有上下左右才算连。"}),
+ phil:4},
+{id:6,title:"禁入点与打劫",en:"Forbidden Points and Ko",term:"劫 jié · ko",
+ story:[["xue","有一种点不能下：下进去自己的子立刻没气，又吃不到对方——那叫<b>禁入点</b>（自杀禁着）。"],
+        ["mo","还有<b>劫</b>：刚被提掉一子，不能马上提回来让棋盘变回原样。要先去别处下一手，制造威胁，那叫<b>劫材</b>。"]],
+ demo:[
+  [[".....","..B..",".B.B.","..B..","....."],"中间的空点被黑子围住。白棋下进去立刻没气，又吃不到黑子——<b>禁入点</b>，不能下。",[[2,2]]],
+  [[".BW..","BW.W.",".BW..",".....","....."],"看这个形状：黑棋下在亮光处，能吃掉中间的白子。",[[2,1]]],
+  [[".BW..","B.BW.",".BW..",".....","....."],"白子被提走了。现在白棋想马上提回来？不行！那会让棋盘变回刚才的样子，这就是<b>劫</b>的规则。",[[1,1]]],
+  [[".BW..","B.BW.",".BW..",".....","....W"],"白棋先去别处下（劫材），黑棋回应之后，白棋才能回来提劫。",[[4,4]]]],
+ puzzles:[
+  PZ({rows:["..B..",".BWB.","BW.WB",".BWB.","..B.."],play:1,goal:"capture",need:4,ans:[[2,2]],prompt:"看似禁入点，其实能提子！下在正中间",hint:"四颗白子都只剩中间这一口气。",why:"下进去能吃掉四颗白子，所以不是禁入点——这叫「提子例外」。"}),
+  PZ({rows:[".BW..","B.BW.",".BW..",".....","....."],play:2,goal:"notKo",ko:[1,1],ans:[[4,4]],prompt:"白棋刚被提了一子，不能马上提回。先在别处下一手",hint:"不要点中间那个空点，去棋盘其他地方。",why:"对！先下别处，这就是劫的规则：不能让棋盘立刻变回原样。"}),
+  PZ({rows:[".....","..B..",".B.B.","..B..","....."],play:2,goal:"safe",forbid:[2,2],ans:[[0,0]],prompt:"中间是禁入点。找一个白棋能下的安全地方",hint:"除了正中间，哪里都可以。",why:"避开禁入点就对了。下进去没气又吃不到子，是不允许的。"})],
+ challenge:PZ({rows:[".BW..","B.BW.",".BW..",".....","....B"],play:2,goal:"atari",target:[4,4],ko:[1,1],ans:[[4,3]],prompt:"小挑战：白棋找一个劫材——打吃别处的黑子",hint:"右下角的黑子只有 2 口气。",why:"这就是劫材：制造一个对方必须回应的威胁。"}) ,
+ phil:5},
+{id:7,title:"围地：圈出自己的花园",en:"Territory: Fence Your Garden",term:"地 dì · territory",
+ story:[["mo","围棋最后比的不是吃多少子，而是<b>围了多少地</b>。被你的棋子围住的空点，就是你的地。"],
+        ["xue","角上最容易围地，因为棋盘边帮你当墙；边上其次；中间最难。高手开局先占角！"]],
+ demo:[
+  [[".....",".....","BBB..",".....","....."],"黑棋在左下搭墙。墙和棋盘边一起，能圈出一块地。",[]],
+  [[".....","B....","BBB..",".....","....."],"再补一颗，左上角快被围住了，只差一个口。",[[1,0],[2,0]]],
+  [["BB...","B....","BBB..",".....","....."],"关上大门！左上角的空点（亮光）都是黑棋的<b>地</b>。",[[2,0]]],
+  [["B...W",".....","..B..",".....","W...B"],"开局占角：一颗子就守住一个角。中间的子四面漏风，围地最费劲。",[[0,0],[4,0],[4,4],[0,4]]]],
+ puzzles:[
+  PZ({rows:[".....","..B..","BBB..",".....","....."],play:1,goal:"point",ans:[[2,0]],prompt:"关上大门，围住左上角的地",hint:"墙还差最上面一颗。",why:"围住了！左上角 4 个空点是黑棋的地。"}),
+  PZ({rows:[".....",".....","..W..",".....","....."],play:1,goal:"point",ans:[[0,0],[4,0],[0,4],[4,4]],prompt:"开局第一手，先占一个角",hint:"点任意一个角落。",why:"角上最容易围地，棋盘边帮你当墙。"}),
+  PZ({rows:[".....",".....",".....","BB.BB","....."],play:1,goal:"point",ans:[[2,3]],prompt:"连成一堵墙，围住下面的地",hint:"墙中间缺了一颗。",why:"墙连好了，下面一排空点是黑棋的地。"})],
+ challenge:PZ({rows:["..B..","..B..","..B..","..B..","....."],play:1,goal:"point",ans:[[2,4]],prompt:"小挑战：补完这堵墙，把棋盘分成两半",hint:"墙的下端还差一颗。",why:"左边整片都成了黑棋的地盘。"}) ,
+ phil:6},
+{id:8,title:"眼睛与活棋",en:"Eyes and Living Groups",term:"眼 yǎn · eye",
+ story:[["xue","被一组棋子完全围住的空点叫<b>眼</b>。一组棋有<b>两个眼</b>，就永远吃不掉——叫<b>活棋</b>。"],
+        ["mo","只有一个眼的棋很危险：对方填上最后一口气，整组就被提走。记住口诀：<b>两眼活，一眼死</b>。"]],
+ demo:[
+  [[".....",".BBB.",".B.B.",".BBB.","....."],"黑棋围出一个眼（中间空点）。但只有一个眼，还不安全。",[[2,2]]],
+  [["BB.BB","B.B.B","BBBBB",".....","....."],"这组黑棋有两个眼（两个亮光空点），只差屋顶一颗。",[[1,1],[3,1]]],
+  [["BBBBB","B.B.B","BBBBB",".....","....."],"屋顶补好！白棋没法同时填两个眼，这组黑棋<b>活了</b>。",[[1,1],[3,1]]],
+  [["BBBBB","BWWWB","BW.WB","BWWWB","BBBBB"],"白棋只有一个眼，气也只剩眼里一点。黑棋点进去，整组白棋被提走。",[[2,2]]]],
+ puzzles:[
+  PZ({rows:["BB.BB","B.B.B","BBBBB",".....","....."],play:1,goal:"point",ans:[[2,0]],prompt:"补好屋顶，让黑棋有两个眼活下来",hint:"最上面一排缺了一颗。",why:"两眼活！这组黑棋再也吃不掉了。"}),
+  PZ({rows:["BBBBB","BWWWB","BW.WB","BWWWB","BBBBB"],play:1,goal:"capture",need:8,ans:[[2,2]],prompt:"白棋只有一个眼，点进去吃掉整组！",hint:"下在白棋的眼里。",why:"一眼死：最后一口气被填上，八颗白子一起被提走。"}),
+  PZ({rows:["BBB..","B.B..","BBB..",".....","....."],play:1,goal:"point",ans:[[1,1]],mark:[[1,1]],prompt:"点一点真正的眼（四周都是黑子）",hint:"它被黑子完全围在中间。",why:"这就是眼。真眼的四周都是自己人。"})],
+ challenge:PZ({rows:[".....","..B..",".B.B.",".....","....."],play:1,goal:"point",ans:[[2,3]],prompt:"小挑战：补上最后一边，做出一只眼",hint:"让中间的空点被四颗黑子围住。",why:"眼做出来了。再做一个眼，这组棋就活了。"}) ,
+ phil:7},
+{id:9,title:"死活小侦探",en:"Life-and-Death Detective",term:"征子 zhēngzǐ · ladder",
+ story:[["mo","这一课当小侦探：<b>征子</b>像追楼梯一样一路打吃，把对方赶到边线吃掉；<b>枷</b>像撒网，斜着罩住对方。"],
+        ["xue","还有<b>对杀</b>：两组棋互相堵气，谁先堵完对方最后一口气，谁就赢。"]],
+ demo:[
+  [[".....",".....",".BWW.",".B.B.","....."],"白子被打吃方向有讲究：黑棋从上面打吃，把白子往边线赶。",[[3,1]]],
+  [[".....","...B.",".BWW.",".B.B.","....."],"白子逃一步，黑棋再打吃一步，像下楼梯——这就是<b>征子</b>。",[]],
+  [[".....",".....",".BW..",".B...","..B.."],"换个方法：黑棋斜着下（亮光处附近），像网一样罩住白子，叫<b>枷</b>。",[[3,3]]],
+  [[".....",".BB..","BWWB.",".BB..","....."],"对杀：白子只剩一口气，黑棋填上就全吃掉。数气，决定胜负。",[[1,3]]]],
+ puzzles:[
+  PZ({rows:[".....","..B..",".BWW.",".BB..","....."],play:1,goal:"point",ans:[[3,1]],prompt:"征子：从哪边打吃，才能把白子赶向边线？",hint:"从上方打吃，白子只能往下逃，越逃越靠边。",why:"方向对了！一路打吃到边线，白子无路可逃。"}),
+  PZ({rows:[".....","..BB.",".BW..",".B...","....."],play:1,goal:"point",ans:[[3,3]],prompt:"枷：斜着下在哪里，像网一样罩住白子？",hint:"下在白子的斜对面空点。",why:"枷住了！白子往哪逃都会被打吃。"}),
+  PZ({rows:[".....",".BB..","BWWB.",".B...","....."],play:1,goal:"capture",need:2,ans:[[2,3]],prompt:"对杀：填上白子最后一口气",hint:"两颗白子只剩下面一口气。",why:"对杀获胜，提走两颗白子。"})],
+ challenge:PZ({rows:[".....","..B..",".BW..",".B...","....."],play:1,goal:"atari",target:[2,2],ans:[[3,2],[2,3]],prompt:"小挑战：先打吃这颗白子",hint:"让它只剩 1 口气。",why:"打吃成功。想一想：它逃跑后你怎么追？"}) ,
+ phil:8},
+{id:10,title:"完整对局与数地",en:"A Full Game and Counting",term:"贴目 tiēmù · komi",
+ story:[["xue","这一课把本领用起来！双方都觉得没什么可下的了，可以<b>停一手</b>（pass）。两人都停一手，对局结束，开始<b>数地</b>。"],
+        ["mo","黑棋先下占便宜，所以白棋要<b>贴目</b>补偿（我们用 6.5 目）。数法简化版：<b>围住的空点 + 提掉的子</b>，谁多谁赢。数地时，救不回来的<b>死子</b>会先自动标出来（打叉变淡），点一下可以改，确认后才算分。"]],
+ demo:[
+  [["B...W",".B.W.","..B..",".W.B.","W...B"],"一盘棋下到最后，地盘渐渐分明。没棋可下时可以停一手。",[]],
+  [["BB.WW","BB.WW","BB.WW","BB.WW","BB.WW"],"左边是黑棋的地，右边是白棋的地，中间一列是分界线。",[]],
+  [["BB.WW","BB.WW","BB.WW","BB.WW","BB.WW"],"数一数：黑地和白地各多少？还要加上各自提掉的子，白棋再加贴目 6.5。",[]],
+  [[".....",".....","..B..",".....","....."],"礼仪：开局猜先决定谁执黑；落子无悔；下完一起复盘，输赢都是学习。后面还有棋形、让子、复盘和毕业比赛等你！",[[2,2]]]],
+ puzzles:[
+  PZ({rows:["..B.W","..B..","..B..","..B..","..B.."],play:1,goal:"choice",prompt:"黑墙左边围住了多少目地？",
+    choices:["5 目","10 目","15 目"],answer:1,hint:"左边有两列空点，每列 5 个。",why:"2 列 × 5 = 10 目。数地就是数围住的空点。"}),
+  PZ({rows:[".....",".....","..W..",".....","....."],play:1,goal:"choice",prompt:"为什么白棋有贴目（komi）？",
+    choices:["因为白棋颜色好看","因为黑棋先下占便宜，补偿白棋","因为白棋子更多"],answer:1,
+    hint:"想想谁先下。",why:"黑棋先行有利，所以给白棋贴目补偿，让对局公平。"}),
+  PZ({rows:E5,play:1,goal:"choice",prompt:"对手刚下完一手，你应该怎么做？",
+    choices:["马上抢着下","看清棋盘再下，落子无悔","把对手的棋子拿走"],answer:1,
+    hint:"围棋也叫「手谈」，是无声的对话。",why:"先看清、想好再落子。落子无悔，是对自己和对手的尊重。"})],
+ challenge:PZ({rows:[".....",".....",".....",".BBB.","..B.."],play:1,goal:"point",ans:[[1,4]],prompt:"小挑战：补上墙角，围住左下角",hint:"最下面一排，墙还差左边一颗。",why:"围住了！你已经会下完整的棋了。下一课我们看棋形之美。"}) ,
+ phil:9},
+{id:11,title:"棋形之美",en:"The Beauty of Shape",term:"虎口 hǔkǒu · tiger's mouth",
+ story:[["mo","棋子摆得好不好看，可不只是好看——好<b>棋形</b>更结实、更省力！<b>虎口</b>和<b>竹节</b>都是好形状。"],
+        ["xue","<b>空三角</b>就有点笨笨的：三颗子围着一个空点，花了力气却没多帮忙。先想一想，再落子。"]],
+ demo:[
+  [[".....","..B..",".B...",".....","....."],"两颗黑子斜着站，中间的空点还差一边，就能变成<b>虎口</b>。",[[3,2],[2,3]]],
+  [[".....","..B..",".B.B.",".....","....."],"补上右边！三颗子围住中间空点三边，这就是<b>虎口</b>，结实又安全。",[[2,2]]],
+  [[".....",".BB..",".....",".BB..","....."],"上下两排子像竹子的节，叫<b>竹节</b>。下在中间任意一处，都能连上。",[[1,2],[2,2]]],
+  [[".....",".BB..",".B...",".....","....."],"如果填中间的空点，就成了<b>空三角</b>：形状笨笨的。向外伸展通常更好。",[[2,2],[3,1]]]],
+ puzzles:[
+  PZ({rows:[".....","..B..",".B...",".....","....."],play:1,goal:"point",ans:[[3,2],[2,3]],prompt:"下在哪里，做出虎口？",hint:"围住中间空点的第三边。",why:"虎口做成了！三颗子围住一个空点，很结实。"}),
+  PZ({rows:[".....",".BB..",".....",".BB..","....."],play:1,goal:"connect",a:[1,1],b:[1,3],ans:[[1,2],[2,2]],prompt:"用竹节把上下两排黑子连起来",hint:"下在中间一排，挨着上下两排子。",why:"竹节连接！形状整齐，气也很多。"}),
+  PZ({rows:[".....",".BB..",".B...",".....","....."],play:1,goal:"point",ans:[[3,1]],prompt:"不要填空三角，向右伸展一手",hint:"中间空点是空三角，向外走更有效率。",why:"对！向外伸展比填空三角更省力。"} )],
+ challenge:PZ({rows:[".....",".B.B.",".B.B.",".....","....."],play:1,goal:"connect",a:[1,1],b:[3,1],ans:[[2,1],[2,2]],prompt:"小挑战：用竹节连起左右两排黑子",hint:"下在中间，挨着左右两排子。",why:"竹节完成！好棋形，一步顶两步。"}),
+ phil:10},
+{id:12,title:"角、边、中间",en:"Corners, Sides, Center",term:"金角银边草肚皮 jīnjiǎo yínbiān cǎo dùpí · golden corners, silver sides, grassy center",
+ story:[["mo","记住一句口诀：<b>金角银边草肚皮</b>！角最值钱，边其次，中间像草地，最难围。"],
+        ["xue","开局先占角上的<b>星位</b>，再守边，最后才看中间。先做容易围住的地方。"]],
+ demo:[
+  [[".........",".........",".........",".........",".........",".........",".........",".........","........."],"9 路棋盘。四个角、中间的点都有小圆点标记，叫<b>星位</b>。",[[2,2],[6,2],[2,6],[6,6]]],
+  [[".........",".........","..B...W..",".........",".........",".........",".........",".........","........."],"黑白各占一个角。角有两面墙帮忙，一颗子就守住一大片。",[[2,2],[6,2]]],
+  [[".........",".........","..B......",".........","....B....",".........",".........",".........","........."],"边上有一面墙帮忙，也不错；中间四面漏风，围起来最费劲。",[[4,4]]],
+  [[".........",".........","..B...B..",".........",".........",".........","..W...W..",".........","........."],"开局常见下法：先把四个角占好，再慢慢向边和中间发展。",[]]],
+ puzzles:[
+  PZ({rows:[".........",".........",".........",".........",".........",".........",".........",".........","........."],play:1,goal:"point",ans:[[2,2],[6,2],[2,6],[6,6]],prompt:"开局第一手，占一个角上的星位",hint:"点任意一个角附近带小圆点的交叉点。",why:"金角！角最容易围地。"}),
+  PZ({rows:[".....","..B..","BBB..",".....","....."],play:1,goal:"point",ans:[[2,0]],prompt:"关上大门，围住左上角的地",hint:"墙还差最上面一颗。",why:"角围住了！两面墙帮忙，省力又大块。"}),
+  PZ({rows:[".........",".........","..B......",".........",".........",".........","......W..",".........","........."],play:1,goal:"choice",prompt:"左边能围约 10 目，右边能围约 4 目，先下哪边？",
+    choices:["先下左边，围大块地","先下右边，围小块地","先下正中间"],answer:0,hint:"金角银边：先做大而容易的地方。",why:"先围大块地。看全局，选最大的一手。"} )],
+ challenge:PZ({rows:[".....",".....",".....","BB.BB","....."],play:1,goal:"point",ans:[[2,3]],prompt:"小挑战：补好边上的墙，围住下面一排地",hint:"墙中间缺了一颗。",why:"银边围好了！边上有一面墙帮忙。"}),
+ phil:11},
+{id:13,title:"让子棋与礼仪",en:"Handicap Games & Manners",term:"让子 ràngzǐ · handicap stones",
+ story:[["xue","和比自己强的人下棋，可以先在棋盘上放几颗黑子，叫<b>让子</b>。这样两个人都能下得开心、学到东西。"],
+        ["mo","礼仪也很重要：开局说<b>「请指教」</b>，下完说<b>「谢谢」</b>。输了大方认输，不摸对方的棋子。"]],
+ demo:[
+  [[".........",".........","..B......",".........",".........",".........","......B..",".........","........."],"让 2 子：黑子先放在对角的两个星位上，然后白棋先下。",[[2,2],[6,6]]],
+  [[".........",".........","..B...B..",".........",".........",".........","..B...B..",".........","........."],"让 4 子：四个角的星位都放上黑子。",[]],
+  [[".........",".........","..B...B..",".........","....B....",".........","..B...B..",".........","........."],"让 5 子：再加上正中间的天元。让子越多，黑棋越占便宜。",[[4,4]]],
+  [[".....",".....","..B..",".....","....."],"让子棋通常不贴目，或只贴 0.5 目分胜负。开局先说：请指教！",[[2,2]]]],
+ puzzles:[
+  PZ({rows:[".........",".........",".........",".........",".........",".........",".........",".........","........."],play:1,goal:"point",ans:[[2,2],[6,2],[2,6],[6,6]],prompt:"点一个让子要放的角上星位",hint:"角附近带小圆点的交叉点。",why:"对！让子放在星位上，整齐又公平。"}),
+  PZ({rows:E5,play:1,goal:"choice",prompt:"和高手下让子棋，开局应该怎么说？",
+    choices:["请指教，谢谢你陪我下","你一定要让我赢","我先把你的子拿走几颗"],answer:0,hint:"有礼貌的话，让对手也开心。",why:"「请指教」是围棋礼仪：尊重对手，也感谢学习机会。"}),
+  PZ({rows:[".....","..W..",".WBW.",".....","....."],play:2,goal:"capture",ans:[[2,3]],prompt:"你执白下让子棋，吃掉这颗黑子！",hint:"堵住黑子最后一口气。",why:"提子成功！让子棋里白棋也要认真战斗。"} )],
+ challenge:PZ({rows:[".........",".........","..B...B..",".........",".........",".........","..B...B..",".........","........."],play:1,goal:"point",ans:[[4,4]],prompt:"小挑战：让 5 子时，第 5 颗放在哪里？",hint:"棋盘正中间的天元。",why:"天元！让 5 子就齐啦。"}),
+ phil:12},
+{id:14,title:"复盘小侦探",en:"Review Detective",term:"复盘 fùpán · review",
+ story:[["mo","下完棋别急着跑！把棋重摆一遍，找找哪里下得好、哪里可以更好，这叫<b>复盘</b>。"],
+        ["xue","复盘不是责备自己，而是当小侦探：一步好棋，一步可改进的棋。输棋也是老师。"]],
+ demo:[
+  [[".........",".........","..B......",".........",".........",".........","......W..",".........","........."],"复盘开始：黑白各占一角，这是我们下过的一盘小棋。",[]],
+  [[".........",".........","..B...B..",".........",".........",".........","..W...W..",".........","........."],"四个角都占好了。侦探笔记：开局先占角，做得好！",[]],
+  [[".........",".........","..BW..B..","..BW.....",".........",".........","..W...W..",".........","........."],"左上角打起来了：白子还剩两口气。黑棋如果打吃，就能占便宜。",[[3,1],[4,2]]],
+  [[".........",".........","..BW..B..","..BW.....","....B....",".........","..W...W..",".........","........."],"可是黑棋跑去下中间，白子逃掉了。侦探发现：这里错过了一手好棋。",[[4,4]]],
+  [[".........","...B.....","..BW..B..","..BW.....",".........",".........","..W...W..",".........","........."],"更好的下法：先打吃白子。复盘的收获，就是下次先看见打吃！",[[3,1]]]],
+ puzzles:[
+  PZ({rows:[".....","..B..",".BWB.",".....","....."],play:1,goal:"capture",ans:[[2,3]],prompt:"复盘发现：当时应该先吃掉这颗白子",hint:"堵住白子最后一口气。",why:"对！先提子，不要错过机会。"}),
+  PZ({rows:[".....","..W..",".WBW.",".B.B.","..B.."],play:1,goal:"connect",a:[2,2],b:[2,4],ans:[[2,3]],prompt:"复盘发现：当时应该连接朋友救棋",hint:"下在中间空点，连成一片。",why:"连接救棋成功。复盘让你下次更冷静。"}),
+  PZ({rows:E5,play:1,goal:"choice",prompt:"复盘时，第一件事做什么？",
+    choices:["找一步好棋、一步可以更好的棋","只怪对手太厉害","把棋盘推倒不看了"],answer:0,hint:"小侦探找线索，不责备自己。",why:"找好棋和可改进的棋，下次就进步啦。"} )],
+ challenge:PZ({rows:[".....",".BB..","BWWB.",".....","....."],play:1,goal:"atari",target:[1,2],ans:[[1,3],[2,3]],prompt:"小挑战：复盘时找到这手打吃",hint:"两颗白子还有两口气，堵住一口。",why:"打吃找到了！你的侦探眼睛越来越亮。"}),
+ phil:13},
+{id:15,title:"毕业小比赛",en:"Graduation Tournament",term:"毕业 bìyè · graduation",
+ story:[["mo","毕业小比赛来啦！先做几道混合题热身：吃子、劫、眼、地，全部复习一遍。"],
+        ["xue","然后和机器人下完一盘完整的 9 路棋。赢了庆祝，输了也庆祝——你已经走完第一级 15 周啦！"]],
+ demo:[
+  [[".....",".BB..","BWWB.","..BB.","....."],"热身一：两颗白子只剩一口气，一次提走。",[[1,3]]],
+  [[".BW..","B.BW.",".BW..",".....","....."],"热身二：这是劫，不能马上提回来，要先下别处。",[[1,1]]],
+  [["BBBBB","B.B.B","BBBBB",".....","....."],"热身三：两个眼的黑棋活得稳稳的。",[[1,1],[3,1]]],
+  [[".........",".........","..B...W..",".........",".........",".........","..W...B..",".........","........."],"毕业对局在 9 路棋盘上进行：占角、围地、数地，一盘下完！",[]]],
+ puzzles:[
+  PZ({rows:[".....",".BB..","BWWB.","..BB.","....."],play:1,goal:"capture",need:2,ans:[[1,3]],prompt:"毕业题 1：一次吃掉两颗白子",hint:"它们共享最后一口气。",why:"提子成功！基本功扎实。"}),
+  PZ({rows:[".BW..","B.BW.",".BW..",".....","....."],play:2,goal:"notKo",ko:[1,1],ans:[[4,4]],prompt:"毕业题 2：劫！白棋先在别处下一手",hint:"不要马上提回中间那颗子。",why:"对！劫的规则你记住了。"}),
+  PZ({rows:["BB.BB","B.B.B","BBBBB",".....","....."],play:1,goal:"point",ans:[[2,0]],prompt:"毕业题 3：补好屋顶，让黑棋两眼活棋",hint:"最上面一排缺了一颗。",why:"两眼活！这块棋安全啦。"} )],
+ challenge:PZ({rows:["..B..","..B..","..B..","..B..","....."],play:1,goal:"point",ans:[[2,4]],prompt:"小挑战：补完这堵墙，把棋盘分成两半",hint:"墙的下端还差一颗。",why:"围住了！准备好毕业对局了吗？"}),
+ phil:14}
+];
+var PHILOSOPHY=[{"t":"气与呼吸","tpy":"qì yǔ hūxī","en":"Breath","c":"#7fc8d8","body":"棋子靠气活着，人靠呼吸活着。紧张的时候，先深呼吸，再看棋盘——气顺了，思路也顺了。","py":"Qízǐ kào qì huózhe, rén kào hūxī huózhe. Jǐnzhāng de shíhou, xiān shēn hūxī, zài kàn qípán — qì shùn le, sīlù yě shùn le.","bodyEn":"Stones live by their liberties, and people live by breathing. When you feel nervous, take a deep breath first, then look at the board — when your breath is calm, your thinking becomes clear too.","q":"你紧张的时候，会用什么方法让自己慢下来？","qpy":"Nǐ jǐnzhāng de shíhou, huì yòng shénme fāngfǎ ràng zìjǐ màn xiàlái?","qEn":"When you feel nervous, what do you do to slow yourself down?"},{"t":"连接的力量","tpy":"liánjiē de lìliàng","en":"Together We Breathe","c":"#5aa469","body":"一颗子只有几口气，连成一片就共享很多气。朋友之间也一样：互相连接，就更强壮。","py":"Yì kē zǐ zhǐyǒu jǐ kǒu qì, lián chéng yí piàn jiù gòngxiǎng hěn duō qì. Péngyou zhījiān yě yíyàng: hùxiāng liánjiē, jiù gèng qiángzhuàng.","bodyEn":"One stone has only a few liberties, but when stones connect into one group, they share many liberties. Friends are the same: when we stay connected and help each other, we become stronger.","q":"谁是你的「连接」？你怎样帮助过朋友？","qpy":"Shéi shì nǐ de “liánjiē”? Nǐ zěnyàng bāngzhùguo péngyou?","qEn":"Who is your “connection”? How have you helped a friend?"},{"t":"放下死子","tpy":"fàngxià sǐzǐ","en":"Letting Go","c":"#e8837a","body":"有些子已经救不回来了，高手会轻轻放下，转身去下更重要的一手。放下不是放弃，是把力气用在还有希望的地方。","py":"Yǒuxiē zǐ yǐjīng jiù bù huílái le, gāoshǒu huì qīngqīng fàngxià, zhuǎnshēn qù xià gèng zhòngyào de yì shǒu. Fàngxià bú shì fàngqì, shì bǎ lìqi yòng zài hái yǒu xīwàng de dìfang.","bodyEn":"Some stones can no longer be saved. A strong player lets them go gently and turns to play a more important move. Letting go is not giving up — it means saving your strength for a place that still has hope.","q":"有没有一件事，你放下之后反而更轻松了？","qpy":"Yǒu méiyǒu yí jiàn shì, nǐ fàngxià zhīhòu fǎn'ér gèng qīngsōng le?","qEn":"Is there something you let go of, and then felt lighter and happier?"},{"t":"打吃与耐心","tpy":"dǎchī yǔ nàixīn","en":"Patience Under Pressure","c":"#f2c94c","body":"被打吃时不要慌。先数气，再找路：逃跑、连接、反吃，总有一条。慌张的手，常常下出最差的一步。","py":"Bèi dǎchī shí búyào huāng. Xiān shǔ qì, zài zhǎo lù: táopǎo, liánjiē, fǎnchī, zǒng yǒu yì tiáo. Huāngzhāng de shǒu, chángcháng xià chū zuì chà de yí bù.","bodyEn":"When your stones are in atari, don't panic. First count the liberties, then look for a way out: run away, connect, or capture back — there is always a path. A panicky hand often plays the worst move.","q":"遇到难题时，你的第一步是什么？","qpy":"Yùdào nántí shí, nǐ de dì-yī bù shì shénme?","qEn":"When you meet a hard problem, what is your first step?"},{"t":"切断与选择","tpy":"qiēduàn yǔ xuǎnzé","en":"Every Move Is a Choice","c":"#4a90c4","body":"一手棋常常同时做两件事：连上自己，切断对方。生活里也一样，一个选择会打开一扇门，也会关上另一扇。","py":"Yì shǒu qí chángcháng tóngshí zuò liǎng jiàn shì: liánshàng zìjǐ, qiēduàn duìfāng. Shēnghuó lǐ yě yíyàng, yí gè xuǎnzé huì dǎkāi yí shàn mén, yě huì guānshàng lìng yí shàn.","bodyEn":"One move often does two things at once: it connects your own stones and cuts your opponent's. Life is the same — one choice can open one door and close another.","q":"你最近做过一个什么选择？它打开了哪扇门？","qpy":"Nǐ zuìjìn zuòguo yí gè shénme xuǎnzé? Tā dǎkāi le nǎ shàn mén?","qEn":"What choice have you made recently? Which door did it open?"},{"t":"劫与等待","tpy":"jié yǔ děngdài","en":"The Ko of Waiting","c":"#7fc8d8","body":"劫的规则说：不能立刻抢回来，要先去别处。有些事急不得，绕一步，反而走得通。","py":"Jié de guīzé shuō: bùnéng lìkè qiǎng huílái, yào xiān qù biéchù. Yǒuxiē shì jí bù dé, rào yí bù, fǎn'ér zǒu de tōng.","bodyEn":"The ko rule says: you cannot capture back right away; you must play somewhere else first. Some things cannot be rushed. Taking a small detour can open the way through.","q":"有没有一次「等一等」帮了你？","qpy":"Yǒu méiyǒu yí cì “děng yi děng” bāng le nǐ?","qEn":"Has waiting a little ever helped you?"},{"t":"全局与局部","tpy":"quánjú yǔ júbù","en":"See the Whole Board","c":"#5aa469","body":"只盯着一个角落打架，可能输掉整盘棋。抬起头看全局：哪里最大，哪里最急？","py":"Zhǐ dīngzhe yí gè jiǎoluò dǎjià, kěnéng shūdiào zhěng pán qí. Tái qǐ tóu kàn quánjú: nǎlǐ zuì dà, nǎlǐ zuì jí?","bodyEn":"If you only stare at one corner and fight there, you might lose the whole game. Lift your head and see the whole board: where is the biggest move? Where is the most urgent?","q":"你做作业时，是先看全部题目，还是直接做第一题？","qpy":"Nǐ zuò zuòyè shí, shì xiān kàn quánbù tímù, háishì zhíjiē zuò dì-yī tí?","qEn":"When you do homework, do you look at all the questions first, or start right away with the first one?"},{"t":"两眼与安全感","tpy":"liǎng yǎn yǔ ānquángǎn","en":"Two Eyes, Safe Heart","c":"#e8837a","body":"活棋需要两个眼。人也需要两个「眼」：一个是本领，一个是朋友和家人。有了它们，心里就安稳。","py":"Huóqí xūyào liǎng gè yǎn. Rén yě xūyào liǎng gè “yǎn”: yí gè shì běnlǐng, yí gè shì péngyou hé jiārén. Yǒu le tāmen, xīnlǐ jiù ānwěn.","bodyEn":"A living group needs two eyes. People need two “eyes” too: one is your skills, and the other is your friends and family. With both of them, your heart feels safe and calm.","q":"你的两个「眼」是什么？","qpy":"Nǐ de liǎng gè “yǎn” shì shénme?","qEn":"What are your two “eyes”?"},{"t":"征子与诱惑","tpy":"zhēngzǐ yǔ yòuhuò","en":"The Ladder Trap","c":"#f2c94c","body":"征子一路追打，看起来步步紧逼，其实对方早被赶向边线。有些诱惑也这样：一步步把你带到没路的地方。要先看清方向。","py":"Zhēngzǐ yílù zhuīdǎ, kàn qǐlái bùbù jīnbī, qíshí duìfāng zǎo bèi gǎn xiàng biānxiàn. Yǒuxiē yòuhuò yě zhèyàng: yí bù bù bǎ nǐ dài dào méi lù de dìfang. Yào xiān kànqīng fāngxiàng.","bodyEn":"In a ladder, the chase looks tight at every step, but the stones are already being driven toward the edge. Some temptations work the same way: step by step, they lead you to a place with no way out. Look carefully at the direction first.","q":"你怎么判断一件事是「好机会」还是「陷阱」？","qpy":"Nǐ zěnme pànduàn yí jiàn shì shì “hǎo jīhuì” háishì “xiànjǐng”?","qEn":"How do you tell whether something is a good chance or a trap?"},{"t":"手谈与落子无悔","tpy":"shǒután yǔ luòzǐ wúhuǐ","en":"Conversation Without Words","c":"#4a90c4","body":"围棋叫「手谈」：不用说话，用棋子对话。对手不是敌人，是陪你一起思考的老师。落子无悔，输了就复盘，下次更好。","py":"Wéiqí jiào “shǒután”: búyòng shuōhuà, yòng qízǐ duìhuà. Duìshǒu bú shì dírén, shì péi nǐ yìqǐ sīkǎo de lǎoshī. Luòzǐ wúhuǐ, shū le jiù fùpán, xià cì gèng hǎo.","bodyEn":"Go is called “a conversation with hands”: no words are needed, because the stones do the talking. Your opponent is not an enemy, but a teacher who thinks together with you. Once a stone is played, don't regret it. If you lose, review the game and do better next time.","q":"你从对手或同学身上学到过什么？","qpy":"Nǐ cóng duìshǒu huò tóngxué shēnshang xuédàoguo shénme?","qEn":"What have you learned from an opponent or a classmate?"},{"t":"形状与效率","tpy":"xíngzhuàng yǔ xiàolǜ","en":"Shape and Efficiency","c":"#7fc8d8","body":"好棋形像好习惯：一步顶两步。虎口、竹节都很结实；空三角笨笨的，花了力气却没多帮忙。做事前想一想：有没有更省力的方法？","py":"Hǎo qíxíng xiàng hǎo xíguàn: yí bù dǐng liǎng bù. Hǔkǒu, zhújié dōu hěn jiēshi; kōng sānjiǎo bènben de, huā le lìqi què méi duō bāngmáng. Zuòshì qián xiǎng yi xiǎng: yǒu méiyǒu gèng shěnglì de fāngfǎ?","bodyEn":"A good shape is like a good habit: one move does the work of two. A tiger's mouth and a bamboo joint are strong and solid; an empty triangle is clumsy — it spends strength without helping much. Before you act, think: is there an easier, smarter way?","q":"你最近有没有找到一个更省力的方法？","qpy":"Nǐ zuìjìn yǒu méiyǒu zhǎodào yí gè gèng shěnglì de fāngfǎ?","qEn":"Have you found a smarter, easier way to do something lately?"},{"t":"金角银边","tpy":"jīnjiǎo yínbiān","en":"Golden Corners First","c":"#f2c94c","body":"金角银边草肚皮：先做容易围住的角，再做边，最后看中间。学习也一样，先完成容易的，再挑战难的，心里就不慌。","py":"Jīnjiǎo yínbiān cǎo dùpí: xiān zuò róngyì wéizhù de jiǎo, zài zuò biān, zuìhòu kàn zhōngjiān. Xuéxí yě yíyàng, xiān wánchéng róngyì de, zài tiǎozhàn nán de, xīnlǐ jiù bù huāng.","bodyEn":"Golden corners, silver sides, grassy center: first take the corners that are easy to surround, then the sides, and only then look at the center. Learning is the same — finish the easy parts first, then challenge the hard parts, and your heart stays calm.","q":"今天你想先完成哪件容易的事？","qpy":"Jīntiān nǐ xiǎng xiān wánchéng nǎ jiàn róngyì de shì?","qEn":"What easy thing would you like to finish first today?"},{"t":"让子与谦逊","tpy":"ràngzǐ yǔ qiānxùn","en":"Handicap and Humility","c":"#5aa469","body":"让子不是丢脸，是让两个人都能下得开心。强的人让一让，弱的人勇敢下。真正的厉害，是让对手也变强。","py":"Ràngzǐ bú shì diūliǎn, shì ràng liǎng gè rén dōu néng xià de kāixīn. Qiáng de rén ràng yi ràng, ruò de rén yǒnggǎn xià. Zhēnzhèng de lìhai, shì ràng duìshǒu yě biàn qiáng.","bodyEn":"Handicap stones are not embarrassing — they let both players enjoy the game and learn. The stronger player gives a little; the weaker player plays bravely. Real strength means helping your opponent grow stronger too.","q":"你帮助过比你小的人吗？感觉怎么样？","qpy":"Nǐ bāngzhùguo bǐ nǐ xiǎo de rén ma? Gǎnjué zěnmeyàng?","qEn":"Have you ever helped someone younger than you? How did it feel?"},{"t":"复盘与成长","tpy":"fùpán yǔ chéngzhǎng","en":"Review and Grow","c":"#e8837a","body":"输棋不可怕，可怕的是不看为什么输。复盘时找一步好棋、一步可以更好的棋，下次你就多了一双眼睛。","py":"Shūqí bù kěpà, kěpà de shì bù kàn wèishénme shū. Fùpán shí zhǎo yí bù hǎo qí, yí bù kěyǐ gèng hǎo de qí, xià cì nǐ jiù duō le yì shuāng yǎnjing.","bodyEn":"Losing a game is not scary. The scary thing is never looking at why you lost. When you review, find one good move and one move that could be better — next time, you will see with new eyes.","q":"你最近从一次错误里学到了什么？","qpy":"Nǐ zuìjìn cóng yí cì cuòwù lǐ xuédàole shénme?","qEn":"What have you learned from a recent mistake?"},{"t":"毕业不是结束","tpy":"bìyè bú shì jiéshù","en":"Graduation Is a Beginning","c":"#4a90c4","body":"毕业不是棋盘的终点，而是新大门的钥匙。棋盘之外，还有朋友、故事和更大的世界等你。带着好奇心，继续落子吧。","py":"Bìyè bú shì qípán de zhōngdiǎn, ér shì xīn dàmén de yàoshi. Qípán zhīwài, hái yǒu péngyou, gùshi hé gèng dà de shìjiè děng nǐ. Dàizhe hàoqíxīn, jìxù luòzǐ ba.","bodyEn":"Graduation is not the end of the board — it is a key to a new door. Beyond the board, friends, stories and a bigger world are waiting for you. Carry your curiosity, and keep playing your next move.","q":"学完第一级，你最想和谁下一盘棋？","qpy":"Xuéwán dì-yī jí, nǐ zuì xiǎng hé shéi xià yì pán qí?","qEn":"Now that you have finished Level 1, who would you most like to play a game with?"}];
+var GLOSSARY=[
+["围棋","wéiqí","Go","黑白两色棋子，在交叉点上轮流落子，围地多者胜。"],
+["交叉点","jiāochādiǎn","intersection","横线与竖线相交的点，棋子下在这里。"],
+["天元","tiānyuán","tengen (center)","棋盘正中间的点。"],
+["气","qì","liberty","棋子上下左右相邻的空点，是它的呼吸。"],
+["提子","tízǐ","capture","堵完对方的气，把没气的子提走。"],
+["打吃","dǎchī","atari","一组棋只剩 1 口气，下一手可能被吃。"],
+["连接","liánjiē","connect","同色子上下左右相邻，连成一组共享气。"],
+["切断","qiēduàn","cut","抢要点，让对方的棋子连不上。"],
+["虎口","hǔkǒu","tiger's mouth","三颗子围住一个空点的形状，很安全。"],
+["禁入点","jìnrùdiǎn","forbidden point","下进去立刻没气又吃不到子的点，不能下。"],
+["劫","jié","ko","提一子后对方不能马上提回，要先下别处。"],
+["劫材","jiécái","ko threat","打劫时在别处制造的威胁。"],
+["地","dì","territory","被自己的棋子围住的空点。"],
+["眼","yǎn","eye","被一组棋完全围住的空点。"],
+["活棋","huóqí","living group","有两个眼、永远吃不掉的棋。"],
+["征子","zhēngzǐ","ladder","一路打吃，把对方赶到边线吃掉。"],
+["枷","jiā","net (geta)","斜着罩住对方，像撒网一样吃子。"],
+["对杀","duìshā","capturing race","两组棋互相堵气，谁先堵完谁赢。"],
+["停一手","tíng yì shǒu","pass","轮到自己时选择不下。双方都停，对局结束。"],
+["贴目","tiēmù","komi","黑棋先下占便宜，补偿给白棋的目数。"],
+["猜先","cāi xiān","nigiri","开局猜单双，决定谁执黑先行。"],
+["复盘","fùpán","review","下完后重摆一遍，找找哪里可以更好。"],
+["手谈","shǒután","hand talk","围棋的别名：用手（棋子）交谈。"],
+["落子无悔","luòzǐ wúhuǐ","no take-backs","棋子落下就不能改，要想好再下。"],
+["棋形","qíxíng","shape","棋子摆出的形状，好棋形结实又省力。"],
+["空三角","kōng sānjiǎo","empty triangle","三颗子围一个空点的笨形状，效率低。"],
+["竹节","zhújié","bamboo joint","两排子像竹节一样连接，整齐结实。"],
+["金角银边草肚皮","jīnjiǎo yínbiān cǎo dùpí","golden corners, silver sides, grassy center","开局口诀：先占角、再占边、最后看中间。"],
+["星位","xīngwèi","star point","棋盘上带小圆点的交叉点，让子放在这里。"],
+["让子","ràngzǐ","handicap stones","和高手下棋时，先放几颗黑子让对局公平。"],
+["形势判断","xíngshì pànduàn","positional judgment","看清谁的地多、谁更占便宜。"],
+["死子","sǐzǐ","dead stones","救不回来、数地时要移除的棋子。数地时会自动标出来，点一下可以改。"]];
+/* Puzzle bank: 12 base patterns + rotated variants = 24, all engine-verified */
+var BANK_BASE=[
+{cat:"吃子 Capture",t:"堵住最后一口气",rows:[".....","..B..",".BWB.",".....","....."],play:1,goal:"capture",ans:[[2,3]],prompt:"黑棋吃掉白子",hint:"堵住最后一口气。",why:"提子成功！"},
+{cat:"吃子 Capture",t:"角上吃子",rows:["WB...",".....",".....",".....","....."],play:1,goal:"capture",ans:[[0,1]],prompt:"吃掉角上的白子",hint:"角上的子气最少。",why:"提子成功！"},
+{cat:"吃子 Capture",t:"一次吃两颗",rows:[".....",".BB..","BWWB.","..BB.","....."],play:1,goal:"capture",need:2,ans:[[1,3]],prompt:"一次吃掉两颗白子",hint:"它们共享最后一口气。",why:"连在一起，一起被提走。"},
+{cat:"打吃 Atari",t:"打吃一颗子",rows:[".....","..B..",".BW..",".....","....."],play:1,goal:"atari",target:[2,2],ans:[[3,2],[2,3]],prompt:"打吃白子",hint:"让它只剩 1 口气。",why:"打吃！"},
+{cat:"打吃 Atari",t:"打吃两颗子",rows:[".....",".BB..","BWWB.",".....","....."],play:1,goal:"atari",target:[1,2],ans:[[1,3],[2,3]],prompt:"打吃两颗白子",hint:"堵住一口气。",why:"打吃！"},
+{cat:"逃跑 Escape",t:"逃出打吃",rows:[".....","..W..",".WBW.",".....","....."],play:1,goal:"save",target:[2,2],minLibs:3,ans:[[2,3]],prompt:"帮黑子逃跑",hint:"朝空方向延长。",why:"逃出来了！"},
+{cat:"连接 Connect",t:"连成小队",rows:[".....","..W..",".B.B.","..W..","....."],play:1,goal:"connect",a:[1,2],b:[3,2],ans:[[2,2]],prompt:"把两颗黑子连起来",hint:"下在中间。",why:"连接成功！"},
+{cat:"连接 Connect",t:"斜连不算连",rows:[".....",".BW..","..B..",".....","....."],play:1,goal:"connect",a:[1,1],b:[2,2],ans:[[1,2]],prompt:"真正连起两颗黑子",hint:"下在同时挨着两颗子的空点。",why:"连接成功！"},
+{cat:"切断 Cut",t:"切断白子",rows:[".....","..B..",".W.W.","..B..","....."],play:1,goal:"point",ans:[[2,2]],prompt:"切断两颗白子",hint:"抢中间要点。",why:"切断了！"},
+{cat:"围地 Territory",t:"关上大门",rows:[".....","..B..","BBB..",".....","....."],play:1,goal:"point",ans:[[2,0]],prompt:"围住左上角的地",hint:"墙差最上面一颗。",why:"围住了！"},
+{cat:"死活 Life & Death",t:"两眼活棋",rows:["BB.BB","B.B.B","BBBBB",".....","....."],play:1,goal:"point",ans:[[2,0]],prompt:"补好屋顶，让黑棋活下来",hint:"最上面缺一颗。",why:"两眼活！"},
+{cat:"征子 Ladder",t:"征子方向",rows:[".....","..B..",".BWW.",".BB..","....."],play:1,goal:"point",ans:[[3,1]],prompt:"从哪边打吃，把白子赶向边线？",hint:"从上方打吃。",why:"方向对了，一路追到边线。"}];
+function rotPt(p,s){return[s-1-p[1],p[0]]}
+function rotRows(rows){var s=rows.length,out=[];
+ for(var y=0;y<s;y++){var r="";for(var x=0;x<s;x++)r+=rows[s-1-x][y];out.push(r)}return out}
+function rotPuzzle(pz){var s=pz.rows.length,q=JSON.parse(JSON.stringify(pz));
+ q.rows=rotRows(pz.rows);q.t=pz.t+"（变式）";if(pz.tEn)q.tEn=pz.tEn+" (variation)";
+ if(q.ans)q.ans=q.ans.map(function(p){return rotPt(p,s)});
+ if(q.target)q.target=rotPt(q.target,s);
+ if(q.a)q.a=rotPt(q.a,s);if(q.b)q.b=rotPt(q.b,s);
+ if(q.mark)q.mark=q.mark.map(function(p){return rotPt(p,s)});
+ return q}
+var BANK=BANK_BASE.concat(BANK_BASE.map(rotPuzzle));
+/*DATA-END*/
+/* ===== App state & progress ===== */
+var LS_KEY="weiqi-go-quest-v1";
+var progress={stars:{},xp:0,bankDone:[],teacher:false,streak:0,lastDay:"",badges:[],sound:true,lines:{},correctStreak:0,lang:"bi"};
+try{var saved=localStorage.getItem(LS_KEY);if(saved)progress=Object.assign(progress,JSON.parse(saved))}catch(e){}
+if(["zh","bi","en"].indexOf(progress.lang)<0)progress.lang="bi";
+if(!Array.isArray(progress.badges))progress.badges=[];if(!progress.lines)progress.lines={};if(progress.sound===undefined)progress.sound=true;if(!progress.correctStreak)progress.correctStreak=0;
+(function(){var today=new Date().toDateString();
+ if(progress.lastDay!==today){var y=new Date(Date.now()-864e5).toDateString();
+  progress.streak=(progress.lastDay===y)?(progress.streak||0)+1:1;progress.lastDay=today;save()}})();
+function save(){try{localStorage.setItem(LS_KEY,JSON.stringify(progress))}catch(e){}}
+
+/* ===== i18n: 中文 / 双语 Bilingual (default) / English =====
+   English strings live alongside Chinese data and are merged in below.
+   Board engine and puzzle logic are untouched. */
+function LANG(){return progress.lang||"bi"}
+function T(zh,en){if(!en||LANG()==="zh")return zh;if(LANG()==="en")return en;
+ return zh+' <small class="en-inline">'+en+'</small>'}
+function bi(zh,en){if(!en||LANG()==="zh")return zh;if(LANG()==="en")return en;
+ return zh+'<span class="en-sub">'+en+'</span>'}
+function Tp(zh,en){if(!en||LANG()==="zh")return zh;if(LANG()==="en")return en;return zh+" · "+en}
+var rerenderCurrent=function(){goHome()};
+function langSwitchHTML(){var modes=[["zh","中文"],["bi","双语 Bilingual"],["en","English"]];
+ return '<span class="seg" role="group" aria-label="Language 语言">'+modes.map(function(m){
+  return '<button data-lang="'+m[0]+'" class="'+(LANG()===m[0]?"on":"")+'" aria-pressed="'+(LANG()===m[0])+'">'+m[1]+'</button>'}).join("")+'</span>'}
+function renderLangSwitches(){document.querySelectorAll(".lang-switch").forEach(function(el){
+  el.innerHTML=langSwitchHTML();
+  el.querySelectorAll("[data-lang]").forEach(function(b){
+   b.addEventListener("click",function(){setLang(b.dataset.lang)})})})}
+function setLang(l){if(["zh","bi","en"].indexOf(l)<0||l===LANG()){renderLangSwitches();return}
+ progress.lang=l;save();
+ document.documentElement.lang=(l==="en"?"en":"zh-CN");
+ renderHero();renderCoaches();renderStats();renderLangSwitches();
+ rerenderCurrent();renderLangSwitches()}
+function renderHero(){
+ $("heroTitle").innerHTML=LANG()==="en"
+  ?'小小棋盘大世界<span class="en-title">Go Quest — A Little Board, a Big World</span>'
+  :(LANG()==="bi"?'小小棋盘大世界<span class="en-title">Go Quest — A Little Board, a Big World</span>':'小小棋盘大世界');
+ $("heroSub").innerHTML=bi(
+  '<b>围棋 wéiqí · Go</b> —— 黑白两色，361 个交叉点，藏着一个大宇宙。<br>跟着小墨和小雪走完第一级 15 周，你就能自己下一盘真正的棋啦！',
+  '<b>围棋 wéiqí · Go</b> — black and white stones, 361 intersections, and a whole universe hiding inside.<br>Walk through Level 1 — 15 weeks — with Xiǎomò and Xiǎoxuě, and you will be able to play a real game of Go!');
+ var hl=$("heroLang");if(hl)hl.classList.add("lang-switch")}
+function coachName(who,full){
+ if(who==="mo")return full?T("黑子小墨","Xiǎomò · Black Stone"):T("小墨","Xiǎomò");
+ return full?T("白子小雪","Xiǎoxuě · White Stone"):T("小雪","Xiǎoxuě")}
+function renderCoaches(){$("coaches").innerHTML=
+ '<div class="coach">'+coachSVG("mo")+'<div class="name">'+coachName("mo",true)
+ +'<small>Xiǎomò · Black</small></div></div>'
+ +'<div class="coach">'+coachSVG("xue")+'<div class="name">'+coachName("xue",true)
+ +'<small>Xiǎoxuě · White</small></div></div>'}
+/* --- English lesson content, merged into LESSONS by index --- */
+var LESSON_EN=[
+{story:["Hi! I'm <b>Xiǎomò</b>, the black stone. The Go board is like a star map — stones don't live inside the squares, they stand on the <b>crossing points where the lines meet</b>.",
+"I'm <b>Xiǎoxuě</b>, the white stone. Rule one: <b>Black plays first</b>, then you take turns, one stone at a time. Boards come in 9, 13 and 19 lines — we'll practise on small boards first."],
+demo:["This is a small 5-line board. Count: where the lines cross are the <b>intersections</b> where you can play.",
+"Black goes first! Xiǎomò plays in the very centre — this point is called <b>tiānyuán 天元</b> (tengen).",
+"White's turn. Xiǎoxuě plays next door. One stone each, like taking turns to talk.",
+"Edges and corners work too. A corner has two “walls” (the board edges) — you'll soon see corners are precious."],
+puzzles:[["Tap the centre point, tiānyuán 天元","Find where the two middle lines cross.","Tiānyuán is the centre of the board. Stones stand on intersections, not in squares."],
+["Play Black on the top-left corner point","Where the leftmost line meets the top line.","Corner points are playable too — and later they're great for making territory."],
+["Tap the glowing intersection","It's one step up and to the right from the centre.","Every move lands on one intersection, and once played, a stone never moves."]],
+challenge:["Mini challenge: play in the centre and split the little universe in two","Tiānyuán is right in the middle.","Hold the centre and you can see in every direction."]},
+{story:["Every stone needs to <b>breathe</b>. The empty points right next to it — up, down, left, right — are its <b>liberties 气 qì</b>.",
+"A stone in the middle has 4 liberties, on the edge 3, in the corner only 2. If all its liberties are blocked, it can't live — next lesson you'll see what happens."],
+demo:["The black stone is in the middle. The 4 glowing points are its <b>liberties</b>: up, down, left, right.",
+"On the edge, one side is off the board, so only <b>3 liberties</b> are left.",
+"In the corner, two sides are walls — only <b>2 liberties</b>. Corner stones must be careful!",
+"Two connected black stones breathe together: <b>6 liberties</b> in all. Connected is stronger!"],
+puzzles:[["Tap all the liberties of this black stone","The four empty points up, down, left and right.","A stone in the middle has 4 liberties."],
+["Tap all the liberties of this white stone on the edge","Above is off the board — that doesn't count.","A stone on the edge has 3 liberties."],
+["Tap all the liberties of this black stone in the corner","Only the points to its right and above.","A corner stone has only 2 liberties — the easiest to capture."]],
+challenge:["Mini challenge: tap all the liberties the two black stones share","They breathe together — count every empty point around them: 6 in all.","Connected stones share liberties: 2 stones, 6 liberties, stronger than alone."]},
+{story:["When all of a stone's liberties are blocked, it gets <b>lifted off</b> the board — that's <b>capture 提子 tízǐ</b>.",
+"Captured stones are counted beside the board. First, a mini game: <b>First Capture</b> — first to capture the agreed number of stones wins!"],
+demo:["White has two liberties left: right and below (the glowing one is below).",
+"Black blocks the right side. White has just 1 liberty left — that's <b>atari 打吃</b>!",
+"Black fills the last liberty. White can't breathe and is <b>captured</b>!",
+"The empty point left behind may become Black's territory. Capturing doesn't just take stones — it opens space."],
+puzzles:[["Where can Black play to capture the white stone?","Fill White's last liberty.","White has no liberties left — captured!"],
+["The corner white stone has one liberty left. Capture it!","Corner stones have only 2 liberties, and one is already blocked.","Corners are easiest for capturing, because liberties are fewest there."],
+["Capture two white stones at once!","The two white stones are connected and share one last liberty.","Connected stones run out of liberties together and are captured together."]],
+challenge:["Mini challenge: capture the white stone in the corner","It has only the liberty above it.","Capture! Now try the First Capture game."]},
+{story:["When a group has just <b>1 liberty</b> left, it's in <b>atari 打吃 dǎchī</b>. If you don't save it on the next move, it will be captured.",
+"In atari you have three roads: <b>run away</b> (extend), <b>connect</b> to a friend, or <b>capture back</b>. First, learn to see danger!"],
+demo:["White has 2 liberties. Black blocks one…",
+"Only 1 liberty left! That's <b>atari</b>. White must act right now.",
+"White runs downward and gains more liberties. Run toward open space.",
+"Remember: before every move, check who has only 1 liberty left."],
+puzzles:[["Where can Black play to put White in atari?","Leave White with just 1 liberty.","Atari! White must run or be captured next."],
+["The black stone is in atari — help it escape!","Extend toward the only open direction.","It escaped and has more liberties now."],
+["Connect to the friends below and save the black stone","Play in the empty point in the middle and join the team.","Connected! Sharing lots of liberties — safe now."]],
+challenge:["Mini challenge: put these two white stones in atari","They have 2 liberties; block one.","Two stones in atari together — an even bigger threat."]},
+{story:["Same-colour stones next to each other (up/down/left/right) form one group and <b>share liberties</b>. Diagonal touching doesn't count!",
+"So strong players think about two things: <b>connect</b> your own stones, and <b>cut</b> your opponent's."],
+demo:["Two black stones with an empty point between them — not connected yet.",
+"White is watching from above and below. If White plays in the middle, Black gets cut apart.",
+"Black connects first! Three stones share liberties — one little team.",
+"Diagonal neighbours aren't connected. The empty point in the middle is the <b>vital point</b> both sides want."],
+puzzles:[["Connect the two black stones","Play between them.","Connected — the team is stronger."],
+["Cut the two white stones so they can't connect","Take the vital point in the middle.","Cut! The white stones must fight on their own."],
+["Fill the last side to make a tiger's mouth 虎口 hǔkǒu","Surround the middle empty point with four black stones.","The empty point inside a tiger's mouth is safe — opponents rarely dare to enter."]],
+challenge:["Mini challenge: diagonals don't connect — really connect them!","Play in the lower-left empty point, touching both black stones.","Connected. Remember: only up/down/left/right counts."]},
+{story:["One kind of point is forbidden: playing there leaves your stone with no liberties and captures nothing — a <b>forbidden point 禁入点 jìnrùdiǎn</b> (no suicide).",
+"And there's <b>ko 劫 jié</b>: after a stone is captured, you can't capture straight back and restore the board. Play elsewhere first to make a threat — a <b>ko threat 劫材 jiécái</b>."],
+demo:["The middle empty point is surrounded by black stones. White playing there would have no liberties and capture nothing — a <b>forbidden point</b>. Not allowed.",
+"Look at this shape: Black plays on the glowing point and captures the white stone in the middle.",
+"The white stone is gone. White wants to capture straight back? Not allowed! That would restore the board — that's the <b>ko</b> rule.",
+"White plays elsewhere first (a ko threat). After Black answers, White may capture the ko."],
+puzzles:[["It looks forbidden, but it captures! Play in the very centre","All four white stones have only this middle liberty left.","Playing here captures four white stones, so it isn't forbidden — the capture exception."],
+["White just lost a stone and can't capture back yet. Play somewhere else first","Don't tap the middle empty point — go somewhere else on the board.","Right! Play elsewhere first. That's ko: the board can't go straight back to how it was."],
+["The middle is a forbidden point. Find a safe place for White","Anywhere except the very centre.","Good — you avoided the forbidden point. No liberties and no capture means not allowed."]],
+challenge:["Mini challenge: White, find a ko threat — put a black stone elsewhere in atari","The black stone in the bottom-right has only 2 liberties.","That's a ko threat: a threat your opponent must answer."]},
+{story:["In the end, Go isn't about capturing the most stones — it's about <b>surrounding the most territory 地 dì</b>. Empty points surrounded by your stones are your territory.",
+"Corners are easiest, because the board edges act as walls; sides come next; the centre is hardest. Strong players take corners first!"],
+demo:["Black builds a wall at the lower left. The wall plus the board edges can fence off territory.",
+"One more stone, and the top-left is nearly surrounded — just one gap left.",
+"Close the gate! The empty points in the top-left (glowing) are Black's <b>territory</b>.",
+"Opening corner play: one stone guards a whole corner. Centre stones leak on every side — hardest for territory."],
+puzzles:[["Close the gate and surround the top-left territory","The wall needs one more stone at the top.","Surrounded! The 4 empty points in the top-left are Black's territory."],
+["First move of the game — take a corner","Tap any corner.","Corners are easiest for territory; the board edges are your walls."],
+["Join the wall and surround the territory below","The wall is missing one stone in the middle.","Wall complete — the row of empty points below is Black's territory."]],
+challenge:["Mini challenge: finish the wall and split the board in two","The wall needs one more stone at the bottom.","The whole left side is now Black's land."]},
+{story:["An empty point completely surrounded by a group is an <b>eye 眼 yǎn</b>. A group with <b>two eyes</b> can never be captured — it's <b>alive 活棋 huóqí</b>.",
+"A group with only one eye is in danger: fill its last liberty and the whole group is captured. Remember: <b>two eyes live, one eye dies</b>."],
+demo:["Black surrounds one eye (the middle empty point). But one eye isn't safe yet.",
+"This black group has two eyes (the two glowing points) — it just needs a roof stone.",
+"Roof complete! White can't fill both eyes at once, so this group is <b>alive</b>.",
+"White has only one eye, and its last liberty is inside it. Black plays there and captures the whole group."],
+puzzles:[["Finish the roof so Black lives with two eyes","The top row is missing one stone.","Two eyes — alive! This group can never be captured."],
+["White has only one eye. Play inside and capture the whole group!","Play in White's eye.","One eye dies: the last liberty is filled and eight white stones are captured together."],
+["Tap the real eye (black stones all around it)","It's completely surrounded by black stones.","That's an eye. A real eye has friendly stones all around."]],
+challenge:["Mini challenge: fill the last side to make an eye","Surround the middle empty point with four black stones.","Eye made! One more eye and this group will be alive."]},
+{story:["Detective time! A <b>ladder 征子 zhēngzǐ</b> chases in atari after atari, driving stones to the edge. A <b>net 枷 jiā</b> covers them diagonally, like casting a net.",
+"And a <b>capturing race 对杀 duìshā</b>: two groups fill each other's liberties — whoever fills the last one first wins."],
+demo:["Direction matters in atari: Black ataris from above, driving White toward the edge.",
+"White runs one step, Black ataris again — like going down stairs. That's a <b>ladder</b>.",
+"Another way: Black plays diagonally (near the glowing point), covering White like a net — a <b>net (geta)</b>.",
+"Capturing race: White has one liberty left. Black fills it and captures everything. Counting liberties decides it."],
+puzzles:[["Ladder: from which side do you atari to drive White to the edge?","Atari from above, so White can only run downward, closer and closer to the edge.","Right direction! Atari after atari to the edge — White has nowhere to run."],
+["Net: where do you play diagonally to cover White like a net?","Play on the empty point diagonal to the white stone.","Netted! Wherever White runs, it gets put in atari."],
+["Capturing race: fill White's last liberty","The two white stones have only the liberty below.","Race won — two white stones captured."]],
+challenge:["Mini challenge: put this white stone in atari first","Leave it with just 1 liberty.","Atari! Now think: when it runs, how will you chase it?"]},
+{story:["Time to use all your skills! When both players feel there's nothing useful left, you can <b>pass 停一手 tíng yì shǒu</b>. When both pass, the game ends and you <b>count the territory</b>.",
+"Black moves first, so White gets <b>komi 贴目 tiēmù</b> as compensation (we use 6.5 points). Our simple count: <b>surrounded empty points + captured stones</b> — more wins. When counting, <b>dead stones</b> that can't be saved are marked automatically (faded, with an X); tap a group to change it, then confirm the score."],
+demo:["Near the end, the territories become clear. When there's no good move, you may pass.",
+"The left side is Black's territory, the right side is White's, and the middle column is the border.",
+"Count: how much territory does each side have? Add captured stones, and White adds 6.5 komi.",
+"Etiquette: nigiri 猜先 decides who plays Black; no take-backs; review together afterwards. Win or lose, it's learning. Shape, handicap games, reviewing and a graduation tournament are still ahead!"],
+puzzles:[["How many points of territory has the black wall surrounded on the left?","There are two columns of empty points on the left, 5 in each.","2 columns × 5 = 10 points. Counting territory means counting surrounded empty points.",["5 points","10 points","15 points"]],
+["Why does White get komi?","Think about who moves first.","Moving first is an advantage, so White gets komi to make the game fair.",["Because white stones look nicer","Because Black moves first, so White is compensated","Because White has more stones"]],
+["Your opponent just played. What should you do?","Go is also called “hand talk” — a silent conversation.","Look carefully and think before you play. No take-backs respects yourself and your opponent.",["Rush to play immediately","Look at the whole board, then play — no take-backs","Take your opponent's stone away"]]],
+challenge:["Mini challenge: fill the wall corner and surround the bottom-left","The bottom row needs one more stone on the left of the wall.","Surrounded! You can play a complete game now. Next lesson: the beauty of shape."]},
+{story:["A shape isn't just about looking nice — a good <b>shape 棋形 qíxíng</b> is stronger and more efficient! The <b>tiger's mouth 虎口 hǔkǒu</b> and <b>bamboo joint 竹节 zhújié</b> are both good shapes.",
+"The <b>empty triangle 空三角 kōng sānjiǎo</b> is a bit clumsy: three stones around one empty point spend strength without helping much. Think first, then play."],
+demo:["Two black stones stand diagonally. One more side around the middle empty point makes a <b>tiger's mouth</b>.",
+"Fill the right side! Three stones surround the middle point on three sides — a <b>tiger's mouth</b>, solid and safe.",
+"Two rows of stones like the joints of bamboo: a <b>bamboo joint</b>. Play in the middle row, either point, to connect.",
+"If you fill the middle point, you make an <b>empty triangle</b> — a clumsy shape. Extending outward is usually better."],
+puzzles:[["Where do you play to make a tiger's mouth?","Surround the third side of the middle empty point.","Tiger's mouth made! Three stones around one empty point — very solid."],
+["Connect the two rows of black stones with a bamboo joint","Play in the middle row, touching both rows.","Bamboo joint connected! Neat shape, lots of liberties."],
+["Don't fill the empty triangle — extend to the right","The middle point is an empty triangle; moving outward is more efficient.","Right! Extending outward beats filling the empty triangle."]],
+challenge:["Mini challenge: connect the left and right rows with a bamboo joint","Play in the middle, touching both rows.","Bamboo joint complete! A good shape does double work."]},
+{story:["Remember the proverb: <b>golden corners, silver sides, grassy center 金角银边草肚皮</b>! Corners are most valuable, sides next, and the center is like a grassy field — hardest to surround.",
+"In the opening, take the <b>star points 星位 xīngwèi</b> in the corners first, then guard the sides, and only then look at the center. Start where surrounding is easy."],
+demo:["A 9-line board. The corners and center have small dots — <b>star points</b>.",
+"Black and White each take a corner. A corner has two walls helping, so one stone guards a big area.",
+"The side has one wall helping — not bad. The center leaks on every side and is hardest to surround.",
+"A common opening: take all four corners first, then grow toward the sides and center."],
+puzzles:[["First move: take a corner star point","Tap a dotted intersection near any corner.","Golden corner! Corners are easiest for territory."],
+["Close the gate and surround the top-left territory","The wall needs one more stone at the top.","Corner surrounded! Two walls helping — easy and big."],
+["The left can surround about 10 points, the right about 4. Where first?","Golden corners, silver sides: start with the big, easy place.","Surround the bigger territory first. See the whole board and choose the biggest move.",["Play on the left and surround the bigger territory","Play on the right and surround the smaller territory","Play in the very center"]]],
+challenge:["Mini challenge: finish the side wall and surround the bottom row","The wall is missing one stone in the middle.","Silver side surrounded! One wall helps on the side."]},
+{story:["When you play someone stronger, you can place a few black stones on the board first — <b>handicap stones 让子 ràngzǐ</b>. Then both players can enjoy the game and learn.",
+"Manners matter too: say <b>“please teach me” 请指教</b> at the start and <b>“thank you” 谢谢</b> at the end. Resign gracefully, and don't touch your opponent's stones."],
+demo:["Two handicap stones: Black starts on opposite corner star points, then White plays first.",
+"Four handicap stones: all four corner star points get black stones.",
+"Five handicap stones: add the center point, tiānyuán. More handicap stones help Black more.",
+"Handicap games usually have no komi, or just 0.5 to decide the winner. Before you start, say: please teach me!"],
+puzzles:[["Tap a corner star point where a handicap stone goes","A dotted intersection near a corner.","Right! Handicap stones go on star points — neat and fair."],
+["You're playing a stronger player with handicap stones. What do you say at the start?","Kind words make your opponent happy too.","“Please teach me” is Go etiquette: respect your opponent and thank them for the chance to learn.",["Please teach me — thank you for playing with me","You have to let me win","First I'll take away some of your stones"]],
+["You play White in a handicap game. Capture this black stone!","Fill Black's last liberty.","Captured! White fights seriously in handicap games too."]],
+challenge:["Mini challenge: with five handicap stones, where does the fifth go?","The center point, tiānyuán.","Tiānyuán! Five handicap stones, all set."]},
+{story:["Don't run away when the game ends! Replay the stones and look for what was good and what could be better — that's <b>reviewing 复盘 fùpán</b>.",
+"Reviewing isn't blaming yourself. Be a little detective: one good move, one move to improve. A lost game is a teacher too."],
+demo:["Review begins: Black and White each took a corner in a game we played.",
+"All four corners are taken. Detective note: corners first in the opening — well done!",
+"A fight starts in the top-left: the white stone has two liberties. If Black ataris, Black gains.",
+"But Black played in the center instead, and White escaped. Detective discovery: a good move was missed here.",
+"The better move: atari the white stone first. The lesson of this review — spot atari first next time!"],
+puzzles:[["Review discovery: you should have captured this white stone first","Fill White's last liberty.","Right! Capture first — don't miss the chance."],
+["Review discovery: you should have connected to save your stones","Play in the middle empty point and join into one group.","Connected and saved. Reviewing makes you calmer next time."],
+["When you review a game, what's the first thing to do?","A detective looks for clues, not blame.","Find one good move and one move to improve, and you'll grow.",["Find one good move and one move that could be better","Only blame your opponent for being too strong","Knock the board over and stop looking"]]],
+challenge:["Mini challenge: find this atari while reviewing","The two white stones have two liberties; block one.","Atari found! Your detective eyes are getting sharper."]},
+{story:["The graduation tournament is here! First, mixed warm-up puzzles: capture, ko, eyes and territory — review everything.",
+"Then finish a full 9-line game against the robot. Win and celebrate, lose and celebrate too — you have finished all 15 weeks of Level 1!"],
+demo:["Warm-up one: two white stones have one liberty left — capture them together.",
+"Warm-up two: this is a ko. You can't capture straight back; play elsewhere first.",
+"Warm-up three: Black with two eyes lives safely and soundly.",
+"The graduation game is on a 9-line board: take corners, surround territory, count the score — finish the whole game!"],
+puzzles:[["Graduation puzzle 1: capture two white stones at once","They share one last liberty.","Captured! Your basics are solid."],
+["Graduation puzzle 2: ko! White plays somewhere else first","Don't capture the middle stone straight back.","Right! You remembered the ko rule."],
+["Graduation puzzle 3: finish the roof so Black lives with two eyes","The top row is missing one stone.","Two eyes — alive! This group is safe."]],
+challenge:["Mini challenge: finish the wall and split the board in two","The wall needs one more stone at the bottom.","Surrounded! Are you ready for the graduation game?"]}];
+LESSONS.forEach(function(L,i){var e=LESSON_EN[i];if(!e)return;
+ L.story.forEach(function(s,j){s[2]=e.story[j]});
+ L.demo.forEach(function(d,j){d[4]=e.demo[j]});
+ function mergePz(pz,a){if(!a)return;pz.promptEn=a[0];pz.hintEn=a[1];pz.whyEn=a[2];if(a[3])pz.choicesEn=a[3]}
+ L.puzzles.forEach(function(pz,j){mergePz(pz,e.puzzles[j])});
+ mergePz(L.challenge,e.challenge)});
+var BANK_EN=[
+["Fill the Last Liberty","Black captures the white stone","Fill the last liberty.","Captured!"],
+["Capture in the Corner","Capture the white stone in the corner","Corner stones have the fewest liberties.","Captured!"],
+["Capture Two at Once","Capture two white stones at once","They share one last liberty.","Connected stones are captured together."],
+["Atari One Stone","Put the white stone in atari","Leave it with just 1 liberty.","Atari!"],
+["Atari Two Stones","Put two white stones in atari","Block one liberty.","Atari!"],
+["Escape from Atari","Help the black stone escape","Extend toward open space.","It escaped!"],
+["Connect the Team","Connect the two black stones","Play in the middle.","Connected!"],
+["Diagonals Don't Connect","Really connect the two black stones","Play on the empty point touching both stones.","Connected!"],
+["Cut the White Stones","Cut the two white stones apart","Take the vital point in the middle.","Cut!"],
+["Close the Gate","Surround the top-left territory","The wall needs one more stone at the top.","Surrounded!"],
+["Two Eyes Live","Finish the roof so Black lives","The top is missing one stone.","Two eyes — alive!"],
+["Ladder Direction","Which side do you atari from to drive White to the edge?","Atari from above.","Right direction — chase it to the edge."]];
+BANK.forEach(function(pz,i){var a=BANK_EN[i%BANK_EN.length];if(!a)return;
+ pz.tEn=a[0]+(i>=BANK_EN.length?" (variation)":"");pz.promptEn=a[1];pz.hintEn=a[2];pz.whyEn=a[3]});
+var GLOSS_EN=["Black and white stones take turns on intersections; whoever surrounds more territory wins.",
+"Where a horizontal and vertical line cross — stones are played here.",
+"The centre point of the board.",
+"The empty points next to a stone — its breath.",
+"Filling all of a stone's liberties and lifting it off the board.",
+"A group with only 1 liberty left, about to be captured.",
+"Same-colour stones side by side form one group and share liberties.",
+"Taking the vital point so opponent stones can't connect.",
+"Three stones surrounding one empty point — a safe shape.",
+"A point where playing leaves you with no liberties and captures nothing. Not allowed.",
+"After a capture, the opponent can't capture straight back; they must play elsewhere first.",
+"A threat you make elsewhere during a ko fight.",
+"Empty points surrounded by your own stones.",
+"An empty point completely surrounded by one group.",
+"A group with two eyes that can never be captured.",
+"Atari after atari, driving stones to the edge to capture them.",
+"Covering stones diagonally, like casting a net, to capture them.",
+"Two groups filling each other's liberties; whoever fills the last one first wins.",
+"Choosing not to play on your turn. When both pass, the game ends.",
+"Points given to White to compensate for Black moving first.",
+"Guessing odd or even to decide who plays Black.",
+"Replaying a finished game to find where you could do better.",
+"A nickname for Go: talking with your hands (the stones).",
+"Once a stone is played it can't be changed — think before you play.",
+"The pattern stones make; a good shape is strong and efficient.",
+"Three stones around one empty point — a clumsy, inefficient shape.",
+"Two rows of stones connected like bamboo joints — neat and strong.",
+"Opening proverb: corners first, then sides, then the center.",
+"Intersections marked with small dots; handicap stones go here.",
+"Stones placed before the game so a weaker player can compete fairly.",
+"Judging who has more territory and who is ahead.",
+"Stones that cannot be saved and are removed when counting. They are marked automatically — tap to change the marking."];
+GLOSSARY.forEach(function(g,i){g[4]=GLOSS_EN[i]});
+
+function addXP(n){progress.xp+=n;save();renderStats()}
+function lessonUnlocked(i){return progress.teacher||i===0||!!progress.stars[LESSONS[i-1].id]}
+function totalStars(){return Object.values(progress.stars).reduce(function(a,b){return a+b},0)}
+var $=function(id){return document.getElementById(id)};
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function coachSVG(who,cls){var black=who==="mo";
+ var body=black?"url(#gB)":"url(#gW)",eye=black?"#fff":"#23404d",mouth=black?"#fff":"#23404d";
+ return '<svg class="face '+(cls||"")+'" viewBox="0 0 100 100" role="img" aria-label="'+(black?Tp("黑子小墨","Xiǎomò, black stone coach"):Tp("白子小雪","Xiǎoxuě, white stone coach"))+'">'
+ +'<defs><radialGradient id="gB" cx="35%" cy="30%"><stop offset="0%" stop-color="#7d939e"/><stop offset="55%" stop-color="#2c424e"/><stop offset="100%" stop-color="#101d24"/></radialGradient>'
+ +'<radialGradient id="gW" cx="35%" cy="30%"><stop offset="0%" stop-color="#ffffff"/><stop offset="70%" stop-color="#eef5f7"/><stop offset="100%" stop-color="#c3d6dd"/></radialGradient></defs>'
+ +'<circle cx="50" cy="52" r="44" fill="'+body+'" stroke="'+(black?"#101d24":"#a9c4cd")+'" stroke-width="2"/>'
+ +'<circle cx="36" cy="48" r="5" fill="'+eye+'"/><circle cx="64" cy="48" r="5" fill="'+eye+'"/>'
+ +'<path d="M38 64 Q50 74 62 64" fill="none" stroke="'+mouth+'" stroke-width="4" stroke-linecap="round"/>'
+ +'<circle cx="27" cy="60" r="6" fill="#f4a9a0" opacity=".75"/><circle cx="73" cy="60" r="6" fill="#f4a9a0" opacity=".75"/>'
+ +(black?'<path d="M50 8 q4 -8 12 -7" fill="none" stroke="#5aa469" stroke-width="5" stroke-linecap="round"/>'
+        :'<circle cx="72" cy="18" r="7" fill="#f2c94c"/><circle cx="72" cy="18" r="3" fill="#e8837a"/>')
+ +'</svg>'}
+
+/* ===== Coach personality, rewards, sound, badges ===== */
+var HOOKS=[
+ ["mo","嘿！新棋手来啦！今天我们钻进棋盘这个小宇宙，看看棋子都站在哪儿。"],
+ ["xue","嘘——听，棋子在呼吸。这一课我们来数一数，每颗子有几口气。"],
+ ["mo","嘿嘿，今天学吃子！气没了，棋子就要被提走啦，准备好你的小手！"],
+ ["xue","被打吃的时候别慌。逃跑、连接、反吃，总有一条路，我陪你找。"],
+ ["mo","手拉手才强壮！今天学连接，顺便偷偷切断对方，嘻嘻。"],
+ ["xue","有些地方不能下，有些子不能马上抢回来。劫的秘密，今天揭晓。"],
+ ["mo","圈地啦圈地啦！角落是宝藏，先占角，再围边，最后看中间！"],
+ ["xue","想让棋活得久久的？秘密是两个小眼睛。来，我指给你看。"],
+ ["mo","侦探时间！征子像滑滑梯，一路把对方赶到边上，超好玩。"],
+ ["xue","把学过的本领全用上，下完一盘真正的棋。后面还有五课小冒险哦！"],
+ ["mo","棋形选美大赛开始！虎口、竹节谁更帅？空三角可别来捣乱。"],
+ ["xue","金角银边草肚皮，念三遍。开局先去哪里，你就知道啦。"],
+ ["mo","和高手下棋也不怕！让子摆好，再大声说一句：请指教！"],
+ ["xue","小侦探集合。复盘不是责备，是找线索：好棋在哪儿？"],
+ ["mo","毕业小比赛！热身题加一盘完整对局，证书在终点等你！"]];
+var LINES={
+ correct:["Yes! 就是这一步！","对啦对啦，你的眼睛越来越亮了！","Nice! 这手棋下得真漂亮。","哇，你自己找到的！我都要鼓掌了。","没错！棋盘都为你闪了一下。"],
+ capture:["嘿嘿，吃到啦！这颗子没气啦，提走提走！","提子成功！你下手又快又准。","抓住了！对方的气被你堵完啦。","漂亮的吃子！小墨最喜欢这一招了。"],
+ atari:["打吃！对方只剩一口气，跑不掉啦。","嘿嘿，他只剩一口气了，看他往哪儿跑！","Atari! 就差最后一口气，你算得真准。"],
+ save:["救回来啦！气一下子变多了。","别急数气，你数对了，棋活啦！","好险好险，你把伙伴救出来了。","这一步真冷静，像小雪一样聪明。"],
+ connect:["连上啦！手拉手，气共享，变强壮了。","连接成功！现在你们是一家人了。","好棋！连自己、断对方，一举两得。"],
+ life:["两个眼睛，活棋啦！谁也吃不掉。","找到活路了，你的小侦探眼睛真厉害。","安全啦！这块棋可以安心睡觉了。"],
+ wrong:["哎呀，差一点点！看看发光的地方～","嘿嘿，这一步棋子会迷路哦，再试一次！","没关系没关系，高手也常常先想错。换个角度看看？","唔……这颗子好像不太舒服。再想一想它的气。"],
+ wrong2:["我给你一个小秘密：盯住亮光附近，那里有好棋。","来，跟着我的手指看——答案就在亮光边上。","别急，先数一数气，答案自己会跳出来。"],
+ hint:["让我想想……嗯，提示在下面啦。","小声告诉你一个方向，别告诉小墨哦。","嗯嗯，我闻到好棋的味道了，看提示！"],
+ challenge:["小挑战通过！你比刚才又厉害了一点点。","Wow! 挑战成功，星星在向你招手！","太棒了！这一关也被你攻下啦。"],
+ celebrate:["完成啦！你看，棋盘上的星星都亮起来了。","一课完成！小墨小雪为你跳支舞！","太厉害了！下一课的大门已经打开啦。","你做到了！把今天的本领装进口袋，继续出发！"],
+ home:["棋盘已经摆好啦，就等你落子。","今天也来下一手吧，一小步也是进步。","小墨小雪都在这儿，陪你慢慢变强。"]};
+var HOOKS_EN=[
+"Hey! A new Go player! Today we dive into the little universe of the board and see where stones stand.",
+"Shh — listen, the stones are breathing. This lesson we count how many liberties each stone has.",
+"Hee hee, today we capture! No liberties, and a stone gets lifted off. Get your fingers ready!",
+"Don't panic in atari. Run, connect, or capture back — there's always a road. I'll help you find it.",
+"Hold hands and you're stronger! Today we connect — and secretly cut the other side. Hee hee.",
+"Some points are forbidden, and some stones can't be taken straight back. The secret of ko, revealed today.",
+"Fence the land, fence the land! Corners are treasure: corners first, then sides, then the centre!",
+"Want your stones to live a long, long life? The secret is two little eyes. Come, I'll show you.",
+"Detective time! A ladder is like a slide, chasing stones all the way to the edge. So fun!",
+"Use everything you've learned and finish a real game with me. Five more little adventures after this!",
+"Beauty contest for shapes! Tiger's mouth or bamboo joint — which is cooler? Empty triangle, no mischief!",
+"Golden corners, silver sides, grassy center — say it three times and you'll know where to play first.",
+"Playing a stronger player? No fear! Set the handicap stones and say it loud: please teach me!",
+"Detectives, gather round. Reviewing isn't blame — it's hunting for clues. Where's the good move?",
+"Graduation tournament! Warm-up puzzles plus one full game — a certificate waits at the finish!"];
+var LINES_EN={
+ correct:["Yes! That's the move!","Right, right! Your eyes are getting sharper!","Nice! What a beautiful move.","Wow, you found it yourself! I'm clapping for you.","Exactly! The whole board just sparkled for you."],
+ capture:["Hee hee, captured! No liberties left — off it goes!","Capture! Fast and accurate.","Got it! You filled every last liberty.","Beautiful capture! Xiǎomò loves this trick."],
+ atari:["Atari! Only one liberty left — no escape!","Hee hee, one liberty left. Where can it run?","Atari! One liberty to go — you counted perfectly."],
+ save:["Saved! Look how many liberties it has now.","Count the liberties calmly — you counted right, and the stone lives!","Phew! You rescued your teammate.","So calm and clever, just like Xiǎoxuě."],
+ connect:["Connected! Holding hands, sharing liberties, stronger together.","Connected! Now you're one family.","Great move! Connect yours and cut theirs — two birds, one stone."],
+ life:["Two eyes — alive! Nobody can capture this group.","You found the way to live, little detective.","Safe now! This group can sleep peacefully."],
+ wrong:["Oops, so close! Look at the glowing spot~","Hee hee, that stone would get lost. Try again!","It's okay, it's okay — even strong players think wrong first. Look from another angle?","Hmm… that stone doesn't look comfortable. Think about its liberties again."],
+ wrong2:["A little secret: stare near the glow — there's a good move there.","Come, follow my finger — the answer is right by the glowing spot.","Take your time and count the liberties. The answer will jump out by itself."],
+ hint:["Let me think… mm, the hint is below.","I'll whisper you a direction — don't tell Xiǎomò.","Mm-hmm, I smell a good move. Check the hint!"],
+ challenge:["Mini challenge cleared! You're a little stronger than a moment ago.","Wow! Challenge complete — the stars are waving at you!","Amazing! You conquered this level too."],
+ celebrate:["Finished! Look, the stars on the board are lighting up.","Lesson complete! Xiǎomò and Xiǎoxuě dance for you!","So impressive! The door to the next lesson is open.","You did it! Put today's new skill in your pocket and keep going!"],
+ home:["The board is set — just waiting for your stone.","Play one move today. A small step is still progress.","Xiǎomò and Xiǎoxuě are here, growing stronger with you."]};
+function pickLine(key){var pool=LINES[key]||LINES.correct;
+ var n=progress.lines[key]||0;progress.lines[key]=n+1;save();
+ var en=(LINES_EN[key]||LINES_EN.correct)[n%pool.length];
+ return bi(pool[n%pool.length],en)}
+function coachBubble(who,line,mood){return '<div class="speech coach-line show">'
+ +coachSVG(who,mood||"")+'<div class="bubble '+who+'"><span class="who">'
+ +coachName(who,true)+'</span><br>'+line+'</div></div>'}
+function reducedMotion(){try{return window.matchMedia("(prefers-reduced-motion: reduce)").matches}catch(e){return false}}
+function xpPop(n,anchor){if(!n)return;var d=document.createElement("div");d.className="xp-pop";
+ d.textContent="+"+n+" XP ★";
+ var x=window.innerWidth/2,y=window.innerHeight/2;
+ if(anchor&&anchor.getBoundingClientRect){var r=anchor.getBoundingClientRect();x=r.left+r.width/2-40;y=Math.max(70,r.top-10)}
+ d.style.left=x+"px";d.style.top=y+"px";document.body.appendChild(d);
+ setTimeout(function(){d.remove()},1300)}
+function confettiBurst(n){if(reducedMotion())return;
+ var box=document.createElement("div");box.className="confetti";box.setAttribute("aria-hidden","true");
+ var colors=["#7fc8d8","#f2c94c","#e8837a","#5aa469","#4a90c4","#fff3d7"];
+ for(var i=0;i<(n||42);i++){var c=document.createElement("i");
+  c.style.left=(Math.random()*100)+"vw";c.style.background=colors[i%colors.length];
+  c.style.animationDuration=(1.7+Math.random()*1.4)+"s";c.style.animationDelay=(Math.random()*.45)+"s";
+  c.style.transform="rotate("+(Math.random()*360)+"deg)";box.appendChild(c)}
+ document.body.appendChild(box);setTimeout(function(){box.remove()},3800)}
+/* soft WebAudio sounds, created on first user gesture */
+var audioCtx=null;
+function ensureAudio(){if(!progress.sound)return null;
+ try{if(!audioCtx){var AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;audioCtx=new AC()}
+  if(audioCtx.state==="suspended")audioCtx.resume();return audioCtx}catch(e){return null}}
+function tone(freq,t0,dur,type,vol){var ctx=ensureAudio();if(!ctx)return;
+ var o=ctx.createOscillator(),g=ctx.createGain();o.type=type||"sine";o.frequency.value=freq;
+ g.gain.setValueAtTime(0.0001,ctx.currentTime+t0);
+ g.gain.exponentialRampToValueAtTime(vol||0.045,ctx.currentTime+t0+0.02);
+ g.gain.exponentialRampToValueAtTime(0.0001,ctx.currentTime+t0+dur);
+ o.connect(g);g.connect(ctx.destination);o.start(ctx.currentTime+t0);o.stop(ctx.currentTime+t0+dur+0.05)}
+function playSound(kind){if(!progress.sound)return;
+ if(kind==="pop"){tone(520,0,.12,"sine",.05);tone(300,.02,.1,"triangle",.035)}
+ else if(kind==="correct"){tone(659,0,.16,"sine",.045);tone(880,.11,.22,"sine",.045)}
+ else if(kind==="wrong"){tone(262,0,.18,"triangle",.03)}
+ else if(kind==="fanfare"){tone(523,0,.18,"triangle",.05);tone(659,.14,.18,"triangle",.05);
+  tone(784,.28,.2,"triangle",.05);tone(1047,.42,.34,"sine",.05)}
+ else if(kind==="badge"){tone(784,0,.15,"sine",.045);tone(1047,.12,.28,"sine",.045)}}
+document.addEventListener("pointerdown",function(){ensureAudio()},{once:true});
+/* badges */
+var BADGES=[
+ {id:"first",mark:"子",name:"第一颗子",en:"First Stone",desc:"答对第一道题"},
+ {id:"capture",mark:"吃",name:"吃子小高手",en:"Capture Star",desc:"完成第 3 课「吃子」"},
+ {id:"streak5",mark:"连",name:"连对 5 题",en:"Five in a Row",desc:"连续答对 5 道题"},
+ {id:"lesson3",mark:"三",name:"小小棋手",en:"3 Lessons",desc:"完成 3 课"},
+ {id:"lesson5",mark:"五",name:"棋盘探险家",en:"5 Lessons",desc:"完成 5 课"},
+ {id:"bank12",mark:"闯",name:"闯关达人",en:"Puzzle Explorer",desc:"题库完成 12 题"},
+ {id:"firstwin",mark:"胜",name:"首胜纪念",en:"First Win",desc:"吃子大作战或对弈获胜"},
+ {id:"shape",mark:"形",name:"棋形小达人",en:"Shape Star",desc:"完成第 11 课「棋形之美」"},
+ {id:"review",mark:"盘",name:"复盘小侦探",en:"Review Detective",desc:"完成第 14 课「复盘小侦探」"},
+ {id:"graduate",mark:"棋",name:"毕业棋手",en:"Graduate Player",desc:"完成第一级全部 15 课"}];
+var BADGE_DESC_EN={first:"Answer your first puzzle correctly",capture:"Finish Lesson 3, Capture",
+ streak5:"Answer 5 puzzles correctly in a row",lesson3:"Finish 3 lessons",lesson5:"Finish 5 lessons",
+ bank12:"Finish 12 puzzle-bank puzzles",firstwin:"Win at First Capture or a full game",graduate:"Finish all 15 lessons of Level 1",shape:"Finish Lesson 11, The Beauty of Shape",review:"Finish Lesson 14, Review Detective"};
+var toastQueue=[],toastBusy=false;
+function awardBadge(id){if(progress.badges.indexOf(id)>=0)return false;
+ progress.badges.push(id);save();
+ var b=BADGES.filter(function(x){return x.id===id})[0];if(!b)return true;
+ toastQueue.push(b);showNextToast();return true}
+function showNextToast(){if(toastBusy||!toastQueue.length)return;toastBusy=true;
+ var b=toastQueue.shift();
+ var t=document.createElement("button");t.className="badge-toast";t.setAttribute("aria-live","polite");
+ t.innerHTML='<span class="badge-medal">'+b.mark+'</span><span><b>'+T("新徽章："+b.name,"New badge: "+b.en)+'</b>'
+  +'<span>'+bi(b.desc+"。太棒啦！",BADGE_DESC_EN[b.id]+". Wonderful!")+'</span></span>';
+ document.body.appendChild(t);playSound("badge");
+ requestAnimationFrame(function(){t.classList.add("show")});
+ var done=false;function close(){if(done)return;done=true;t.classList.remove("show");
+  setTimeout(function(){t.remove();toastBusy=false;showNextToast()},480)}
+ t.addEventListener("click",close);setTimeout(close,3800)}
+function checkBadges(){var done=Object.keys(progress.stars).length;
+ if(progress.stars[3])awardBadge("capture");
+ if(done>=3)awardBadge("lesson3");
+ if(done>=5)awardBadge("lesson5");
+ if(progress.stars[11])awardBadge("shape");
+ if(progress.stars[14])awardBadge("review");
+ if(done>=15)awardBadge("graduate");
+ if(progress.bankDone.length>=12)awardBadge("bank12");
+ if(progress.correctStreak>=5)awardBadge("streak5")}
+function badgeShelfHTML(){return '<h2 class="sec">'+T("我的徽章","My Badges")+'</h2>'
+ +'<p class="sec-sub">'+bi("已经拿到 "+progress.badges.length+" / "+BADGES.length+" 枚。慢慢来，每一枚都算数。",
+   "You have "+progress.badges.length+" of "+BADGES.length+" badges. Take your time — every one counts.")+'</p>'
+ +'<div class="badge-shelf">'+BADGES.map(function(b){
+   var got=progress.badges.indexOf(b.id)>=0;
+   return '<div class="badge-card'+(got?"":" locked")+'"><div class="badge-medal">'+(got?b.mark:"？")+'</div>'
+    +'<h4>'+T(b.name,b.en)+'</h4><p>'+bi(b.desc,BADGE_DESC_EN[b.id])+'</p></div>'}).join("")+'</div>'}
+var LEARNED=["棋子站在交叉点上，黑棋先下，一人一手。",
+ "气是棋子上下左右的空点：中间 4 口、边上 3 口、角上 2 口。",
+ "气被堵完，棋子就被提走——这就是吃子。",
+ "只剩一口气叫打吃；逃跑、连接、反吃都能救棋。",
+ "连接共享气，切断让对方分家。",
+ "禁入点不能下；劫不能马上提回来，要先去别处。",
+ "先占角、再占边，围住的空点就是地。",
+ "两个真眼的棋活得稳稳的，谁也吃不掉。",
+ "征子、枷和对杀：先看清方向，再动手。",
+ "停一手结束对局，数地加提子，白棋有贴目。",
+ "好棋形结实省力：虎口、竹节好，空三角笨。",
+ "金角银边草肚皮：开局先占角，再占边。",
+ "让子让对局公平又开心；请指教，谢谢。",
+ "复盘找一步好棋、一步可改进的棋。",
+ "完成第一级 15 周！毕业是新的开始。"];
+
+var LEARNED_EN=["Stones stand on intersections. Black plays first, one stone at a time.",
+"Liberties are the empty points next to a stone: 4 in the middle, 3 on the edge, 2 in the corner.",
+"When liberties run out, stones are captured and lifted off.",
+"One liberty left is atari; run, connect, or capture back to save your stones.",
+"Connecting shares liberties; cutting splits the opponent apart.",
+"Forbidden points are not allowed; in a ko you can't capture straight back — play elsewhere first.",
+"Take corners first, then sides. Surrounded empty points are territory.",
+"A group with two real eyes lives safely and can never be captured.",
+"Ladders, nets and capturing races: see the direction first, then play.",
+"Pass to end the game; count territory plus captures, and White gets komi.",
+"Good shapes — tiger's mouth and bamboo joint — are strong; avoid the clumsy empty triangle.",
+"Golden corners, silver sides, grassy center: corners first in the opening.",
+"Handicap stones make games fair and fun; say please teach me, and thank you.",
+"Reviewing finds one good move and one move to improve — losing teaches too.",
+"You finished Level 1: 15 weeks of Go. Graduation is a beginning!"];
+function renderStats(){$("stats").innerHTML=
+ '<span class="stat">⭐ '+T("星星","Stars")+' <span class="n">'+totalStars()+' / 45</span></span>'
+ +'<span class="stat">✦ XP <span class="n">'+progress.xp+'</span></span>'
+ +'<span class="stat">🔥 '+T("连续学习","Day streak")+' <span class="n">'+(progress.streak||1)+' '+T("天","days")+'</span></span>'
+ +'<span class="stat">'+T("题库","Puzzles")+' <span class="n">'+progress.bankDone.length+' / '+BANK.length+'</span></span>'
+ +'<span class="stat">'+T("课程","Lessons")+' <span class="n">'+Object.keys(progress.stars).length+' / 15</span></span>'
+ +'<button class="stat sound-btn" id="soundToggle" aria-pressed="'+!!progress.sound+'">'
+ +(progress.sound?"🔊 "+T("音效开","Sound on"):"🔇 "+T("音效关","Sound off"))+'</button>';
+ var sb=$("soundToggle");if(sb)sb.addEventListener("click",function(){
+  progress.sound=!progress.sound;save();renderStats();if(progress.sound)playSound("correct")})}
+document.documentElement.lang=(LANG()==="en"?"en":"zh-CN");
+renderHero();renderCoaches();renderStats();renderLangSwitches();
+
+/* ===== Board renderer (SVG) ===== */
+function hoshi(s){if(s===9)return[[2,2],[6,2],[4,4],[2,6],[6,6]];
+ if(s===13)return[[3,3],[9,3],[6,6],[3,9],[9,9]];
+ if(s===19)return[[3,3],[9,3],[15,3],[3,9],[9,9],[15,9],[3,15],[9,15],[15,15]];
+ if(s===5)return[[2,2]];return[]}
+function boardSVG(st,opts){opts=opts||{};var s=st.size,b=st.board;
+ var pad=34,cell=56,W=pad*2+cell*(s-1);
+ function X(x){return pad+x*cell}function Y(y){return pad+y*cell}
+ var h='<svg viewBox="0 0 '+W+' '+W+'" role="img" aria-label="'+Tp(s+" 路围棋棋盘",s+"-line Go board")+'">';
+ h+='<defs><radialGradient id="sB" cx="35%" cy="30%"><stop offset="0%" stop-color="#7d939e"/><stop offset="55%" stop-color="#2c424e"/><stop offset="100%" stop-color="#101d24"/></radialGradient>'
+   +'<radialGradient id="sW" cx="35%" cy="30%"><stop offset="0%" stop-color="#ffffff"/><stop offset="70%" stop-color="#eef5f7"/><stop offset="100%" stop-color="#c3d6dd"/></radialGradient></defs>';
+ for(var i=0;i<s;i++){h+='<line x1="'+X(0)+'" y1="'+Y(i)+'" x2="'+X(s-1)+'" y2="'+Y(i)+'" stroke="#8a5a24" stroke-width="'+(i===0||i===s-1?2.4:1.4)+'"/>'
+   +'<line x1="'+X(i)+'" y1="'+Y(0)+'" x2="'+X(i)+'" y2="'+Y(s-1)+'" stroke="#8a5a24" stroke-width="'+(i===0||i===s-1?2.4:1.4)+'"/>'}
+ hoshi(s).forEach(function(p){h+='<circle cx="'+X(p[0])+'" cy="'+Y(p[1])+'" r="5" fill="#8a5a24"/>'});
+ if(opts.territory){for(var y=0;y<s;y++)for(var x=0;x<s;x++){var o=opts.territory[GoEngine.idx(s,x,y)];
+  if(o)h+='<rect x="'+(X(x)-11)+'" y="'+(Y(y)-11)+'" width="22" height="22" rx="5" fill="'+(o===1?"#23404d":"#ffffff")+'" opacity=".8" stroke="#8a5a24"/>'}}
+ (opts.liberties||[]).forEach(function(p){
+  h+='<circle cx="'+X(p[0])+'" cy="'+Y(p[1])+'" r="10" fill="#5aa469" opacity=".85"/><circle cx="'+X(p[0])+'" cy="'+Y(p[1])+'" r="4" fill="#fff"/>'});
+ (opts.marks||[]).forEach(function(p){
+  h+='<circle cx="'+X(p[0])+'" cy="'+Y(p[1])+'" r="17" fill="none" stroke="#e8837a" stroke-width="4"><animate attributeName="r" values="14;19;14" dur="1.4s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;.45;1" dur="1.4s" repeatCount="indefinite"/></circle>'});
+ (opts.picked||[]).forEach(function(p){
+  h+='<circle cx="'+X(p[0])+'" cy="'+Y(p[1])+'" r="13" fill="#f2c94c" stroke="#b8860b" stroke-width="3"/><path d="M'+(X(p[0])-6)+' '+Y(p[1])+' l4 5 l8 -10" fill="none" stroke="#6b4a08" stroke-width="3.4" stroke-linecap="round"/>'});
+ for(var yy=0;yy<s;yy++)for(var xx=0;xx<s;xx++){var v=b[GoEngine.idx(s,xx,yy)];if(!v)continue;
+  var isDead=opts.dead&&opts.dead[GoEngine.idx(s,xx,yy)];
+  h+='<circle cx="'+X(xx)+'" cy="'+(Y(yy)+3)+'" r="'+(cell*0.46)+'" fill="rgba(90,55,10,.28)"'+(isDead?' opacity=".4"':'')+'/>'
+    +'<circle cx="'+X(xx)+'" cy="'+Y(yy)+'" r="'+(cell*0.46)+'" fill="url(#'+(v===1?"sB":"sW")+')" stroke="'+(v===1?"#0c161c":"#a9c4cd")+'" stroke-width="1.6"'+(isDead?' opacity=".45"':'')+'/>';
+  if(isDead){var d=cell*0.24;
+   h+='<path d="M'+(X(xx)-d)+' '+(Y(yy)-d)+' L'+(X(xx)+d)+' '+(Y(yy)+d)+' M'+(X(xx)+d)+' '+(Y(yy)-d)+' L'+(X(xx)-d)+' '+(Y(yy)+d)+'" stroke="#d64541" stroke-width="5" stroke-linecap="round"/>'}
+  if(opts.last&&opts.last[0]===xx&&opts.last[1]===yy&&!isDead)
+   h+='<circle cx="'+X(xx)+'" cy="'+Y(yy)+'" r="7" fill="none" stroke="#e8837a" stroke-width="3.4"/>'}
+ if(opts.clickable){for(var cy=0;cy<s;cy++)for(var cx=0;cx<s;cx++)
+  h+='<circle class="pt" data-x="'+cx+'" data-y="'+cy+'" cx="'+X(cx)+'" cy="'+Y(cy)+'" r="'+(cell*0.5)+'" fill="transparent"><title>'+(cx+1)+','+(cy+1)+'</title></circle>'}
+ h+='</svg>';return h}
+function mountBoard(el,st,opts,onTap){el.innerHTML='<div class="board">'+boardSVG(st,opts)+'</div>';
+ if(onTap)el.querySelectorAll(".pt").forEach(function(c){
+  c.addEventListener("click",function(){onTap(+c.dataset.x,+c.dataset.y)})})}
+function stateFromRows(rows,play,ko){var p=GoEngine.parse(rows);
+ return{size:p.size,board:p.board,turn:play||1,captures:{1:0,2:0},prevHash:null,koForbid:ko||null,passes:0,last:null}}
+function feedback(el,kind,html){el.className="feedback show "+kind;el.innerHTML=html}
+/* ===== Home ===== */
+var app=$("app");
+function starsHTML(n){var h='<span class="stars">';for(var i=0;i<3;i++)h+=i<n?"★":'<span class="off">★</span>';return h+"</span>"}
+function iconSVG(kind){var p={play:'<circle cx="14" cy="14" r="9" fill="#2c424e"/><circle cx="32" cy="32" r="9" fill="#fff" stroke="#a9c4cd" stroke-width="2"/>',
+ capture:'<circle cx="23" cy="23" r="13" fill="none" stroke="#d97706" stroke-width="4"/><circle cx="23" cy="23" r="5" fill="#e8837a"/>',
+ puzzle:'<rect x="8" y="8" width="13" height="13" rx="3" fill="#4a90c4"/><rect x="25" y="8" width="13" height="13" rx="3" fill="#bfe6f2"/><rect x="8" y="25" width="13" height="13" rx="3" fill="#bfe6f2"/><rect x="25" y="25" width="13" height="13" rx="3" fill="#4a90c4"/>',
+ phil:'<path d="M23 8 C14 14 10 22 23 38 C36 22 32 14 23 8Z" fill="#5aa469"/>',
+ book:'<path d="M10 8 h22 a4 4 0 0 1 4 4 v26 H14 a4 4 0 0 1-4-4Z" fill="#7fc8d8"/><path d="M10 32 a4 4 0 0 1 4-4 h22" fill="none" stroke="#2e5a6b" stroke-width="3"/>'};
+ return '<svg width="46" height="46" viewBox="0 0 46 46" aria-hidden="true">'+p[kind]+'</svg>'}
+function goHome(){rerenderCurrent=goHome;window.scrollTo(0,0);renderStats();renderLangSwitches();
+ var doneCount=Object.keys(progress.stars).length;
+ var cur=LESSONS.findIndex(function(l){return !progress.stars[l.id]});
+ var h='<h2 class="sec">'+T("学习之路 · 第一级","Learning Path · Level 1")+'</h2>'
+  +'<p class="sec-sub">'+bi("第一级 15 周、15 课，正好一个学期。每周一课约 15–25 分钟：听故事、看演示、动手做题、想一想。"
+    +(doneCount?" 已经完成 "+doneCount+" 课，继续加油！":" 从第 1 周开始吧！"),
+    "Level 1 is 15 weeks and 15 lessons — one school semester. One lesson a week, about 15–25 minutes: a story, a demo, puzzles to try, and a moment to think."
+    +(doneCount?" You have finished "+doneCount+" lesson"+(doneCount>1?"s":"")+" — keep going!":" Start with Week 1!"))+'</p>'
+  +'<div class="progressbar" aria-label="'+Tp("学习进度","Learning progress")+'"><i style="width:'+(doneCount/15*100)+'%"></i></div>'
+  +'<p class="sec-sub">'+bi("已完成 <b>"+doneCount+" / 15</b> 课 · 星星 "+totalStars()+" / 45 · XP "+progress.xp
+    +(progress.streak>1?" · 已经连续学习 "+progress.streak+" 天啦，慢慢来就好。":""),
+    "<b>"+doneCount+" of 15</b> lessons done · Stars "+totalStars()+" / 45 · XP "+progress.xp
+    +(progress.streak>1?" · "+progress.streak+" days in a row — nice and steady.":""))+'</p>'
+  +'<div class="home-coach">'+coachBubble(doneCount%2?"xue":"mo",
+     doneCount>=15?bi("第一级 15 周全走完啦！你已经是毕业棋手了，去下一盘真正的棋吧！","All 15 weeks of Level 1 done! You're a graduate player — go play a real game!")
+     :doneCount>=11?bi("进入最后五周啦，毕业比赛在前面等你！","Into the final five weeks — the graduation tournament is ahead!")
+     :doneCount>=8?bi("已经走完一半多啦，棋盘在向你招手！","More than halfway there — the board is waving at you!")
+     :doneCount>=1?bi("你已经出发啦！下一课在前面等你，不着急。","You're on your way! The next lesson is waiting — no hurry.")
+     :pickLine("home"),"")+'</div>'
+  +'<div class="path">';
+ LESSONS.forEach(function(l,i){var st=progress.stars[l.id]||0,un=lessonUnlocked(i);
+  h+='<div class="node-row"><button class="node '+(st?"done":"")+(i===cur?" current":"")+'" data-lesson="'+i+'" '+(un?"":"disabled")+'>'
+   +'<span class="badge">'+(st?"✓":l.id)+'</span><span><h3>'+(LANG()==="en"?"Week "+l.id+" · "+l.en:"第 "+l.id+" 周 · "+l.title)+'</h3>'
+   +'<p>'+(LANG()==="zh"?l.en+"<br>":LANG()==="bi"?'<span class="en-sub">'+l.en+'</span>':"")+l.term+'</p>'
+   +(st?starsHTML(st):(un?'<span class="lock" style="color:#d97706">▶ '+T("开始这一课","Start this lesson")+'</span>':'<span class="lock">🔒 '+T("先完成上一课","Finish the lesson before first")+'</span>'))
+   +'</span></button></div>'});
+ h+='</div><div class="toggle-row"><label><input type="checkbox" id="teacherMode" '+(progress.teacher?"checked":"")
+  +'> '+T("老师模式：全部课程解锁","Teacher mode: unlock all lessons")+'</label></div>';
+ h+=yearMapHTML();
+ h+='<h2 class="sec">'+T("自由探索","Explore")+'</h2><p class="sec-sub">'
+  +bi("学累了就来玩一局，或者翻翻棋理小卡片。","Tired of lessons? Play a game, or flip through the philosophy cards.")+'</p><div class="entries">'
+  +'<button class="entry e1" data-go="play"><span class="ic">'+iconSVG("play")+'</span><h3>'+T("自由对弈","Free Play")+'<small>FREE PLAY</small></h3><p>'+bi("5 路 / 9 路 / 13 路，和机器人下，或双人同屏。","5, 9 or 13 lines — play the robot, or two players on one screen.")+'</p></button>'
+  +'<button class="entry e2" data-go="capture"><span class="ic">'+iconSVG("capture")+'</span><h3>'+T("吃子大作战","First Capture")+'<small>FIRST CAPTURE</small></h3><p>'+bi("先吃到约定颗数就赢，适合刚入门的小棋手。","First to capture the agreed number of stones wins — perfect for brand-new players.")+'</p></button>'
+  +'<button class="entry e3" data-go="bank"><span class="ic">'+iconSVG("puzzle")+'</span><h3>'+T("闯关题库","Puzzle Bank")+'<small>PUZZLES · '+BANK.length+'</small></h3><p>'+bi("吃子、打吃、连接、死活、征子……一题一题闯。","Capture, atari, connect, life and death, ladders… one puzzle at a time.")+'</p></button>'
+  +'<button class="entry e4" data-go="phil"><span class="ic">'+iconSVG("phil")+'</span><h3>'+T("棋理小卡片","Go Philosophy Cards")+'<small>PHILOSOPHY</small></h3><p>'+bi("气、放下、手谈……棋盘里的人生智慧。","Liberties, letting go, hand talk… life wisdom from the board.")+'</p></button>'
+  +'<button class="entry e5" data-go="gloss"><span class="ic">'+iconSVG("book")+'</span><h3>'+T("术语表","Glossary")+'<small>GLOSSARY</small></h3><p>'+bi("中英文对照，拼音也标好了。","Chinese and English side by side, with pinyin.")+'</p></button>'
+  +'</div>';
+ h+=badgeShelfHTML();
+ h+=footerHTML();
+ app.innerHTML=h;
+ app.querySelectorAll("[data-lesson]").forEach(function(b){
+  b.addEventListener("click",function(){startLesson(+b.dataset.lesson)})});
+ app.querySelectorAll("[data-go]").forEach(function(b){
+  b.addEventListener("click",function(){({play:function(){showGame("free")},capture:function(){showGame("capture")},
+   bank:showBank,phil:showPhil,gloss:showGloss})[b.dataset.go]()})});
+ $("teacherMode").addEventListener("change",function(e){progress.teacher=e.target.checked;save();goHome()});
+}
+
+function yearMapHTML(){
+ var cards=[
+  {cls:"",t:"第一级 · 认识棋盘",en:"Level 1 · Meet the Board",w:"15 周 · Weeks 1–15",
+   p:"规则、气、吃子、围地、眼、棋形、让子、复盘，最后毕业小比赛。现在就可以学！",
+   pe:"Rules, liberties, capture, territory, eyes, shape, handicap games, reviewing — and a graduation tournament. Ready to play now!"},
+  {cls:"soon",t:"第二级 · 学会战斗",en:"Level 2 · Learn to Fight",w:"15 周 · Weeks 16–30",
+   p:"吃子技巧进阶、死活入门、布局常识、13 路棋盘、形势判断。敬请期待。",
+   pe:"Capture techniques, life-and-death basics, opening ideas, the 13-line board, judging positions. Coming soon."},
+  {cls:"soon",t:"第三级 · 走向棋手",en:"Level 3 · Become a Player",w:"15 周 · Weeks 31–45",
+   p:"19 路棋盘、布局与方向、攻防厚薄、官子、名局故事、线上对弈。敬请期待。",
+   pe:"The 19-line board, opening direction, attack and defense, endgame, famous-game stories, playing online. Coming soon."},
+  {cls:"holiday",t:"假期挑战",en:"Holiday Challenges",w:"7 周 · 7 weeks",
+   p:"题库闯关、棋理卡阅读、和家人下一局。45 周上课 + 7 周假期，正好一年 52 周！",
+   pe:"Puzzle quests, philosophy-card reading, and a game with family. 45 weeks of lessons + 7 holiday weeks = a 52-week year!"}];
+ return '<h2 class="sec">'+T("一年围棋地图","A Year of Go")+'</h2>'
+  +'<p class="sec-sub">'+bi("三级、45 周上课，加上 7 周假期挑战，正好一年 52 周。第一级已经开放，第二、三级敬请期待。",
+   "Three levels, 45 weeks of lessons plus 7 holiday-challenge weeks — a full 52-week year. Level 1 is open now; Levels 2 and 3 are coming soon.")+'</p>'
+  +'<div class="year-map">'+cards.map(function(c){
+    return '<div class="year-card '+c.cls+'"><h3>'+T(c.t,c.en)+'</h3><div class="weeks">'+c.w+'</div>'
+     +'<p>'+bi(c.p,c.pe)+'</p></div>'}).join("")+'</div>'}
+function footerHTML(){return '<p class="footer">'
+ +bi("小小棋盘大世界 · Weiqi Go Quest —— 黑白之间，自有天地。落子无悔，步步向前。",
+   "Go Quest — between black and white, a whole world. No take-backs; step by step, forward.")
+ +'<br>'+bi('继续探索：<a href="https://www.agfGo.org/learn-and-play" target="_blank" rel="noopener">Kids Go Server</a> · <a href="https://www.agfgo.org/more/go-servers" target="_blank" rel="noopener">KGS 等对弈平台</a>',
+   'Keep exploring: <a href="https://www.agfGo.org/learn-and-play" target="_blank" rel="noopener">Kids Go Server</a> · <a href="https://www.agfgo.org/more/go-servers" target="_blank" rel="noopener">KGS &amp; more places to play</a>')
+ +'</p>'}
+function topbar(title,en){return '<div class="topbar"><button class="back" id="backBtn">← '+T("返回首页","Home")+'</button>'
+ +'<h2>'+(LANG()==="en"&&en?en:title)+'</h2><span class="en">'+(LANG()==="en"?title:(en||""))+'</span>'
+ +'<span class="lang-switch"></span></div>'}
+function wireBack(){$("backBtn").addEventListener("click",goHome);renderLangSwitches()}
+/* ===== Lesson flow: story -> demo -> puzzles -> challenge -> philosophy ===== */
+function startLesson(i){var L=LESSONS[i];rerenderCurrent=function(){startLesson(i)};window.scrollTo(0,0);
+ var steps=[["故事","Story"],["演示","Demo"],["练习","Practice"],["小挑战","Mini Challenge"],["棋理","Philosophy"]];
+ var h=topbar("第 "+L.id+" 周 · "+L.title,"Week "+L.id+" · "+L.en)
+  +'<p><span class="term-tag">'+L.term+'</span></p>'
+  +'<div class="progressbar"><i id="lessonBar" style="width:10%"></i></div>'
+  +'<p class="sec-sub" id="stepLabel"></p><div id="lessonBody"></div>';
+ app.innerHTML=h;wireBack();
+ var mistakes=0;
+ function setStep(n){$("lessonBar").style.width=((n+1)/steps.length*100)+"%";
+  $("stepLabel").innerHTML=T("第 "+(n+1)+" 步 / 共 "+steps.length+" 步 · "+steps[n][0],
+   "Step "+(n+1)+" of "+steps.length+" · "+steps[n][1])}
+ /* 1 story */
+ setStep(0);
+ var hook=HOOKS[i]||["mo","新的一课开始啦！"];
+ $("lessonBody").innerHTML='<div class="card">'
+  +coachBubble(hook[0],bi(hook[1],HOOKS_EN[i]||"A new lesson begins!"),"happy")
+  +'<div style="height:14px"></div>'
+  +L.story.map(function(s){
+   return '<div class="speech" style="margin-bottom:14px">'+coachSVG(s[0])
+    +'<div class="bubble"><span class="who">'+coachName(s[0])+'</span><br>'+bi(s[1],s[2])+'</div></div>'}).join("")
+  +'<div class="btnrow"><button class="btn sun" id="toDemo">'+T("看演示","Watch the demo")+' ▶</button></div></div>';
+ $("toDemo").addEventListener("click",demo);
+ function demo(){setStep(1);var di=0,timer=null;
+  $("lessonBody").innerHTML='<div class="card"><div class="board-flex"><div class="board-box" id="demoBoard"></div>'
+   +'<div class="side"><p class="prompt" id="demoCap"></p>'
+   +'<div class="btnrow"><button class="btn ghost" id="demoPrev">← '+T("上一步","Back")+'</button>'
+   +'<button class="btn" id="demoPlay">▶ '+T("自动播放","Auto-play")+'</button>'
+   +'<button class="btn ghost" id="demoNext">'+T("下一步","Next")+' →</button></div>'
+   +'<div class="btnrow"><button class="btn sun" id="toPuzzles">'+T("我懂了，去做题","Got it — to the puzzles")+' ▶</button></div>'
+   +'</div></div></div>';
+  function show(){var d=L.demo[di],st=stateFromRows(d[0],1);
+   var libs=d[3]?GoEngine.group(st.size,st.board,d[3][0],d[3][1]).libs:[];
+   mountBoard($("demoBoard"),st,{marks:d[2]||[],liberties:libs});
+   $("demoCap").innerHTML='<small>'+T("演示","Demo")+' '+(di+1)+' / '+L.demo.length+'</small>'+bi(d[1],d[4]);
+   $("demoPrev").disabled=di===0;$("demoNext").disabled=di===L.demo.length-1}
+  show();
+  $("demoPrev").addEventListener("click",function(){if(di>0){di--;show()}});
+  $("demoNext").addEventListener("click",function(){if(di<L.demo.length-1){di++;show()}});
+  $("demoPlay").addEventListener("click",function(){
+   if(timer){clearInterval(timer);timer=null;this.innerHTML="▶ "+T("自动播放","Auto-play");return}
+   this.innerHTML="⏸ "+T("暂停","Pause");var btn=this;
+   timer=setInterval(function(){if(di<L.demo.length-1){di++;show()}
+    else{clearInterval(timer);timer=null;btn.innerHTML="▶ "+T("自动播放","Auto-play")}},2200)});
+  $("toPuzzles").addEventListener("click",function(){if(timer)clearInterval(timer);puzzleSeq(0)});
+ }
+ function puzzleSeq(n){setStep(2);
+  if(n>=L.puzzles.length)return challenge();
+  runPuzzle(L.puzzles[n],{title:Tp("练习","Practice")+" "+(n+1)+" / "+L.puzzles.length,xp:5,
+   onMistake:function(){mistakes++},
+   onDone:function(){puzzleSeq(n+1)}})}
+ function challenge(){setStep(3);
+  runPuzzle(L.challenge,{title:Tp("小挑战","Mini Challenge"),challenge:true,xp:10,
+   onMistake:function(){mistakes++},
+   onDone:function(){philosophy()}})}
+ function philosophy(){setStep(4);var ph=PHILOSOPHY[L.phil];
+  $("lessonBody").innerHTML='<div class="card">'+philTogglesHTML()
+   +'<div class="phil" style="border-top-color:'+ph.c+';box-shadow:none;padding:6px">'
+   +philCardInner(ph,L.phil,Tp("棋理小卡片","Philosophy Card")+" · ")+'</div>'
+   +'<div class="btnrow"><button class="btn sun" id="finishLesson">'
+   +(L.id===15?T("开始毕业对局（9 路）","Start the graduation game (9 lines)")+' ▶'
+              :T("完成这一课","Finish this lesson")+' ★')+'</button></div></div>';
+  wirePhilButtons($("lessonBody"));wirePhilToggles($("lessonBody"),philosophy);
+  $("finishLesson").addEventListener("click",function(){
+   if(L.id===15){showGraduation(mistakes);return}
+   var stars=mistakes===0?3:(mistakes<=2?2:1);
+   var prev=progress.stars[L.id]||0;
+   if(stars>prev)progress.stars[L.id]=stars;
+   var earned=prev?5:30,xpBefore=progress.xp;
+   addXP(earned);save();checkBadges();
+   var next=LESSONS[i+1];
+   var starSpans="";for(var si=0;si<3;si++)starSpans+='<span'+(si<stars?'':' class="off"')+'>★</span>';
+   $("lessonBody").innerHTML='<div class="card center">'
+    +coachBubble(i%2?"xue":"mo",bi("<b>第 "+L.id+" 周「"+L.title+"」完成！</b>",
+        "<b>Week "+L.id+" “"+L.en+"” complete!</b>")
+      +" "+pickLine("celebrate")
+      +(mistakes===0?bi(" 一次全对，棋感很好！"," All correct first try — great Go sense!")
+                    :bi(" 错了也没关系，复盘就是进步。"," Mistakes are fine — reviewing is how we improve.")),"party")
+    +'<div class="big-stars" aria-label="'+Tp("得到 "+stars+" 颗星","You earned "+stars+" stars")+'">'+starSpans+'</div>'
+    +'<div class="xp-count">XP <span id="xpCount">'+xpBefore+'</span> <small>(+'+earned+')</small></div>'
+    +'<div class="recap">'+bi("这一课你学会了："+LEARNED[i],"In this lesson you learned: "+LEARNED_EN[i])+'</div>'
+    +'<div class="btnrow" style="justify-content:center">'
+    +(next?'<button class="btn sun" id="nextLesson" style="font-size:19px;padding:16px 34px">'
+        +(LANG()==="en"?"Next lesson: "+next.en:T("下一课："+next.title,"Next: "+next.en))+' →</button>'
+          :'<button class="btn sun" id="gradGame" style="font-size:19px;padding:16px 34px">'+T("去玩一局：毕业对局 9 路","Play a game: 9-line graduation match")+' →</button>')
+    +'<button class="btn ghost" id="backHome2">'+T("回地图","Back to map")+'</button></div></div>';
+   setStep(4);confettiBurst(46);playSound("fanfare");
+   (function(){var el=$("xpCount");if(!el)return;
+     if(reducedMotion()){el.textContent=progress.xp;return}
+     var t0=null;function tick(ts){if(!t0)t0=ts;var k=Math.min(1,(ts-t0)/900);
+       el.textContent=Math.round(xpBefore+earned*k);
+       if(k<1)requestAnimationFrame(tick)}requestAnimationFrame(tick)})();
+   if(next)$("nextLesson").addEventListener("click",function(){startLesson(i+1)});
+   else $("gradGame").addEventListener("click",function(){showGame("free",9)});
+   $("backHome2").addEventListener("click",goHome);
+  })}
+}
+
+
+/* ===== Scoring phase: auto-mark dead stones, tap to correct, confirm ===== */
+function scoreBreakdownHTML(sc){
+ return bi("<b>黑棋</b>：地 "+sc.territory[1]+" + 提子 "+sc.captures[1]
+   +(sc.deadCount[2]?"（含死子 "+sc.deadCount[2]+"）":"")+" = <b>"+sc.black+"</b><br>"
+   +"<b>白棋</b>：地 "+sc.territory[2]+" + 提子 "+sc.captures[2]
+   +(sc.deadCount[1]?"（含死子 "+sc.deadCount[1]+"）":"")+" + 贴目 6.5 = <b>"+sc.white+"</b><br>"
+   +(sc.winner===1?"<b>黑棋胜 "+sc.diff+" 目</b>":sc.winner===2?"<b>白棋胜 "+sc.diff+" 目</b>":"<b>平局</b>"),
+  "<b>Black</b>: territory "+sc.territory[1]+" + captures "+sc.captures[1]
+   +(sc.deadCount[2]?" (incl. "+sc.deadCount[2]+" dead)":"")+" = <b>"+sc.black+"</b><br>"
+   +"<b>White</b>: territory "+sc.territory[2]+" + captures "+sc.captures[2]
+   +(sc.deadCount[1]?" (incl. "+sc.deadCount[1]+" dead)":"")+" + komi 6.5 = <b>"+sc.white+"</b><br>"
+   +(sc.winner===1?"<b>Black wins by "+sc.diff+"</b>":sc.winner===2?"<b>White wins by "+sc.diff+"</b>":"<b>A draw</b>"))}
+function scoringController(panelId,hooks){
+ var active=false,dead={},preview=null;
+ function render(){var panel=$(panelId);if(!panel)return;
+  if(!active){panel.innerHTML="";return}
+  var nDead=Object.keys(dead).length;
+  panel.innerHTML='<div class="score-panel"><h3 style="margin:0 0 8px;color:var(--dai)">'
+   +T("数地确认","Confirm the count")+'</h3>'
+   +coachBubble("xue",bi("我把没气的<b>死子</b>标出来啦（打叉、变淡的）。点一下一整组棋，可以改成活棋或死棋，分数会马上变。复杂死活或双活拿不准时，就点一点手动改哦。",
+      "I marked the <b>dead stones</b> — faded, with an X. Tap a whole group to change it between dead and alive; the score updates right away. Tricky life-and-death or seki? Tap to fix it by hand."),"think")
+   +'<div class="preview">'+scoreBreakdownHTML(preview)+'</div>'
+   +'<p class="sec-sub">'+bi(nDead?"已标死子 "+nDead+" 颗，算作对方提子，空出来的点算地。":"没有自动标出的死子。如果有救不回来的棋，点它标成死子。",
+      nDead?nDead+" dead stone(s) marked — they count as captures, and their points become territory."
+           :"No dead stones marked automatically. If a group can't be saved, tap it to mark it dead.")+'</p>'
+   +'<div class="btnrow"><button class="btn sun" id="'+panelId+'Confirm">✓ '+T("确认数地","Confirm score")+'</button>'
+   +'<button class="btn ghost" id="'+panelId+'Continue">'+T("继续下棋","Keep playing")+'</button></div></div>';
+  $(panelId+"Confirm").addEventListener("click",function(){
+   var sc=preview;active=false;render();hooks.onConfirm(sc,dead)});
+  $(panelId+"Continue").addEventListener("click",function(){
+   active=false;dead={};preview=null;render();hooks.onContinue()})}
+ function update(){preview=GoEngine.scoreWithDead(hooks.state(),dead,6.5);
+  hooks.draw();render()}
+ return{
+  enter:function(){dead=GoEngine.detectDead(hooks.state());active=true;update()},
+  active:function(){return active},
+  dead:function(){return active?dead:null},
+  territory:function(){return active&&preview?preview.owner:null},
+  reset:function(){active=false;dead={};preview=null;render()},
+  tap:function(x,y){if(!active)return false;var st=hooks.state();
+   var v=st.board[GoEngine.idx(st.size,x,y)];if(!v)return true;
+   var g=GoEngine.group(st.size,st.board,x,y);
+   var isDead=!!dead[GoEngine.idx(st.size,x,y)];
+   g.stones.forEach(function(p){var i=GoEngine.idx(st.size,p[0],p[1]);
+    if(isDead)delete dead[i];else dead[i]=v});
+   playSound("pop");update();return true}}}
+
+/* ===== L15 graduation game (9x9 vs bot) + certificate ===== */
+function showGraduation(mistakes){
+ rerenderCurrent=function(){showGraduation(mistakes)};window.scrollTo(0,0);
+ document.body.classList.remove("has-cert");
+ app.innerHTML=topbar("毕业小比赛 · 毕业对局","Graduation Tournament · Final Game")
+ +'<div class="card"><div class="board-flex"><div class="board-box" id="gradBoard"></div>'
+ +'<div class="side">'
+ +coachBubble("mo",bi("毕业对局开始！你执黑，先占角、围地、做眼。输赢都庆祝，下完就是毕业棋手！",
+   "The graduation game begins! You play Black: take corners, surround territory, make eyes. Win or lose, we celebrate — finish the game and you graduate!"),"happy")
+ +'<p style="margin-top:14px"><span class="turn-pill" id="gradTurn"></span></p>'
+ +'<div class="score-line" id="gradCaps"></div>'
+ +'<div class="feedback" id="gradFb"></div><div id="gradScorePanel"></div>'
+ +'<div class="btnrow"><button class="btn ghost" id="gradUndo">↩ '+T("悔棋","Undo")+'</button>'
+ +'<button class="btn ghost" id="gradPass">'+T("停一手","Pass")+'</button>'
+ +'<button class="btn ghost" id="gradResign">'+T("认输","Resign")+'</button></div>'
+ +'<div class="btnrow"><button class="btn sun" id="gradCount">'+T("下完了，结束并数地","Finished — count the score")+'</button></div>'
+ +'<p class="sec-sub" style="margin-top:12px">'+bi("简化数法：围住的空点 + 提子，白棋贴目 6.5。数地时死子会自动标出来，点一下可以改，确认后才算分。",
+   "Simple scoring: surrounded empty points + captures, White komi 6.5. Dead stones are marked automatically — tap to correct them, then confirm.")+'</p>'
+ +'</div></div></div>';
+ wireBack();
+ var st={size:9,board:GoEngine.empty(9),turn:1,captures:{1:0,2:0},prevHash:null,koForbid:null,passes:0,last:null};
+ var history=[],over=false,territory=null,timer=null;
+ var scoring=scoringController("gradScorePanel",{
+  state:function(){return st},draw:function(){draw()},
+  onConfirm:function(sc){territory=sc.owner;finishWithScore(sc)},
+  onContinue:function(){st.passes=0;territory=null;draw();
+   feedback($("gradFb"),"info",bi("好，继续下！下完再点「结束并数地」。","Okay, keep playing! Tap “Finished — count the score” when you're done."));
+   if(st.turn===2)botTurn()}});
+ function draw(){mountBoard($("gradBoard"),st,{clickable:scoring.active()||(!over&&st.turn===1),
+   last:st.last,territory:scoring.active()?scoring.territory():territory,dead:scoring.dead()},onTap);
+  $("gradTurn").innerHTML=over?T("对局结束","Game over")
+   :'<span class="dot '+(st.turn===1?"b":"w")+'"></span>'+(st.turn===1?T("黑棋下（你）","Black to play (you)"):T("白棋下（机器人思考中…）","White to play (robot thinking…)"));
+  $("gradCaps").innerHTML='<span class="score-chip"><span class="dot b"></span> '+T("黑提子","Black captured")+' '+st.captures[1]+'</span>'
+   +'<span class="score-chip"><span class="dot w"></span> '+T("白提子","White captured")+' '+st.captures[2]+'</span>'}
+ function finish(resultZh,resultEn){
+  if(over)return;over=true;clearTimeout(timer);draw();
+  var stars=mistakes===0?3:(mistakes<=2?2:1);
+  var prev=progress.stars[15]||0;
+  if(stars>prev)progress.stars[15]=stars;
+  addXP(prev?5:50);save();checkBadges();
+  confettiBurst(60);playSound("fanfare");
+  var today=new Date();
+  var dateStr=today.getFullYear()+"-"+String(today.getMonth()+1).padStart(2,"0")+"-"+String(today.getDate()).padStart(2,"0");
+  document.body.classList.add("has-cert");
+  app.innerHTML=topbar("毕业证书","Graduation Certificate")
+  +'<div class="card center no-print">'+coachBubble("xue",
+     bi("<b>毕业啦！</b>"+resultZh+" 你走完了第一级 15 周，是真正的毕业棋手了！",
+        "<b>You graduated!</b> "+resultEn+" You finished all 15 weeks of Level 1 — a real graduate Go player!"),"party")
+  +'<p style="margin-top:14px"><label class="lbl" style="display:inline">'+T("写上你的名字","Write your name")+'：</label> '
+  +'<input id="certNameInput" maxlength="24" value="'+esc(progress.certName||"")+'" placeholder="'+Tp("小棋手","Little Go Player")+'"></p></div>'
+  +'<div class="cert" id="certificate">'
+  +'<div style="font-size:44px">⚫ ⚪</div>'
+  +'<h2>'+T("围棋毕业证书","Go Graduation Certificate")+'</h2>'
+  +'<p>'+bi("兹证明","This certifies that")+'</p>'
+  +'<div class="cert-name" id="certName">'+esc(progress.certName||Tp("小棋手","Little Go Player"))+'</div>'
+  +'<p>'+bi("完成了<b>小小棋盘大世界 · 第一级（15 周）</b>全部课程，<br>学会了规则、气、吃子、围地、眼、棋形、让子与复盘，<br>并下完了一盘完整的 9 路毕业对局。",
+     "has completed <b>Go Quest · Level 1 (15 weeks)</b>,<br>learning the rules, liberties, capture, territory, eyes, shape, handicap games and reviewing,<br>and finished a complete 9-line graduation game.")+'</p>'
+  +'<div class="cert-meta"><span class="score-chip">⭐ '+T("星星","Stars")+' '+totalStars()+' / 45</span>'
+  +'<span class="score-chip">✦ XP '+progress.xp+'</span>'
+  +'<span class="score-chip">'+T("徽章","Badges")+' '+progress.badges.length+' / '+BADGES.length+'</span>'
+  +'<span class="score-chip">'+dateStr+'</span></div>'
+  +'<p>'+bi("黑子小墨 · 白子小雪 敬赠<br>落子无悔，步步向前。毕业不是结束，是新的开始！",
+     "With love from Xiǎomò and Xiǎoxuě<br>No take-backs; step by step, forward. Graduation is a beginning!")+'</p>'
+  +'</div>'
+  +'<div class="card no-print"><h3 style="color:var(--dai);margin-top:0">'+T("下一步：第二级预告","Next: Level 2 Preview")+'</h3>'
+  +'<p style="line-height:1.8">'+bi("<b>第二级 · 学会战斗</b>（15 周，敬请期待）：吃子技巧进阶、死活入门、布局常识、13 路棋盘、形势判断。现在可以继续玩自由对弈、吃子大作战和闯关题库，或者去 Kids Go Server 和真人下棋。",
+     "<b>Level 2 · Learn to Fight</b> (15 weeks, coming soon): capture techniques, life-and-death basics, opening ideas, the 13-line board, and judging positions. For now, keep playing Free Play, First Capture and the Puzzle Bank — or play real people on Kids Go Server.")+'</p>'
+  +'<div class="btnrow"><button class="btn sun" id="certPrint">🖨 '+T("打印证书","Print certificate")+'</button>'
+  +'<button class="btn" id="certPlay">'+T("再下一局","Play another game")+'</button>'
+  +'<button class="btn ghost" id="certHome">'+T("回地图","Back to map")+'</button></div></div>';
+  wireBack();
+  var inp=$("certNameInput");
+  inp.addEventListener("input",function(){
+   progress.certName=inp.value.trim();save();
+   $("certName").textContent=progress.certName||Tp("小棋手","Little Go Player")});
+  $("certPrint").addEventListener("click",function(){window.print()});
+  $("certPlay").addEventListener("click",function(){document.body.classList.remove("has-cert");showGame("free",9)});
+  $("certHome").addEventListener("click",function(){document.body.classList.remove("has-cert");goHome()});
+  window.scrollTo(0,0)}
+ function countAndFinish(){if(over||scoring.active())return;
+  clearTimeout(timer);scoring.enter();
+  feedback($("gradFb"),"info",bi("数地确认：看看死子标得对不对，点一整组棋可以改。","Confirm the count: check the dead stones — tap a group to change it."))}
+ function finishWithScore(sc){territory=sc.owner;
+  var rz=sc.winner===1?"<b>黑棋胜 "+sc.diff+" 目，你赢了毕业对局！</b>🎉"
+        :sc.winner===2?"<b>白棋胜 "+sc.diff+" 目。</b>输了也毕业——复盘一下，下一盘赢回来！"
+        :"<b>平局！</b>势均力敌，太精彩了！";
+  var re=sc.winner===1?"<b>Black wins by "+sc.diff+" points — you won the graduation game!</b> 🎉"
+        :sc.winner===2?"<b>White wins by "+sc.diff+" points.</b> You graduate even in defeat — review together and win the next one!"
+        :"<b>A draw!</b> Perfectly matched — wonderful!";
+  rz+="（黑 "+sc.black+" : 白 "+sc.white+"）";re+=" (Black "+sc.black+" : White "+sc.white+")";
+  var nd=sc.deadCount[1]+sc.deadCount[2];
+  if(nd){rz+=" 死子 "+nd+" 颗已移除。";re+=" "+nd+" dead stone(s) removed."}
+  finish(rz,re)}
+ function botTurn(){
+  if(over||scoring.active()||st.turn!==2)return;draw();
+  clearTimeout(timer);
+  timer=setTimeout(function(){if(over)return;
+   var m=GoEngine.botMove(st);history.push(st);
+   if(!m){st=GoEngine.pass(st);
+    feedback($("gradFb"),"info",bi("机器人停一手。","The robot passes."));
+    if(st.passes>=2){countAndFinish();return}draw();return}
+   var r=GoEngine.tryPlay(st,m[0],m[1]);
+   if(!r.ok){st=GoEngine.pass(st);draw();return}
+   st=r.state;
+   if(r.captured.length)feedback($("gradFb"),"hint",
+    bi("机器人提掉了你 "+r.captured.length+" 颗子。别急，看看为什么，继续下！",
+       "The robot captured "+r.captured.length+" of your stones. Stay calm, see why, and keep playing!"));
+   draw()},520)}
+ function onTap(x,y){if(scoring.active()){scoring.tap(x,y);return}
+  if(over||st.turn!==1)return;
+  var r=GoEngine.tryPlay(st,x,y);
+  if(!r.ok){feedback($("gradFb"),"hint",
+   r.reason==="ko"?bi("<b>劫！</b>不能马上提回来，先去别处下一手。","<b>Ko!</b> You can't capture straight back — play somewhere else first.")
+   :r.reason==="suicide"?bi("这里是<b>禁入点</b>：下进去立刻没气，又吃不到对方。","That's a <b>forbidden point</b>: no liberties and no capture.")
+   :bi("这里已经有棋子啦。","There's already a stone here."));return}
+  history.push(st);st=r.state;playSound("pop");
+  if(r.captured.length){playSound("correct");
+   feedback($("gradFb"),"good",bi("提子！吃掉了 "+r.captured.length+" 颗子。","Captured "+r.captured.length+" stone(s)!")+" "+pickLine("capture"))}
+  draw();botTurn()}
+ $("gradUndo").addEventListener("click",function(){if(over||scoring.active()||!history.length)return;
+  clearTimeout(timer);territory=null;st=history.pop();
+  if(history.length&&st.turn!==1)st=history.pop();
+  draw();feedback($("gradFb"),"info",bi("悔棋成功。毕业对局练习中，可以多试几种下法。","Undone. In this practice graduation game, try different moves."))});
+ $("gradPass").addEventListener("click",function(){if(over||scoring.active()||st.turn!==1)return;
+  history.push(st);st=GoEngine.pass(st);draw();
+  feedback($("gradFb"),"info",bi("停一手。双方都停一手就结束数地。","Pass. When both pass, we count the score."));
+  if(st.passes>=2)countAndFinish();else botTurn()});
+ $("gradResign").addEventListener("click",function(){if(over||scoring.active())return;
+  finish("<b>你认输了，白棋获胜。</b>认输也是礼貌，下完这一课就是毕业。",
+         "<b>You resigned, so White wins.</b> Resigning is polite too — finishing this lesson is graduating.")});
+ $("gradCount").addEventListener("click",function(){if(!over)countAndFinish()});
+ draw();
+ feedback($("gradFb"),"info",bi("你执黑先下。占角、围地、两眼活棋——下完点「结束并数地」。",
+  "You play Black and move first. Take corners, surround territory, make two eyes — then tap “Finished — count the score”."));
+}
+/* Generic puzzle runner. Goals: point/capture/atari/save/connect/notKo/safe/liberties/choice */
+function puzzleAccepts(pz,st,x,y){
+ var r=GoEngine.tryPlay(st,x,y);
+ if(pz.goal==="safe")return r.ok&&!(pz.forbid&&pz.forbid[0]===x&&pz.forbid[1]===y);
+ if(pz.goal==="notKo")return r.ok;
+ if(!r.ok)return false;
+ var s=st.size;
+ switch(pz.goal){
+  case "point":return pz.ans.some(function(p){return p[0]===x&&p[1]===y});
+  case "capture":return r.captured.length>=(pz.need||1);
+  case "atari":return GoEngine.group(s,r.state.board,pz.target[0],pz.target[1]).libs.length===1;
+  case "save":return GoEngine.group(s,r.state.board,pz.target[0],pz.target[1]).libs.length>=(pz.minLibs||3);
+  case "connect":var g=GoEngine.group(s,r.state.board,pz.a[0],pz.a[1]);
+   return g.stones.some(function(p){return p[0]===pz.b[0]&&p[1]===pz.b[1]});
+  default:return false}}
+function runPuzzle(pz,opt){opt=opt||{};var wrongs=0,solved=false;
+ var host=opt.host||$("lessonBody");
+ var st=stateFromRows(pz.rows,pz.play,pz.ko);
+ var picked=[];
+ host.innerHTML='<div class="card"><p class="prompt"><small>'+esc(opt.title||Tp("题目","Puzzle"))+'</small>'
+  +bi(esc(pz.prompt),pz.promptEn?esc(pz.promptEn):"")+'</p>'
+  +'<div class="board-flex"><div class="board-box" id="pzBoard"></div>'
+  +'<div class="side"><p><span class="turn-pill"><span class="dot '+(pz.play===1?"b":"w")+'"></span>'
+  +(pz.play===1?T("黑棋下","Black to play"):T("白棋下","White to play"))+'</span></p>'
+  +(pz.goal==="choice"?'<div class="choices" id="pzChoices"></div>':'')
+  +'<div id="pzCoach"></div><div class="feedback" id="pzFb"></div>'
+  +'<div class="btnrow"><button class="btn ghost" id="pzHint">💡 '+T("提示","Hint")+'</button>'
+  +'<button class="btn sun" id="pzNext" style="display:none">'+T("继续","Continue")+' ▶</button></div>'
+  +'</div></div></div>';
+ var fb=$("pzFb");
+ function draw(extra){mountBoard($("pzBoard"),st,Object.assign(
+  {clickable:pz.goal!=="choice"&&!solved,marks:pz.mark||[],picked:picked},extra||{}),onTap)}
+ function contextKey(){var t=(pz.cat||"")+(pz.t||"")+(pz.prompt||"");
+  if(pz.goal==="capture"||/吃子|提子/.test(t))return "capture";
+  if(pz.goal==="atari"||/打吃/.test(t))return "atari";
+  if(pz.goal==="save"||/逃|救/.test(t))return "save";
+  if(pz.goal==="connect"||/连接|切断/.test(t))return "connect";
+  if(/眼|活|死活|征子|枷/.test(t))return "life";
+  return "correct"}
+ function succeed(html){solved=true;draw();
+  progress.correctStreak=(progress.correctStreak||0)+1;save();
+  awardBadge("first");checkBadges();
+  var xp=opt.xp||0;if(xp)addXP(xp);
+  if(opt.onCorrect)opt.onCorrect();
+  var who=(contextKey()==="capture"||contextKey()==="atari")?"mo":"xue";
+  $("pzCoach").innerHTML=coachBubble(who,
+   opt.challenge?pickLine("challenge"):pickLine(contextKey()),"happy");
+  playSound("correct");xpPop(xp,fb);
+  feedback(fb,"good",bi("<b>答对啦！</b> "+pz.why,"<b>Correct!</b> "+(pz.whyEn||"")));
+  $("pzNext").style.display="";$("pzHint").style.display="none";
+  $("pzNext").addEventListener("click",function(){opt.onDone&&opt.onDone()})}
+ function fail(msg){wrongs++;opt.onMistake&&opt.onMistake();
+  progress.correctStreak=0;save();playSound("wrong");
+  $("pzCoach").innerHTML=coachBubble(wrongs%2?"xue":"mo",
+   pickLine(wrongs>=2?"wrong2":"wrong"),"think");
+  var extra={};
+  if(wrongs>=2&&pz.ans&&pz.ans.length)extra.marks=[pz.ans[0]];
+  draw(extra);
+  feedback(fb,"hint",msg+(wrongs>=2&&pz.ans?bi("<br>亮光的地方就是答案附近，点点看。","<br>The glowing spot is near the answer — try tapping there."):""))}
+ function onTap(x,y){if(solved)return;
+  if(pz.goal==="liberties"){
+   var libs=GoEngine.group(st.size,st.board,pz.target[0],pz.target[1]).libs;
+   var isLib=libs.some(function(p){return p[0]===x&&p[1]===y});
+   if(!isLib){fail(bi("这里不是它的气哦。气是上下左右相邻的<b>空点</b>。","That's not one of its liberties. Liberties are the <b>empty points</b> right next to it — up, down, left, right."));return}
+   if(picked.some(function(p){return p[0]===x&&p[1]===y}))return;
+   picked.push([x,y]);draw();
+   if(picked.length===libs.length)succeed();
+   else{playSound("pop");feedback(fb,"info",bi("对！已经找到 "+picked.length+" / "+libs.length+" 口气，继续。",
+     "Yes! "+picked.length+" of "+libs.length+" liberties found — keep going."))}
+   return}
+  if(st.board[GoEngine.idx(st.size,x,y)]!==0){feedback(fb,"info",bi("这里已经有棋子啦，选一个空的交叉点。","There's already a stone here — choose an empty intersection."));return}
+  if(puzzleAccepts(pz,st,x,y)){
+   var r=GoEngine.tryPlay(st,x,y);if(r.ok){st=r.state;st.last=[x,y]}playSound("pop");draw();succeed();return}
+  var r2=GoEngine.tryPlay(st,x,y);
+  if(!r2.ok&&r2.reason==="ko")fail(bi("<b>劫！</b>不能马上提回来让棋盘变回原样。先去别处下一手。",
+    "<b>Ko!</b> You can't capture straight back and restore the board. Play somewhere else first."));
+  else if(!r2.ok&&r2.reason==="suicide")fail(bi("这里是<b>禁入点</b>：下进去立刻没气，又吃不到对方。换个地方试试。",
+    "That's a <b>forbidden point</b>: your stone would have no liberties and capture nothing. Try somewhere else."));
+  else fail(bi("这一手还不对。再想一想："+pz.hint,"Not quite. Think again: "+(pz.hintEn||"")))}
+ draw();
+ if(pz.goal==="choice"){var box=$("pzChoices");
+  pz.choices.forEach(function(c,ci){var b=document.createElement("button");
+   b.className="choice";b.innerHTML=bi(esc(c),pz.choicesEn?esc(pz.choicesEn[ci]):"");
+   b.addEventListener("click",function(){if(solved)return;
+    if(ci===pz.answer){b.classList.add("right");succeed()}
+    else{b.classList.add("wrong");fail(bi("不对哦。"+pz.hint,"Not quite. "+(pz.hintEn||"")))}});
+   box.appendChild(b)})}
+ $("pzHint").addEventListener("click",function(){
+  $("pzCoach").innerHTML=coachBubble("xue",pickLine("hint"),"think");
+  feedback(fb,"hint","💡 "+bi(pz.hint,pz.hintEn||""));
+  if(pz.ans&&pz.ans.length)draw({marks:[pz.ans[0]]})});
+}
+/* ===== Free play & First Capture ===== */
+function showGame(mode,presetSize){rerenderCurrent=function(){showGame(mode,presetSize)};window.scrollTo(0,0);
+ var isCap=mode==="capture";
+ app.innerHTML=topbar(isCap?"吃子大作战":"自由对弈",isCap?"First Capture":"Free Play")
+ +'<div class="card"><div class="board-flex"><div class="board-box" id="gameBoard"></div>'
+ +'<div class="side">'
+ +'<label class="lbl">'+T("棋盘大小","Board size")+'</label><div class="seg" id="sizeSeg">'
+ +[5,9,13].filter(function(s){return !isCap||s!==13}).map(function(s){
+   return '<button data-size="'+s+'" class="'+(s===(presetSize||(isCap?5:9))?"on":"")+'">'+s+' '+T("路","lines")+' '+s+'×'+s+'</button>'}).join("")+'</div>'
+ +'<label class="lbl">'+T("对手","Opponent")+'</label><div class="seg" id="modeSeg">'
+ +'<button data-mode="botB" class="on">'+T("我执黑 vs 机器人","I play Black vs robot")+'</button>'
+ +'<button data-mode="botW">'+T("我执白 vs 机器人","I play White vs robot")+'</button>'
+ +'<button data-mode="2p">'+T("双人同屏","Two players")+'</button></div>'
+ +(isCap?'<label class="lbl">'+T("先吃到几颗获胜？","First to capture how many?")+'</label><div class="seg" id="targetSeg">'
+   +[1,3,5].map(function(n){return '<button data-target="'+n+'" class="'+(n===3?"on":"")+'">'+n+' '+T("颗","stones")+'</button>'}).join("")+'</div>':'')
+ +'<p style="margin-top:16px"><span class="turn-pill" id="turnPill"></span></p>'
+ +'<div class="score-line" id="capLine"></div>'
+ +'<div class="feedback" id="gameFb"></div><div id="gameScorePanel"></div>'
+ +'<div class="btnrow"><button class="btn ghost" id="undoBtn">↩ '+T("悔棋","Undo")+'</button>'
+ +'<button class="btn ghost" id="passBtn">'+T("停一手","Pass")+'</button>'
+ +'<button class="btn ghost" id="resignBtn">'+T("认输","Resign")+'</button></div>'
+ +'<div class="btnrow"><button class="btn" id="scoreBtn">'+T("结束并数地","Finish & count")+'</button>'
+ +'<button class="btn sun" id="newBtn">'+T("新对局","New game")+'</button></div>'
+ +'<p class="sec-sub" style="margin-top:14px">'+bi("数地为简化数法：围住的空点 + 提掉的子，白棋贴目 6.5。数地时死子会自动标出来（打叉变淡），点一整组棋可以改判，确认后才算分；复杂死活或双活请手动点一点。",
+   "Simple scoring: surrounded empty points + captured stones, White komi 6.5. At counting time, dead stones are marked automatically (faded, with an X) — tap a group to change it, then confirm. For tricky life-and-death or seki, tap to mark by hand.")+'</p>'
+ +'</div></div></div>';
+ wireBack();
+ var size=presetSize||(isCap?5:9),oppMode="botB",target=3;
+ var st,history,over,territory,botTimer=null;
+ var scoring=scoringController("gameScorePanel",{
+  state:function(){return st},draw:function(){draw()},
+  onConfirm:function(sc){finalScore(sc)},
+  onContinue:function(){st.passes=0;territory=null;draw();
+   feedback($("gameFb"),"info",bi("好，继续下！下完再点「结束并数地」。","Okay, keep playing! Tap “Finish & count” when you're done."));
+   maybeBot()}});
+ function humanTurn(){return oppMode==="2p"||(oppMode==="botB"&&st.turn===1)||(oppMode==="botW"&&st.turn===2)}
+ function newGame(){st={size:size,board:GoEngine.empty(size),turn:1,captures:{1:0,2:0},
+   prevHash:null,koForbid:null,passes:0,last:null};
+  history=[];over=false;territory=null;scoring.reset();draw();
+  feedback($("gameFb"),"info",isCap?bi("黑棋先下。先吃到 <b>"+target+" 颗</b>子的一方获胜！",
+     "Black plays first. First to capture <b>"+target+" stones</b> wins!")
+   :bi("黑棋先下。占角、围地、两眼活棋——下完点「结束并数地」。",
+     "Black plays first. Take corners, surround territory, make two eyes — then tap “Finish & count”."));
+  maybeBot()}
+ function draw(){mountBoard($("gameBoard"),st,
+   {clickable:scoring.active()||(!over&&humanTurn()),last:st.last,
+    territory:scoring.active()?scoring.territory():territory,dead:scoring.dead()},onTap);
+  $("turnPill").innerHTML=over?T("对局结束","Game over"):('<span class="dot '+(st.turn===1?"b":"w")+'"></span>'
+   +(st.turn===1?T("黑棋下","Black to play"):T("白棋下","White to play"))
+   +(oppMode!=="2p"&&!humanTurn()?T("（机器人思考中…）"," (robot is thinking…)"):""));
+  $("capLine").innerHTML='<span class="score-chip"><span class="dot b"></span> '+T("黑提子","Black captured")+' '+st.captures[1]+(isCap?" / "+target:"")+'</span>'
+   +'<span class="score-chip"><span class="dot w"></span> '+T("白提子","White captured")+' '+st.captures[2]+(isCap?" / "+target:"")+'</span>'}
+ function endGame(msg,celebrate){over=true;draw();
+  feedback($("gameFb"),"good",msg);
+  if(celebrate){confettiBurst(40);playSound("fanfare");awardBadge("firstwin")}}
+ function checkCaptureWin(){if(!isCap)return false;
+  var humanBlack=oppMode!=="botW";
+  if(st.captures[1]>=target){var hw=humanBlack||oppMode==="2p";
+   endGame(bi("<b>黑棋获胜！</b>先吃到了 "+target+" 颗子。"+(hw?"小墨：嘿嘿，吃子小高手就是你！":""),
+     "<b>Black wins!</b> First to capture "+target+" stones."+(hw?" Xiǎomò: Hee hee, you're a capture star!":"")),hw);
+   if(hw){addXP(15);xpPop(15,$("gameFb"))}return true}
+  if(st.captures[2]>=target){var hw2=!humanBlack||oppMode==="2p";
+   endGame(bi("<b>白棋获胜！</b>先吃到了 "+target+" 颗子。"+(hw2?"小雪：慢慢数气，果然赢啦！":"复盘一下，下一局赢回来！"),
+     "<b>White wins!</b> First to capture "+target+" stones."+(hw2?" Xiǎoxuě: Counting liberties calmly really works!":" Review the game and win the next one!")),hw2);
+   if(hw2){addXP(15);xpPop(15,$("gameFb"))}return true}
+  return false}
+ function afterMove(captured){draw();if(checkCaptureWin())return;maybeBot()}
+ function onTap(x,y){if(scoring.active()){scoring.tap(x,y);return}
+  if(over||!humanTurn())return;
+  var r=GoEngine.tryPlay(st,x,y);
+  if(!r.ok){feedback($("gameFb"),"hint",
+    r.reason==="ko"?bi("<b>劫！</b>不能马上提回来，先去别处下一手。","<b>Ko!</b> You can't capture straight back — play somewhere else first.")
+    :r.reason==="suicide"?bi("这里是<b>禁入点</b>：下进去立刻没气，又吃不到对方。","That's a <b>forbidden point</b>: no liberties and no capture.")
+    :bi("这里已经有棋子啦。","There's already a stone here."));return}
+  history.push(st);st=r.state;playSound("pop");
+  if(r.captured.length){playSound("correct");
+   feedback($("gameFb"),"good",bi("提子！吃掉了 "+r.captured.length+" 颗子。",
+     "Captured "+r.captured.length+" stone"+(r.captured.length>1?"s":"")+"!")+" "+pickLine("capture"))}
+  afterMove(r.captured)}
+ function maybeBot(){if(over||scoring.active()||oppMode==="2p"||humanTurn())return;
+  clearTimeout(botTimer);
+  botTimer=setTimeout(function(){if(over)return;
+   var m=GoEngine.botMove(st);
+   history.push(st);
+   if(!m){st=GoEngine.pass(st);draw();
+    feedback($("gameFb"),"info",bi("机器人停一手（pass）。","The robot passes."));
+    if(st.passes>=2)countScore();return}
+   var r=GoEngine.tryPlay(st,m[0],m[1]);
+   if(!r.ok){st=GoEngine.pass(st);draw();return}
+   st=r.state;
+   if(r.captured.length)feedback($("gameFb"),"hint",bi("机器人提掉了你 "+r.captured.length+" 颗子。小雪：别急，看看它们为什么没气，下一手救回来。",
+     "The robot captured "+r.captured.length+" of your stones. Xiǎoxuě: Stay calm — see why they ran out of liberties, and save the next ones."));
+   draw();checkCaptureWin()},480)}
+ function countScore(){if(over||scoring.active())return;
+  clearTimeout(botTimer);
+  if(!isCap){scoring.enter();
+   feedback($("gameFb"),"info",bi("数地确认：看看死子标得对不对，点一整组棋可以改。","Confirm the count: check the dead stones — tap a group to change it."));
+   return}
+  finalScore(GoEngine.score(st,6.5))}
+ function finalScore(sc){territory=sc.owner;over=true;draw();
+  if(!sc.captures)sc.captures=st.captures;
+  if(!sc.deadCount)sc.deadCount={1:0,2:0};
+  var msg=bi("<b>数地结果（简化数法）</b><br>","<b>Score (simple count)</b><br>")
+   +scoreBreakdownHTML(sc)
+   +bi(sc.winner===2?"<br>复盘一下，哪里可以围得更大？":"",
+       sc.winner===2?"<br>Review together: where could you surround more?":"");
+  feedback($("gameFb"),"good",msg);
+  var humanWon=sc.winner&&((oppMode==="botB"&&sc.winner===1)||(oppMode==="botW"&&sc.winner===2)||oppMode==="2p");
+  if(humanWon){addXP(10);xpPop(10,$("gameFb"));confettiBurst(36);playSound("fanfare");awardBadge("firstwin")}
+  else if(sc.winner)playSound("correct")}
+ function segWire(id,fn){$(id).querySelectorAll("button").forEach(function(b){
+  b.addEventListener("click",function(){
+   $(id).querySelectorAll("button").forEach(function(o){o.classList.remove("on")});
+   b.classList.add("on");fn(b);newGame()})})}
+ segWire("sizeSeg",function(b){size=+b.dataset.size});
+ segWire("modeSeg",function(b){oppMode=b.dataset.mode});
+ if(isCap)segWire("targetSeg",function(b){target=+b.dataset.target});
+ $("newBtn").addEventListener("click",newGame);
+ $("undoBtn").addEventListener("click",function(){if(scoring.active()||!history.length)return;
+  clearTimeout(botTimer);over=false;territory=null;
+  st=history.pop();
+  if(oppMode!=="2p"&&history.length&&!humanTurn())st=history.pop();
+  draw();feedback($("gameFb"),"info",bi("悔棋成功。正式对局落子无悔，练习时可以多试几种下法。",
+   "Undone. In a real game there are no take-backs, but in practice you can try different moves."))});
+ $("passBtn").addEventListener("click",function(){if(over||scoring.active()||!humanTurn())return;
+  history.push(st);st=GoEngine.pass(st);draw();
+  feedback($("gameFb"),"info",bi("停一手。双方都停一手就结束数地。","Pass. When both players pass, the game ends and we count."));
+  if(st.passes>=2)countScore();else maybeBot()});
+ $("resignBtn").addEventListener("click",function(){if(over||scoring.active())return;
+  var loser=oppMode==="2p"?st.turn:(oppMode==="botB"?1:2);
+  endGame(bi("<b>"+(loser===1?"白棋":"黑棋")+"获胜</b>（对方认输）。认输也是礼貌：知道输了就大方结束，再来一局！",
+   "<b>"+(loser===1?"White":"Black")+" wins</b> by resignation. Resigning is polite too: when you know you've lost, finish gracefully and play again!"))});
+ $("scoreBtn").addEventListener("click",function(){if(!over)countScore()});
+ newGame();
+}
+/* ===== Bank / Philosophy / Glossary ===== */
+function showBank(){rerenderCurrent=showBank;window.scrollTo(0,0);
+ app.innerHTML=topbar("闯关题库","Puzzle Bank")
+ +'<p class="sec-sub">'+bi("共 "+BANK.length+" 题，已完成 "+progress.bankDone.length+" 题。答对得 5 XP。",
+   BANK.length+" puzzles in all, "+progress.bankDone.length+" finished. Each correct answer earns 5 XP.")+'</p>'
+ +'<div class="puz-grid">'+BANK.map(function(pz,i){
+   var done=progress.bankDone.indexOf(i)>=0;
+   var title=LANG()==="en"?(pz.tEn||pz.t):pz.t;
+   return '<button class="puz'+(done?" done":"")+'" data-puz="'+i+'"><span class="cat">'+pz.cat+'</span>'
+    +'<h4>'+(i+1)+'. '+title+'</h4><p>'+(done?"✓ "+T("已完成","Done"):T("点开挑战","Tap to try"))+'</p></button>'}).join("")+'</div>'
+ +'<div id="bankHost" style="margin-top:18px"></div>';
+ wireBack();
+ app.querySelectorAll("[data-puz]").forEach(function(b){
+  b.addEventListener("click",function(){var i=+b.dataset.puz;
+   runPuzzle(BANK[i],{title:Tp("第 "+(i+1)+" 题","Puzzle "+(i+1))+" · "+BANK[i].cat,host:$("bankHost"),xp:5,
+    onCorrect:function(){if(progress.bankDone.indexOf(i)<0){progress.bankDone.push(i);save();checkBadges()}},
+    onDone:function(){showBank()}});
+   $("bankHost").scrollIntoView({behavior:"smooth"})})});
+}
+/* ===== Philosophy cards: pinyin / English / voice ===== */
+var philPrefs={py:true,en:true};
+try{var pp=JSON.parse(localStorage.getItem("weiqi-phil-prefs")||"null");if(pp)philPrefs={py:pp.py!==false,en:pp.en!==false}}catch(e){}
+function savePhilPrefs(){try{localStorage.setItem("weiqi-phil-prefs",JSON.stringify(philPrefs))}catch(e){}}
+function philTogglesHTML(){
+ return '<div class="phil-toggles"><button class="tog'+(philPrefs.py?" on":"")+'" data-phil-tog="py" aria-pressed="'+philPrefs.py+'">拼音 Pinyin '+(philPrefs.py?T("开","On"):T("关","Off"))+'</button>'
+ +'<button class="tog'+(philPrefs.en?" on":"")+'" data-phil-tog="en" aria-pressed="'+philPrefs.en+'">English 英文 '+(philPrefs.en?T("开","On"):T("关","Off"))+'</button>'
+ +'<span class="tts-note">'+T("语音朗读使用设备自带声音","Voice uses your device reader")+'</span></div>'}
+function wirePhilToggles(root,rerender){
+ root.querySelectorAll("[data-phil-tog]").forEach(function(b){
+  b.addEventListener("click",function(){var k=b.dataset.philTog;philPrefs[k]=!philPrefs[k];savePhilPrefs();
+   if(window.speechSynthesis)speechSynthesis.cancel();rerender()})})}
+function philCardInner(ph,idx,titlePrefix){
+ var canSpeak=!!window.speechSynthesis;
+ var showPy=philPrefs.py, showEn=philPrefs.en&&LANG()!=="zh";
+ var h="";
+ if(LANG()==="en"){
+  h='<h3>'+(titlePrefix||"")+esc(ph.en)+'</h3>';
+  h+='<p class="tpy">'+esc(ph.t)+(showPy?' · '+esc(ph.tpy):'')+'</p>';
+  h+='<p>'+esc(ph.bodyEn)+'</p>';
+  if(showEn)h+='<p class="en-line">'+esc(ph.body)+'</p>';
+  if(showPy)h+='<p class="py-line">'+esc(ph.py)+'</p>';
+  h+='<div class="q">Think about it: '+esc(ph.qEn);
+  if(showEn)h+='<span class="qen">想一想：'+esc(ph.q)+'</span>';
+  if(showPy)h+='<span class="qpy">'+esc(ph.qpy)+'</span>';
+ }else{
+  h='<h3>'+(titlePrefix||"")+esc(ph.t)+'</h3>';
+  if(showPy)h+='<p class="tpy">'+esc(ph.tpy)+'</p>';
+  if(showEn)h+='<span class="en">'+esc(ph.en)+'</span>';
+  h+='<p>'+esc(ph.body)+'</p>';
+  if(showPy)h+='<p class="py-line">'+esc(ph.py)+'</p>';
+  if(showEn)h+='<p class="en-line">'+esc(ph.bodyEn)+'</p>';
+  h+='<div class="q">想一想：'+esc(ph.q);
+  if(showPy)h+='<span class="qpy">'+esc(ph.qpy)+'</span>';
+  if(showEn)h+='<span class="qen">Think about it: '+esc(ph.qEn)+'</span>';
+ }
+ h+='</div><div class="phil-btns">'
+  +'<button class="listen-btn" data-phil-speak="'+idx+'" data-lang="zh"'+(canSpeak?"":" disabled")+'>🔊 听中文</button>'
+  +'<button class="listen-btn" data-phil-speak="'+idx+'" data-lang="en"'+(canSpeak?"":" disabled")+'>🔊 Listen in English</button></div>';
+ if(!canSpeak)h+='<p class="tts-note" style="color:var(--muted);font-size:13px;margin-top:8px">'+T("这个浏览器不支持语音朗读","Voice reading is not supported in this browser.")+'</p>';
+ return h}
+function speakPhil(idx,lang,btn){
+ if(!window.speechSynthesis)return;
+ var ph=PHILOSOPHY[idx];speechSynthesis.cancel();
+ document.querySelectorAll(".listen-btn.speaking").forEach(function(b){b.classList.remove("speaking")});
+ var text=lang==="zh"?(ph.t+"。"+ph.body+"想一想："+ph.q):(ph.en+". "+ph.bodyEn+" Think about it: "+ph.qEn);
+ var u=new SpeechSynthesisUtterance(text);
+ u.lang=lang==="zh"?"zh-CN":"en-US";u.rate=lang==="zh"?0.85:0.92;
+ var voices=speechSynthesis.getVoices()||[];
+ var v=voices.filter(function(x){return x.lang&&x.lang.toLowerCase().indexOf(lang==="zh"?"zh":"en")===0})[0];
+ if(v)u.voice=v;
+ var label=btn.innerHTML;
+ function done(){btn.classList.remove("speaking");btn.innerHTML=label}
+ u.onend=done;u.onerror=done;
+ btn.classList.add("speaking");btn.innerHTML="⏸ "+T("朗读中…","Reading…");
+ speechSynthesis.speak(u)}
+function wirePhilButtons(root){
+ root.querySelectorAll("[data-phil-speak]").forEach(function(b){
+  b.addEventListener("click",function(){speakPhil(+b.dataset.philSpeak,b.dataset.lang,b)})})}
+function showPhil(){rerenderCurrent=showPhil;window.scrollTo(0,0);
+ app.innerHTML=topbar("棋理小卡片","Go Philosophy Cards")
+ +'<p class="sec-sub">'+bi("围棋不只是输赢。每一课都有一张卡片，这里可以全部读完：中文、拼音、英文，还可以听朗读，想一想那个问题。",
+   "Go is not only about winning and losing. Every lesson has a card; here you can read them all — Chinese, pinyin and English, with voices to listen to and a question to think about.")+'</p>'
+ +philTogglesHTML()
+ +'<div class="phil-grid">'+PHILOSOPHY.map(function(ph,i){
+   return '<article class="phil" style="border-top-color:'+ph.c+'">'+philCardInner(ph,i,"")+'</article>'}).join("")+'</div>';
+ wireBack();wirePhilButtons(app);wirePhilToggles(app,showPhil)}
+function showGloss(){rerenderCurrent=showGloss;window.scrollTo(0,0);
+ app.innerHTML=topbar("术语表","Glossary")
+ +'<p class="sec-sub">'+bi("中文 · 拼音 pinyin · English。下棋时用上这些词，你就是小棋手啦。",
+   "Chinese · pinyin · English. Use these words while you play and you're a real Go player.")+'</p>'
+ +'<div class="gloss">'+GLOSSARY.map(function(g){
+   var def=LANG()==="en"?'<p>'+g[4]+'</p>':'<p>'+bi(g[3],g[4])+'</p>';
+   return '<div class="term"><span class="zh">'+g[0]+'</span><span class="py">'+g[1]+'</span>'
+    +'<div class="en">'+g[2]+'</div>'+def+'</div>'}).join("")+'</div>';
+ wireBack()}
+goHome();
+</script>
+</body>
+</html>
