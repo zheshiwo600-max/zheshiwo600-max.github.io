@@ -503,7 +503,7 @@ var LESSONS=[
  phil:0},
 {id:2,title:"气：呼吸的法则",en:"Liberties: The Law of Breathing",term:"气 qì · liberty",
  story:[["xue","每颗棋子都要<b>呼吸</b>。它上下左右相邻的空交叉点，就是它的<b>气</b>。"],
-        ["mo","中间的棋子有 4 口气，边上 3 口，角上只有 2 口。气被堵完，棋子就活不成了——下一课你就知道会发生什么。"]],
+        ["mo","中间的棋子有 4 口气，边上 3 口，角上只有 2 口。气被堵完，棋子就活不成了——下一关你就知道会发生什么。"]],
  demo:[
   [[".....",".....","..B..",".....","....."],"黑子在中间。亮起的 4 个点是它的<b>气</b>：上、下、左、右。",[],[2,2]],
   [["..B..",".....",".....",".....","....."],"黑子在边上：有一边是棋盘外，只剩 <b>3 口气</b>。",[],[2,0]],
@@ -630,7 +630,7 @@ var LESSONS=[
   PZ({rows:E5,play:1,goal:"choice",prompt:"对手刚下完一手，你应该怎么做？",
     choices:["马上抢着下","看清棋盘再下，落子无悔","把对手的棋子拿走"],answer:1,
     hint:"围棋也叫「手谈」，是无声的对话。",why:"先看清、想好再落子。落子无悔，是对自己和对手的尊重。"})],
- challenge:PZ({rows:[".....",".....",".....",".BBB.","..B.."],play:1,goal:"point",ans:[[1,4]],prompt:"小挑战：补上墙角，围住左下角",hint:"最下面一排，墙还差左边一颗。",why:"围住了！你已经会下完整的棋了。下一课我们看棋形之美。"}) ,
+ challenge:PZ({rows:[".....",".....",".....",".BBB.","..B.."],play:1,goal:"point",ans:[[1,4]],prompt:"小挑战：补上墙角，围住左下角",hint:"最下面一排，墙还差左边一颗。",why:"围住了！你已经会下完整的棋了。下一关我们看棋形之美。"}) ,
  phil:9},
 {id:11,title:"棋形之美",en:"The Beauty of Shape",term:"虎口 hǔkǒu · tiger's mouth",
  story:[["mo","棋子摆得好不好看，可不只是好看——好<b>棋形</b>更结实、更省力！<b>虎口</b>和<b>竹节</b>都是好形状。"],
@@ -694,7 +694,7 @@ var LESSONS=[
  phil:13},
 {id:15,title:"毕业小比赛",en:"Graduation Tournament",term:"毕业 bìyè · graduation",
  story:[["mo","毕业小比赛来啦！先做几道混合题热身：吃子、劫、眼、地，全部复习一遍。"],
-        ["xue","然后和机器人下完一盘完整的 9 路棋。赢了庆祝，输了也庆祝——你已经走完第一级 15 周啦！"]],
+        ["xue","然后和机器人下完一盘完整的 9 路棋。赢了庆祝，输了也庆祝——你已经闯完第一级啦！"]],
  demo:[
   [[".....",".BB..","BWWB.","..BB.","....."],"热身一：两颗白子只剩一口气，一次提走。",[[1,3]]],
   [[".BW..","B.BW.",".BW..",".....","....."],"热身二：这是劫，不能马上提回来，要先下别处。",[[1,1]]],
@@ -805,8 +805,8 @@ function renderHero(){
   ?'小小棋盘大世界<span class="en-title">Go Quest — A Little Board, a Big World</span>'
   :(LANG()==="bi"?'小小棋盘大世界<span class="en-title">Go Quest — A Little Board, a Big World</span>':'小小棋盘大世界');
  $("heroSub").innerHTML=bi(
-  '<b>围棋 wéiqí · Go</b> —— 黑白两色，361 个交叉点，藏着一个大宇宙。<br>跟着小墨和小雪走完第一级 15 周，你就能自己下一盘真正的棋啦！',
-  '<b>围棋 wéiqí · Go</b> — black and white stones, 361 intersections, and a whole universe hiding inside.<br>Walk through Level 1 — 15 weeks — with Xiǎomò and Xiǎoxuě, and you will be able to play a real game of Go!');
+  '<b>围棋 wéiqí · Go</b> —— 黑白两色，361 个交叉点，藏着一个大宇宙。<br>跟着小墨和小雪，从第一颗棋子开始，一路玩到自己下一盘！',
+  '<b>围棋 wéiqí · Go</b> — black and white stones, 361 intersections, and a whole universe hiding inside.<br>Join Xiǎomò and Xiǎoxuě, from placing your first stone to playing a full game!');
  var hl=$("heroLang");if(hl)hl.classList.add("lang-switch")}
 function coachName(who,full){
  if(who==="mo")return full?T("黑子小墨","Xiǎomò · Black Stone"):T("小墨","Xiǎomò");
@@ -917,7 +917,7 @@ demo:["Near the end, the territories become clear. When there's no good move, yo
 puzzles:[["How many points of territory has the black wall surrounded on the left?","There are two columns of empty points on the left, 5 in each.","2 columns × 5 = 10 points. Counting territory means counting surrounded empty points.",["5 points","10 points","15 points"]],
 ["Why does White get komi?","Think about who moves first.","Moving first is an advantage, so White gets komi to make the game fair.",["Because white stones look nicer","Because Black moves first, so White is compensated","Because White has more stones"]],
 ["Your opponent just played. What should you do?","Go is also called “hand talk” — a silent conversation.","Look carefully and think before you play. No take-backs respects yourself and your opponent.",["Rush to play immediately","Look at the whole board, then play — no take-backs","Take your opponent's stone away"]]],
-challenge:["Mini challenge: fill the wall corner and surround the bottom-left","The bottom row needs one more stone on the left of the wall.","Surrounded! You can play a complete game now. Next lesson: the beauty of shape."]},
+challenge:["Mini challenge: fill the wall corner and surround the bottom-left","The bottom row needs one more stone on the left of the wall.","Surrounded! You can play a complete game now. Next quest: the beauty of shape."]},
 {story:["A shape isn't just about looking nice — a good <b>shape 棋形 qíxíng</b> is stronger and more efficient! The <b>tiger's mouth 虎口 hǔkǒu</b> and <b>bamboo joint 竹节 zhújié</b> are both good shapes.",
 "The <b>empty triangle 空三角 kōng sānjiǎo</b> is a bit clumsy: three stones around one empty point spend strength without helping much. Think first, then play."],
 demo:["Two black stones stand diagonally. One more side around the middle empty point makes a <b>tiger's mouth</b>.",
@@ -960,7 +960,7 @@ puzzles:[["Review discovery: you should have captured this white stone first","F
 ["When you review a game, what's the first thing to do?","A detective looks for clues, not blame.","Find one good move and one move to improve, and you'll grow.",["Find one good move and one move that could be better","Only blame your opponent for being too strong","Knock the board over and stop looking"]]],
 challenge:["Mini challenge: find this atari while reviewing","The two white stones have two liberties; block one.","Atari found! Your detective eyes are getting sharper."]},
 {story:["The graduation tournament is here! First, mixed warm-up puzzles: capture, ko, eyes and territory — review everything.",
-"Then finish a full 9-line game against the robot. Win and celebrate, lose and celebrate too — you have finished all 15 weeks of Level 1!"],
+"Then finish a full 9-line game against the robot. Win and celebrate, lose and celebrate too — you have cleared Level 1!"],
 demo:["Warm-up one: two white stones have one liberty left — capture them together.",
 "Warm-up two: this is a ko. You can't capture straight back; play elsewhere first.",
 "Warm-up three: Black with two eyes lives safely and soundly.",
@@ -1070,7 +1070,7 @@ var LINES={
  wrong2:["我给你一个小秘密：盯住亮光附近，那里有好棋。","来，跟着我的手指看——答案就在亮光边上。","别急，先数一数气，答案自己会跳出来。"],
  hint:["让我想想……嗯，提示在下面啦。","小声告诉你一个方向，别告诉小墨哦。","嗯嗯，我闻到好棋的味道了，看提示！"],
  challenge:["小挑战通过！你比刚才又厉害了一点点。","Wow! 挑战成功，星星在向你招手！","太棒了！这一关也被你攻下啦。"],
- celebrate:["完成啦！你看，棋盘上的星星都亮起来了。","一课完成！小墨小雪为你跳支舞！","太厉害了！下一课的大门已经打开啦。","你做到了！把今天的本领装进口袋，继续出发！"],
+ celebrate:["完成啦！你看，棋盘上的星星都亮起来了。","闯关成功！小墨小雪为你跳支舞！","太厉害了！下一关的大门已经打开啦。","你做到了！把今天的本领装进口袋，继续出发！"],
  home:["棋盘已经摆好啦，就等你落子。","今天也来下一手吧，一小步也是进步。","小墨小雪都在这儿，陪你慢慢变强。"]};
 var HOOKS_EN=[
 "Hey! A new Go player! Today we dive into the little universe of the board and see where stones stand.",
@@ -1145,15 +1145,15 @@ document.addEventListener("pointerdown",function(){ensureAudio()},{once:true});
 /* badges */
 var BADGES=[
  {id:"first",mark:"子",name:"第一颗子",en:"First Stone",desc:"答对第一道题"},
- {id:"capture",mark:"吃",name:"吃子小高手",en:"Capture Star",desc:"完成第 3 课「吃子」"},
+ {id:"capture",mark:"吃",name:"吃子小高手",en:"Capture Star",desc:"完成第 3 关「吃子」"},
  {id:"streak5",mark:"连",name:"连对 5 题",en:"Five in a Row",desc:"连续答对 5 道题"},
- {id:"lesson3",mark:"三",name:"小小棋手",en:"3 Lessons",desc:"完成 3 课"},
- {id:"lesson5",mark:"五",name:"棋盘探险家",en:"5 Lessons",desc:"完成 5 课"},
+ {id:"lesson3",mark:"三",name:"小小棋手",en:"3 Lessons",desc:"完成 3 关"},
+ {id:"lesson5",mark:"五",name:"棋盘探险家",en:"5 Lessons",desc:"完成 5 关"},
  {id:"bank12",mark:"闯",name:"闯关达人",en:"Puzzle Explorer",desc:"题库完成 12 题"},
  {id:"firstwin",mark:"胜",name:"首胜纪念",en:"First Win",desc:"吃子大作战或对弈获胜"},
- {id:"shape",mark:"形",name:"棋形小达人",en:"Shape Star",desc:"完成第 11 课「棋形之美」"},
- {id:"review",mark:"盘",name:"复盘小侦探",en:"Review Detective",desc:"完成第 14 课「复盘小侦探」"},
- {id:"graduate",mark:"棋",name:"毕业棋手",en:"Graduate Player",desc:"完成第一级全部 15 课"}];
+ {id:"shape",mark:"形",name:"棋形小达人",en:"Shape Star",desc:"完成第 11 关「棋形之美」"},
+ {id:"review",mark:"盘",name:"复盘小侦探",en:"Review Detective",desc:"完成第 14 关「复盘小侦探」"},
+ {id:"graduate",mark:"棋",name:"毕业棋手",en:"Graduate Player",desc:"完成第一级全部 15 关"}];
 var BADGE_DESC_EN={first:"Answer your first puzzle correctly",capture:"Finish Lesson 3, Capture",
  streak5:"Answer 5 puzzles correctly in a row",lesson3:"Finish 3 lessons",lesson5:"Finish 5 lessons",
  bank12:"Finish 12 puzzle-bank puzzles",firstwin:"Win at First Capture or a full game",graduate:"Finish all 15 lessons of Level 1",shape:"Finish Lesson 11, The Beauty of Shape",review:"Finish Lesson 14, Review Detective"};
@@ -1202,7 +1202,7 @@ var LEARNED=["棋子站在交叉点上，黑棋先下，一人一手。",
  "金角银边草肚皮：开局先占角，再占边。",
  "让子让对局公平又开心；请指教，谢谢。",
  "复盘找一步好棋、一步可改进的棋。",
- "完成第一级 15 周！毕业是新的开始。"];
+ "第一级通关！毕业是新的开始。"];
 
 var LEARNED_EN=["Stones stand on intersections. Black plays first, one stone at a time.",
 "Liberties are the empty points next to a stone: 4 in the middle, 3 on the edge, 2 in the corner.",
@@ -1218,7 +1218,7 @@ var LEARNED_EN=["Stones stand on intersections. Black plays first, one stone at 
 "Golden corners, silver sides, grassy center: corners first in the opening.",
 "Handicap stones make games fair and fun; say please teach me, and thank you.",
 "Reviewing finds one good move and one move to improve — losing teaches too.",
-"You finished Level 1: 15 weeks of Go. Graduation is a beginning!"];
+"You cleared Level 1 of Go Quest. Graduation is a beginning!"];
 function renderStats(){$("stats").innerHTML=
  '<span class="stat">⭐ '+T("星星","Stars")+' <span class="n">'+totalStars()+' / 45</span></span>'
  +'<span class="stat">✦ XP <span class="n">'+progress.xp+'</span></span>'
@@ -1283,34 +1283,34 @@ function iconSVG(kind){var p={play:'<circle cx="14" cy="14" r="9" fill="#2c424e"
 function goHome(){rerenderCurrent=goHome;window.scrollTo(0,0);renderStats();renderLangSwitches();
  var doneCount=Object.keys(progress.stars).length;
  var cur=LESSONS.findIndex(function(l){return !progress.stars[l.id]});
- var h='<h2 class="sec">'+T("学习之路 · 第一级","Learning Path · Level 1")+'</h2>'
-  +'<p class="sec-sub">'+bi("第一级 15 周、15 课，正好一个学期。每周一课约 15–25 分钟：听故事、看演示、动手做题、想一想。"
-    +(doneCount?" 已经完成 "+doneCount+" 课，继续加油！":" 从第 1 周开始吧！"),
-    "Level 1 is 15 weeks and 15 lessons — one school semester. One lesson a week, about 15–25 minutes: a story, a demo, puzzles to try, and a moment to think."
-    +(doneCount?" You have finished "+doneCount+" lesson"+(doneCount>1?"s":"")+" — keep going!":" Start with Week 1!"))+'</p>'
+ var h='<h2 class="sec">'+T("闯关路线 · 认识棋盘","Quest Trail · Meet the Board")+'</h2>'
+  +'<p class="sec-sub">'+bi("跟着故事学一招、到棋盘上试一手。想玩的时候就来。"
+    +(doneCount?" 已经完成 "+doneCount+" 关，继续加油！":" 从第一关开始吧！"),
+    "Follow a story, pick up a new move, and try it on the board. Play at your own pace."
+    +(doneCount?" You have finished "+doneCount+" quest"+(doneCount>1?"s":"")+" — keep going!":" Start with the first quest!"))+'</p>'
   +'<div class="progressbar" aria-label="'+Tp("学习进度","Learning progress")+'"><i style="width:'+(doneCount/15*100)+'%"></i></div>'
-  +'<p class="sec-sub">'+bi("已完成 <b>"+doneCount+" / 15</b> 课 · 星星 "+totalStars()+" / 45 · XP "+progress.xp
-    +(progress.streak>1?" · 已经连续学习 "+progress.streak+" 天啦，慢慢来就好。":""),
-    "<b>"+doneCount+" of 15</b> lessons done · Stars "+totalStars()+" / 45 · XP "+progress.xp
+  +'<p class="sec-sub">'+bi("已完成 <b>"+doneCount+" / 15</b> 关 · 星星 "+totalStars()+" / 45 · XP "+progress.xp
+    +(progress.streak>1?" · 已经连续探索 "+progress.streak+" 天啦，慢慢来就好。":""),
+    "<b>"+doneCount+" of 15</b> quests done · Stars "+totalStars()+" / 45 · XP "+progress.xp
     +(progress.streak>1?" · "+progress.streak+" days in a row — nice and steady.":""))+'</p>'
   +'<div class="home-coach">'+coachBubble(doneCount%2?"xue":"mo",
-     doneCount>=15?bi("第一级 15 周全走完啦！你已经是毕业棋手了，去下一盘真正的棋吧！","All 15 weeks of Level 1 done! You're a graduate player — go play a real game!")
-     :doneCount>=11?bi("进入最后五周啦，毕业比赛在前面等你！","Into the final five weeks — the graduation tournament is ahead!")
+     doneCount>=15?bi("第一级全部通关啦！你已经是毕业棋手了，去下一盘真正的棋吧！","You cleared Level 1! You're a graduate player — go play a real game!")
+     :doneCount>=11?bi("进入最后五关啦，毕业比赛在前面等你！","Into the final five quests — the graduation tournament is ahead!")
      :doneCount>=8?bi("已经走完一半多啦，棋盘在向你招手！","More than halfway there — the board is waving at you!")
-     :doneCount>=1?bi("你已经出发啦！下一课在前面等你，不着急。","You're on your way! The next lesson is waiting — no hurry.")
+     :doneCount>=1?bi("你已经出发啦！下一关在前面等你，不着急。","You're on your way! The next quest is waiting — no hurry.")
      :pickLine("home"),"")+'</div>'
   +'<div class="path">';
  LESSONS.forEach(function(l,i){var st=progress.stars[l.id]||0,un=lessonUnlocked(i);
   h+='<div class="node-row"><button class="node '+(st?"done":"")+(i===cur?" current":"")+'" data-lesson="'+i+'" '+(un?"":"disabled")+'>'
-   +'<span class="badge">'+(st?"✓":l.id)+'</span><span><h3>'+(LANG()==="en"?"Week "+l.id+" · "+l.en:"第 "+l.id+" 周 · "+l.title)+'</h3>'
+   +'<span class="badge">'+(st?"✓":l.id)+'</span><span><h3>'+(LANG()==="en"?"Quest "+l.id+" · "+l.en:"第 "+l.id+" 关 · "+l.title)+'</h3>'
    +'<p>'+(LANG()==="zh"?l.en+"<br>":LANG()==="bi"?'<span class="en-sub">'+l.en+'</span>':"")+l.term+'</p>'
-   +(st?starsHTML(st):(un?'<span class="lock" style="color:#d97706">▶ '+T("开始这一课","Start this lesson")+'</span>':'<span class="lock">🔒 '+T("先完成上一课","Finish the lesson before first")+'</span>'))
+   +(st?starsHTML(st):(un?'<span class="lock" style="color:#d97706">▶ '+T("开始这一关","Start this quest")+'</span>':'<span class="lock">🔒 '+T("先完成上一关","Clear the previous quest first")+'</span>'))
    +'</span></button></div>'});
  h+='</div><div class="toggle-row"><label><input type="checkbox" id="teacherMode" '+(progress.teacher?"checked":"")
-  +'> '+T("老师模式：全部课程解锁","Teacher mode: unlock all lessons")+'</label></div>';
+  +'> '+T("老师模式：解锁全部关卡","Teacher mode: unlock all quests")+'</label></div>';
  h+=yearMapHTML();
  h+='<h2 class="sec">'+T("自由探索","Explore")+'</h2><p class="sec-sub">'
-  +bi("学累了就来玩一局，或者翻翻棋理小卡片。","Tired of lessons? Play a game, or flip through the philosophy cards.")+'</p><div class="entries">'
+  +bi("想换个玩法，就来下一局，或者翻翻棋理小卡片。","Play a game or flip through the philosophy cards whenever you like.")+'</p><div class="entries">'
   +'<button class="entry e1" data-go="play"><span class="ic">'+iconSVG("play")+'</span><h3>'+T("自由对弈","Free Play")+'<small>FREE PLAY</small></h3><p>'+bi("5 路 / 9 路 / 13 路，和机器人下，或双人同屏。","5, 9 or 13 lines — play the robot, or two players on one screen.")+'</p></button>'
   +'<button class="entry e2" data-go="capture"><span class="ic">'+iconSVG("capture")+'</span><h3>'+T("吃子大作战","First Capture")+'<small>FIRST CAPTURE</small></h3><p>'+bi("先吃到约定颗数就赢，适合刚入门的小棋手。","First to capture the agreed number of stones wins — perfect for brand-new players.")+'</p></button>'
   +'<button class="entry e3" data-go="bank"><span class="ic">'+iconSVG("puzzle")+'</span><h3>'+T("闯关题库","Puzzle Bank")+'<small>PUZZLES · '+BANK.length+'</small></h3><p>'+bi("吃子、打吃、连接、死活、征子……一题一题闯。","Capture, atari, connect, life and death, ladders… one puzzle at a time.")+'</p></button>'
@@ -1330,23 +1330,17 @@ function goHome(){rerenderCurrent=goHome;window.scrollTo(0,0);renderStats();rend
 
 function yearMapHTML(){
  var cards=[
-  {cls:"",t:"第一级 · 认识棋盘",en:"Level 1 · Meet the Board",w:"15 周 · Weeks 1–15",
-   p:"规则、气、吃子、围地、眼、棋形、让子、复盘，最后毕业小比赛。现在就可以学！",
-   pe:"Rules, liberties, capture, territory, eyes, shape, handicap games, reviewing — and a graduation tournament. Ready to play now!"},
-  {cls:"soon",t:"第二级 · 学会战斗",en:"Level 2 · Learn to Fight",w:"15 周 · Weeks 16–30",
-   p:"吃子技巧进阶、死活入门、布局常识、13 路棋盘、形势判断。敬请期待。",
-   pe:"Capture techniques, life-and-death basics, opening ideas, the 13-line board, judging positions. Coming soon."},
-  {cls:"soon",t:"第三级 · 走向棋手",en:"Level 3 · Become a Player",w:"15 周 · Weeks 31–45",
-   p:"19 路棋盘、布局与方向、攻防厚薄、官子、名局故事、线上对弈。敬请期待。",
-   pe:"The 19-line board, opening direction, attack and defense, endgame, famous-game stories, playing online. Coming soon."},
-  {cls:"holiday",t:"假期挑战",en:"Holiday Challenges",w:"7 周 · 7 weeks",
-   p:"题库闯关、棋理卡阅读、和家人下一局。45 周上课 + 7 周假期，正好一年 52 周！",
-   pe:"Puzzle quests, philosophy-card reading, and a game with family. 45 weeks of lessons + 7 holiday weeks = a 52-week year!"}];
- return '<h2 class="sec">'+T("一年围棋地图","A Year of Go")+'</h2>'
-  +'<p class="sec-sub">'+bi("三级、45 周上课，加上 7 周假期挑战，正好一年 52 周。第一级已经开放，第二、三级敬请期待。",
-   "Three levels, 45 weeks of lessons plus 7 holiday-challenge weeks — a full 52-week year. Level 1 is open now; Levels 2 and 3 are coming soon.")+'</p>'
+  {cls:"",t:"第一级 · 认识棋盘",en:"Level 1 · Meet the Board",w:"入门路线",we:"Start here",
+   p:"认识棋盘和棋子的气，试试吃子、围地，最后自己下一盘。",pe:"Meet the board, count liberties, try capturing and surrounding territory, then play a full game."},
+  {cls:"soon",t:"第二级 · 学会战斗",en:"Level 2 · Learn to Fight",w:"路线预览",we:"Route preview",
+   p:"试试进阶吃子、死活和布局，在 13 路棋盘上练习判断形势。",pe:"Explore capture tactics, life and death, and opening ideas on a 13-line board."},
+  {cls:"soon",t:"第三级 · 走向棋手",en:"Level 3 · Become a Player",w:"路线预览",we:"Route preview",
+   p:"走上 19 路棋盘，探索攻防和官子，从名局中找灵感。",pe:"Move up to the 19-line board, explore attack, defense, and endgame, and find inspiration in classic games."},
+  {cls:"holiday",t:"趣味挑战",en:"Fun Challenges",w:"随时可玩",we:"Play anytime",
+   p:"闯一道题、翻一张棋理卡，或者和家人下一局。",pe:"Try a puzzle, flip a philosophy card, or play a game with family."}];
+ return '<h2 class="sec">'+T("围棋探索地图","Go Explorer Map")+'</h2>'
   +'<div class="year-map">'+cards.map(function(c){
-    return '<div class="year-card '+c.cls+'"><h3>'+T(c.t,c.en)+'</h3><div class="weeks">'+c.w+'</div>'
+    return '<div class="year-card '+c.cls+'"><h3>'+T(c.t,c.en)+'</h3><div class="weeks">'+Tp(c.w,c.we)+'</div>'
      +'<p>'+bi(c.p,c.pe)+'</p></div>'}).join("")+'</div>'}
 function footerHTML(){return '<p class="footer">'
  +bi("小小棋盘大世界 · Weiqi Go Quest —— 黑白之间，自有天地。落子无悔，步步向前。",
@@ -1361,7 +1355,7 @@ function wireBack(){$("backBtn").addEventListener("click",goHome);renderLangSwit
 /* ===== Lesson flow: story -> demo -> puzzles -> challenge -> philosophy ===== */
 function startLesson(i){var L=LESSONS[i];rerenderCurrent=function(){startLesson(i)};window.scrollTo(0,0);
  var steps=[["故事","Story"],["演示","Demo"],["练习","Practice"],["小挑战","Mini Challenge"],["棋理","Philosophy"]];
- var h=topbar("第 "+L.id+" 周 · "+L.title,"Week "+L.id+" · "+L.en)
+ var h=topbar("第 "+L.id+" 关 · "+L.title,"Quest "+L.id+" · "+L.en)
   +'<p><span class="term-tag">'+L.term+'</span></p>'
   +'<div class="progressbar"><i id="lessonBar" style="width:10%"></i></div>'
   +'<p class="sec-sub" id="stepLabel"></p><div id="lessonBody"></div>';
@@ -1441,7 +1435,7 @@ function startLesson(i){var L=LESSONS[i];rerenderCurrent=function(){startLesson(
     +'<div class="recap">'+bi("这一课你学会了："+LEARNED[i],"In this lesson you learned: "+LEARNED_EN[i])+'</div>'
     +'<div class="btnrow" style="justify-content:center">'
     +(next?'<button class="btn sun" id="nextLesson" style="font-size:19px;padding:16px 34px">'
-        +(LANG()==="en"?"Next lesson: "+next.en:T("下一课："+next.title,"Next: "+next.en))+' →</button>'
+        +(LANG()==="en"?"Next quest: "+next.en:T("下一关："+next.title,"Next: "+next.en))+' →</button>'
           :'<button class="btn sun" id="gradGame" style="font-size:19px;padding:16px 34px">'+T("去玩一局：毕业对局 9 路","Play a game: 9-line graduation match")+' →</button>')
     +'<button class="btn ghost" id="backHome2">'+T("回地图","Back to map")+'</button></div></div>';
    setStep(4);confettiBurst(46);playSound("fanfare");
@@ -1550,8 +1544,8 @@ function showGraduation(mistakes){
   document.body.classList.add("has-cert");
   app.innerHTML=topbar("毕业证书","Graduation Certificate")
   +'<div class="card center no-print">'+coachBubble("xue",
-     bi("<b>毕业啦！</b>"+resultZh+" 你走完了第一级 15 周，是真正的毕业棋手了！",
-        "<b>You graduated!</b> "+resultEn+" You finished all 15 weeks of Level 1 — a real graduate Go player!"),"party")
+     bi("<b>毕业啦！</b>"+resultZh+" 你闯完了第一级，是真正的毕业棋手了！",
+        "<b>You graduated!</b> "+resultEn+" You cleared Level 1 — a real graduate Go player!"),"party")
   +'<p style="margin-top:14px"><label class="lbl" style="display:inline">'+T("写上你的名字","Write your name")+'：</label> '
   +'<input id="certNameInput" maxlength="24" value="'+esc(progress.certName||"")+'" placeholder="'+Tp("小棋手","Little Go Player")+'"></p></div>'
   +'<div class="cert" id="certificate">'
@@ -1559,8 +1553,8 @@ function showGraduation(mistakes){
   +'<h2>'+T("围棋毕业证书","Go Graduation Certificate")+'</h2>'
   +'<p>'+bi("兹证明","This certifies that")+'</p>'
   +'<div class="cert-name" id="certName">'+esc(progress.certName||Tp("小棋手","Little Go Player"))+'</div>'
-  +'<p>'+bi("完成了<b>小小棋盘大世界 · 第一级（15 周）</b>全部课程，<br>学会了规则、气、吃子、围地、眼、棋形、让子与复盘，<br>并下完了一盘完整的 9 路毕业对局。",
-     "has completed <b>Go Quest · Level 1 (15 weeks)</b>,<br>learning the rules, liberties, capture, territory, eyes, shape, handicap games and reviewing,<br>and finished a complete 9-line graduation game.")+'</p>'
+  +'<p>'+bi("完成了<b>小小棋盘大世界 · 第一级</b>全部关卡，<br>学会了规则、气、吃子、围地、眼、棋形、让子与复盘，<br>并下完了一盘完整的 9 路毕业对局。",
+     "has completed <b>Go Quest · Level 1</b>,<br>learning the rules, liberties, capture, territory, eyes, shape, handicap games and reviewing,<br>and finished a complete 9-line graduation game.")+'</p>'
   +'<div class="cert-meta"><span class="score-chip">⭐ '+T("星星","Stars")+' '+totalStars()+' / 45</span>'
   +'<span class="score-chip">✦ XP '+progress.xp+'</span>'
   +'<span class="score-chip">'+T("徽章","Badges")+' '+progress.badges.length+' / '+BADGES.length+'</span>'
@@ -1569,8 +1563,8 @@ function showGraduation(mistakes){
      "With love from Xiǎomò and Xiǎoxuě<br>No take-backs; step by step, forward. Graduation is a beginning!")+'</p>'
   +'</div>'
   +'<div class="card no-print"><h3 style="color:var(--dai);margin-top:0">'+T("下一步：第二级预告","Next: Level 2 Preview")+'</h3>'
-  +'<p style="line-height:1.8">'+bi("<b>第二级 · 学会战斗</b>（15 周，敬请期待）：吃子技巧进阶、死活入门、布局常识、13 路棋盘、形势判断。现在可以继续玩自由对弈、吃子大作战和闯关题库，或者去 Kids Go Server 和真人下棋。",
-     "<b>Level 2 · Learn to Fight</b> (15 weeks, coming soon): capture techniques, life-and-death basics, opening ideas, the 13-line board, and judging positions. For now, keep playing Free Play, First Capture and the Puzzle Bank — or play real people on Kids Go Server.")+'</p>'
+  +'<p style="line-height:1.8">'+bi("<b>第二级 · 学会战斗</b>（路线预览）：吃子技巧进阶、死活入门、布局常识、13 路棋盘、形势判断。现在可以继续玩自由对弈、吃子大作战和闯关题库，或者去 Kids Go Server 和真人下棋。",
+     "<b>Level 2 · Learn to Fight</b> (route preview): capture techniques, life-and-death basics, opening ideas, the 13-line board, and judging positions. For now, keep playing Free Play, First Capture and the Puzzle Bank — or play real people on Kids Go Server.")+'</p>'
   +'<div class="btnrow"><button class="btn sun" id="certPrint">🖨 '+T("打印证书","Print certificate")+'</button>'
   +'<button class="btn" id="certPlay">'+T("再下一局","Play another game")+'</button>'
   +'<button class="btn ghost" id="certHome">'+T("回地图","Back to map")+'</button></div></div>';
