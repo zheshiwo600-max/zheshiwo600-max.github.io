@@ -275,6 +275,12 @@ label.lbl{font-weight:800;color:var(--dai);display:block;margin:14px 0 6px}
 body.go-level-page .hero{padding-top:12px;padding-bottom:12px}body.go-level-page .hero h1{font-size:clamp(22px,4vw,34px)}
 body.go-level-page #heroSub,body.go-level-page #coaches{display:none}
 @media(max-width:670px){.go-levels,.path.go-path{grid-template-columns:minmax(0,1fr)}.go-level-card{padding:13px 14px}.go-route a{padding:7px 9px}.path.go-path{gap:7px}}
+.go-detective{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px;margin:0 0 20px;border-radius:18px;background:linear-gradient(112deg,#493582,#763ea1);color:#fff;text-decoration:none;box-shadow:0 5px 12px #49358225}
+.go-detective strong{font-size:1.25rem;line-height:1.35}
+.go-detective small{display:block;font-size:.9rem;color:#f6ecff;margin-top:3px}
+.go-detective span{flex:none;background:#ffe598;color:#39235c;border-radius:22px;padding:11px 16px;font-weight:800}
+.go-detective:focus-visible,.go-detective:hover{outline:3px solid #a984da;outline-offset:3px}
+@media(max-width:520px){.go-detective{padding:13px 12px;gap:6px}.go-detective strong{font-size:17px}.go-detective span{padding:11px 10px;font-size:14px}.go-detective small{font-size:13px}}
 </style>
 </head>
 <body>
@@ -1837,6 +1843,10 @@ function goLevelNav(active){
  return '<nav class="go-route" aria-label="'+T("围棋级别","Go levels")+'"><a href="?">'+T("← 全部级别","← All levels")+'</a>'
   +labels.map(function(l,i){var n=i+1;return '<a href="?level='+n+'"'+(active===n?' aria-current="page"':'')+'>'+T(l[0],l[1])+'</a>'}).join("")+'</nav>';
 }
+function detectiveLink(){
+ var en=LANG()==="en";
+ return '<a class="go-detective" href="./weiqi-graded-problems.html"><div><strong>'+(en?'Go Detective':'围棋小侦探')+'</strong><small>'+T('200 道分级题','200 graded puzzles')+'</small></div><span>'+(en?'Solve →':'开始解题 →')+'</span></a>';
+}
 function goHome(){rerenderCurrent=goHome;window.scrollTo(0,0);renderStats();renderLangSwitches();
  var selected=goSelectedLevel();
  document.body.classList.toggle("go-level-page",!!selected);
@@ -1846,7 +1856,7 @@ function goHome(){rerenderCurrent=goHome;window.scrollTo(0,0);renderStats();rend
   h='<h2 class="sec go-level-head">'+T("围棋探索地图","Go Explorer Map")+'</h2>'
    +'<p class="sec-sub">'+bi("想从哪一级开始？点进去，只看这一级的 15 关。","Pick a level to see just its 15 quests.")+'</p>'
    +'<div class="go-levels">'+GO_LEVELS.map(function(lv,n){return goLevelCard(n+1,lv)}).join("")+'</div>';
-  h+='<a href="./weiqi-graded-problems.html" class="go-level-card" style="background:#fff3e0;border-color:#e7c891;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;margin:0 0 18px"><strong>'+T("围棋小侦探 · 200 道分级题","Go Detective · 200 graded puzzles")+'</strong><span>'+T("开始解题 →","Solve puzzles →")+'</span></a>';
+
  }else{
   var lv=GO_LEVELS[selected-1],done=goLevelDone(selected);
   h=goLevelNav(selected)+'<h2 class="sec go-level-head">'+T(lv[0],lv[1])+' <span class="lvcount">'+done+' / 15</span></h2>'
@@ -1874,7 +1884,7 @@ function goHome(){rerenderCurrent=goHome;window.scrollTo(0,0);renderStats();rend
   +'</div>';
  h+=badgeShelfHTML();
  h+=footerHTML();
- app.innerHTML=h;
+ app.innerHTML=detectiveLink()+h;
  app.querySelectorAll("[data-lesson]").forEach(function(b){
   b.addEventListener("click",function(){startLesson(+b.dataset.lesson)})});
  app.querySelectorAll("[data-go]").forEach(function(b){
