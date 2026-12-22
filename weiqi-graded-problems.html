@@ -60,14 +60,14 @@ footer{text-align:center;color:var(--muted);margin-top:36px;line-height:1.7;font
 @keyframes pulse{0%,100%{opacity:.25}50%{opacity:.95}}
 .hintring{animation:pulse 1s ease-in-out infinite}
 @media (prefers-reduced-motion:reduce){.hintring{animation:none}}
-html{scroll-padding-top:56px}.schoolbar{position:sticky;top:0;z-index:60;background:#f2fbfd;border-bottom:1px solid #cce5ec;padding:4px 4%}.schoolbar a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:24px;background:#184f61;color:#fff;text-decoration:none;font:700 15px system-ui}.schoolbar a:hover{background:#103c4c}.schoolbar small{font:500 13px system-ui;color:#def6ff}@media print{.schoolbar{display:none}}</style></head><body><div class="schoolbar"><a href="./"><span aria-hidden="true">←</span>返回学校首页 <small lang="en">School Home</small></a></div>
+html{scroll-padding-top:56px}.schoolbar{position:sticky;top:0;z-index:60;background:#f2fbfd;border-bottom:1px solid #cce5ec;padding:4px 4%}.schoolbar a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:24px;background:#184f61;color:#fff;text-decoration:none;font:700 15px system-ui}.schoolbar a:hover{background:#103c4c}.schoolbar small{font:500 13px system-ui;color:#def6ff}@media print{.schoolbar{display:none}}.schoolbar{display:flex;align-items:center;justify-content:space-between;gap:6px}.schoolbar a+a{background:#176879}.schoolbar a+a small{color:white}@media(max-width:455px){.schoolbar small{display:none}.schoolbar a{padding:0 11px;font-size:14px}}@media print{.schoolbar{display:none}}</style></head><body><div class="schoolbar"><a href="./"><span aria-hidden="true">←</span>返回学校首页 <small lang="en">School Home</small></a><a href="./weiqi-go-quest.html">去学习 <small lang="en">Learn</small> →</a></div>
 <header class="hero"><div class="hero-in">
 <div><h1 id="hTitle"></h1><p class="sub" id="hSub"></p>
 <div class="stats" id="stats"></div></div>
 <div class="coaches" id="coaches"></div>
 </div></header>
 <div class="wrap">
-<div class="toolbar"><a id="goReturn" class="tbtn" style="display:inline-flex;align-items:center;text-decoration:none;min-height:44px" href="./weiqi-go-quest.html">← 围棋世界</a>
+<div class="toolbar">
 <div class="seg" id="langSeg">
 <button data-lang="zh">中文</button><button data-lang="bi">双语</button><button data-lang="en">English</button>
 </div>
@@ -169,7 +169,7 @@ function boardSVG(p,b,opts){opts=opts||{};var c=cropOf(p),cell=56,pad=34;
 function solvedCount(){return Object.keys(progress.results).filter(function(k){return progress.results[k]!=="x"}).length}
 function starCount(){return Object.keys(progress.results).filter(function(k){return progress.results[k]==="star"}).length}
 function renderChrome(){
- $("goReturn").textContent=T("← 围棋世界","← Go World");
+
  $("hTitle").textContent=T("围棋小侦探 · 200道分级题","Graded Go Problems · 200 Puzzles");
  $("hSub").innerHTML=bi("跟着小墨和小雪，一级一级解决围棋问题：先数气，再找要点。黑棋先下！",
    "Solve Go problems level by level with Xiǎomò and Xiǎoxuě: count liberties, find the vital point. Black to play!");

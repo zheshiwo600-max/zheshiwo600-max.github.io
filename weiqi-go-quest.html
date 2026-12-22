@@ -275,15 +275,9 @@ label.lbl{font-weight:800;color:var(--dai);display:block;margin:14px 0 6px}
 body.go-level-page .hero{padding-top:12px;padding-bottom:12px}body.go-level-page .hero h1{font-size:clamp(22px,4vw,34px)}
 body.go-level-page #heroSub,body.go-level-page #coaches{display:none}
 @media(max-width:670px){.go-levels,.path.go-path{grid-template-columns:minmax(0,1fr)}.go-level-card{padding:13px 14px}.go-route a{padding:7px 9px}.path.go-path{gap:7px}}
-.go-detective{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px;margin:0 0 20px;border-radius:18px;background:linear-gradient(112deg,#493582,#763ea1);color:#fff;text-decoration:none;box-shadow:0 5px 12px #49358225}
-.go-detective strong{font-size:1.25rem;line-height:1.35}
-.go-detective small{display:block;font-size:.9rem;color:#f6ecff;margin-top:3px}
-.go-detective span{flex:none;background:#ffe598;color:#39235c;border-radius:22px;padding:11px 16px;font-weight:800}
-.go-detective:focus-visible,.go-detective:hover{outline:3px solid #a984da;outline-offset:3px}
-@media(max-width:520px){.go-detective{padding:13px 12px;gap:6px}.go-detective strong{font-size:17px}.go-detective span{padding:11px 10px;font-size:14px}.go-detective small{font-size:13px}}
-html{scroll-padding-top:56px}.schoolbar{position:sticky;top:0;z-index:60;background:#f2fbfd;border-bottom:1px solid #cce5ec;padding:4px 4%}.schoolbar a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:24px;background:#184f61;color:#fff;text-decoration:none;font:700 15px system-ui}.schoolbar a:hover{background:#103c4c}.schoolbar small{font:500 13px system-ui;color:#def6ff}@media print{.schoolbar{display:none}}</style>
+html{scroll-padding-top:56px}.schoolbar{position:sticky;top:0;z-index:60;background:#f2fbfd;border-bottom:1px solid #cce5ec;padding:4px 4%}.schoolbar a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:24px;background:#184f61;color:#fff;text-decoration:none;font:700 15px system-ui}.schoolbar a:hover{background:#103c4c}.schoolbar small{font:500 13px system-ui;color:#def6ff}@media print{.schoolbar{display:none}}.schoolbar{display:flex;align-items:center;justify-content:space-between;gap:6px}.schoolbar a+a{background:#60428a}.schoolbar a+a small{color:white}@media(max-width:455px){.schoolbar small{display:none}.schoolbar a{padding:0 11px;font-size:14px}}@media print{.schoolbar{display:none}}</style>
 </head>
-<body><div class="schoolbar"><a href="./"><span aria-hidden="true">←</span>返回学校首页 <small lang="en">School Home</small></a></div>
+<body><div class="schoolbar"><a href="./"><span aria-hidden="true">←</span>返回学校首页 <small lang="en">School Home</small></a><a href="./weiqi-graded-problems.html">去解题 <small lang="en">Puzzles</small> →</a></div>
 <header class="hero" id="hero">
  <div class="grid-lines"></div>
  <div class="hero-in" style="position:relative">
@@ -1843,10 +1837,6 @@ function goLevelNav(active){
  return '<nav class="go-route" aria-label="'+T("围棋级别","Go levels")+'"><a href="?">'+T("← 全部级别","← All levels")+'</a>'
   +labels.map(function(l,i){var n=i+1;return '<a href="?level='+n+'"'+(active===n?' aria-current="page"':'')+'>'+T(l[0],l[1])+'</a>'}).join("")+'</nav>';
 }
-function detectiveLink(){
- var en=LANG()==="en";
- return '<a class="go-detective" href="./weiqi-graded-problems.html"><div><strong>'+(en?'Go Detective':'围棋小侦探')+'</strong><small>'+T('200 道分级题','200 graded puzzles')+'</small></div><span>'+(en?'Solve →':'开始解题 →')+'</span></a>';
-}
 function goHome(){rerenderCurrent=goHome;window.scrollTo(0,0);renderStats();renderLangSwitches();
  var selected=goSelectedLevel();
  document.body.classList.toggle("go-level-page",!!selected);
@@ -1884,7 +1874,7 @@ function goHome(){rerenderCurrent=goHome;window.scrollTo(0,0);renderStats();rend
   +'</div>';
  h+=badgeShelfHTML();
  h+=footerHTML();
- app.innerHTML=detectiveLink()+h;
+ app.innerHTML=h;
  app.querySelectorAll("[data-lesson]").forEach(function(b){
   b.addEventListener("click",function(){startLesson(+b.dataset.lesson)})});
  app.querySelectorAll("[data-go]").forEach(function(b){
